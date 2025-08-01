@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Employee Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-users"></i>
+                    <h1>EMS Pro</h1>
+                </div>
+                <div class="user-info">
+                    <span>Welcome, Admin</span>
+                    <button class="logout-btn"><i class="fas fa-sign-out-alt"></i></button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="sidebar">
+            <ul class="nav-menu">
+                <li class="nav-item active">
+                    <a href="../dashboard.html">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="employee/employee.html">
+                        <i class="fas fa-users"></i>
+                        <span>Employee Management</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="attendance/attendance.html">
+                        <i class="fas fa-clock"></i>
+                        <span>Attendance & Leave</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="payroll/payroll.html">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>Payroll & Finance</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="performance/performance.html">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Performance</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="recruitment/recruitment.html">
+                        <i class="fas fa-user-plus"></i>
+                        <span>Recruitment</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="system/system.html">
+                        <i class="fas fa-cog"></i>
+                        <span>System Management</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Module -->
+            <div class="module active">
+                <div class="module-header">
+                    <h2><i class="fas fa-tachometer-alt"></i> Admin Dashboard</h2>
+                    <p>Quick overview of your organization</p>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Total Employees</h3>
+                            <p class="stat-number">247</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Present Today</h3>
+                            <p class="stat-number">234</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-times"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>On Leave</h3>
+                            <p class="stat-number">13</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>New Hires</h3>
+                            <p class="stat-number">5</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-widgets">
+                    <div class="widget">
+                        <h3>Recent Activities</h3>
+                        <ul class="activity-list">
+                            <li><i class="fas fa-user-plus"></i> pulina joined as Software Engineer</li>
+                            <li><i class="fas fa-calendar"></i> 3 leave requests pending approval</li>
+                            <li><i class="fas fa-birthday-cake"></i> 2 birthdays this week</li>
+                            <li><i class="fas fa-contract"></i> 5 contracts ending this month</li>
+                        </ul>
+                    </div>
+                    <div class="widget">
+                        <h3>Upcoming Reminders</h3>
+                        <ul class="reminder-list">
+                            <li><i class="fas fa-birthday-cake"></i> disanayaka birthday - Tomorrow</li>
+                            <li><i class="fas fa-calendar-times"></i> Contract renewal - disanayaka</li>
+                            <li><i class="fas fa-clock"></i> Probation review - Emma Wilson</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Set active navigation item
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPage = window.location.pathname.split('/').pop();
+            const navItems = document.querySelectorAll('.nav-item');
+            
+            navItems.forEach(item => {
+                const link = item.querySelector('a');
+                if (link.getAttribute('href') === currentPage) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

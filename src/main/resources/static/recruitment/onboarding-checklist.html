@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onboarding Checklist - Employee Management System</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-users"></i>
+                    <h1>EMS Pro</h1>
+                </div>
+                <div class="user-info">
+                    <span>Welcome, Admin</span>
+                    <button class="logout-btn"><i class="fas fa-sign-out-alt"></i></button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="sidebar">
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="../dashboard.html">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../employee.html">
+                        <i class="fas fa-users"></i>
+                        <span>Employee Management</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../attendance.html">
+                        <i class="fas fa-clock"></i>
+                        <span>Attendance & Leave</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../payroll.html">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>Payroll & Finance</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../performance.html">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Performance</span>
+                    </a>
+                </li>
+                <li class="nav-item active">
+                    <a href="../recruitment.html">
+                        <i class="fas fa-user-plus"></i>
+                        <span>Recruitment</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../system.html">
+                        <i class="fas fa-cog"></i>
+                        <span>System Management</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="module active">
+                <div class="module-header">
+                    <h2><i class="fas fa-clipboard-check"></i> New Hire Onboarding</h2>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary" onclick="history.back()">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button class="btn btn-primary" onclick="createOnboardingPlan()">
+                            <i class="fas fa-plus"></i> Create Onboarding Plan
+                        </button>
+                        <button class="btn btn-success" onclick="generateReport()">
+                            <i class="fas fa-chart-bar"></i> Generate Report
+                        </button>
+                    </div>
+                </div>
+
+                <div class="onboarding-tabs">
+                    <button class="tab-btn active" onclick="showOnboardingTab('active')">Active Onboarding</button>
+                    <button class="tab-btn" onclick="showOnboardingTab('upcoming')">Upcoming Hires</button>
+                    <button class="tab-btn" onclick="showOnboardingTab('completed')">Completed</button>
+                    <button class="tab-btn" onclick="showOnboardingTab('templates')">Templates</button>
+                </div>
+
+                <div class="tab-content" id="active">
+                    <div class="active-onboarding">
+                        <div class="onboarding-card in-progress">
+                            <div class="employee-header">
+                                <div class="employee-info">
+                                    <img src="https://via.placeholder.com/60" alt="Avatar">
+                                    <div>
+                                        <h3>Maria Garcia</h3>
+                                        <span class="position">Financial Analyst</span>
+                                        <span class="start-date">Started: Jul 28, 2025</span>
+                                    </div>
+                                </div>
+                                <div class="onboarding-progress">
+                                    <div class="progress-circle">
+                                        <div class="circle-progress-75">
+                                            <span>75%</span>
+                                        </div>
+                                    </div>
+                                    <span class="progress-label">Day 4 of 14</span>
+                                </div>
+                            </div>
+
+                            <div class="onboarding-timeline">
+                                <div class="timeline-section completed">
+                                    <div class="section-header">
+                                        <h4><i class="fas fa-check-circle"></i> Pre-boarding (Day -7 to 0)</h4>
+                                        <span class="section-status">Complete</span>
+                                    </div>
+                                    <div class="checklist-items">
+                                        <div class="checklist-item completed">
+                                            <i class="fas fa-check"></i>
+                                            <span>Send welcome email and first-day information</span>
+                                            <span class="completed-by">HR Team</span>
+                                        </div>
+                                        <div class="checklist-item completed">
+                                            <i class="fas fa-check"></i>
+                                            <span>Prepare workspace and equipment</span>
+                                            <span class="completed-by">IT Team</span>
+                                        </div>
+                                        <div class="checklist-item completed">
+                                            <i class="fas fa-check"></i>
+                                            <span>Create system accounts and access permissions</span>
+                                            <span class="completed-by">IT Team</span>
+                                        </div>
+                                        <div class="checklist-item completed">
+                                            <i class="fas fa-check"></i>
+                                            <span>Schedule orientation sessions</span>
+                                            <span class="completed-by">HR Team</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="timeline-section active">
+                                    <div class="section-header">
+                                        <h4><i class="fas fa-clock"></i> First Week (Day 1-7)</h4>
+                                        <span class="section-status">In Progress</span>
+                                    </div>
+                                    <div class="checklist-items">
+                                        <div class="checklist-item completed">
+                                            <i class="fas fa-check"></i>
+                                            <span>Complete HR paperwork and documentation</span>
+                                            <span class="completed-by">Maria Garcia</span>
+                                        </div>
+                                        <div class="checklist-item completed">
+                                            <i class="fas fa-check"></i>
+                                            <span>Attend company orientation session</span>
+                                            <span class="completed-by">Maria Garcia</span>
+                                        </div>
+                                        <div class="checklist-item completed">
+                                            <i class="fas fa-check"></i>
+                                            <span>Meet with direct manager and team</span>
+                                            <span class="completed-by">Robert Taylor</span>
+                                        </div>
+                                        <div class="checklist-item active">
+                                            <i class="fas fa-circle"></i>
+                                            <span>Complete mandatory training modules</span>
+                                            <span class="due-date">Due: Aug 2, 2025</span>
+                                        </div>
+                                        <div class="checklist-item pending">
+                                            <i class="fas fa-circle"></i>
+                                            <span>Department-specific orientation</span>
+                                            <span class="assigned-to">Finance Team</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="timeline-section pending">
+                                    <div class="section-header">
+                                        <h4><i class="fas fa-circle"></i> First Month (Day 8-30)</h4>
+                                        <span class="section-status">Pending</span>
+                                    </div>
+                                    <div class="checklist-items">
+                                        <div class="checklist-item pending">
+                                            <i class="fas fa-circle"></i>
+                                            <span>Shadow senior team members</span>
+                                            <span class="assigned-to">David Brown</span>
+                                        </div>
+                                        <div class="checklist-item pending">
+                                            <i class="fas fa-circle"></i>
+                                            <span>Begin working on real projects</span>
+                                            <span class="assigned-to">Robert Taylor</span>
+                                        </div>
+                                        <div class="checklist-item pending">
+                                            <i class="fas fa-circle"></i>
+                                            <span>Complete job-specific training</span>
+                                            <span class="assigned-to">Maria Garcia</span>
+                                        </div>
+                                        <div class="checklist-item pending">
+                                            <i class="fas fa-circle"></i>
+                                            <span>30-day check-in meeting</span>
+                                            <span class="assigned-to">HR Team</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="timeline-section pending">
+                                    <div class="section-header">
+                                        <h4><i class="fas fa-circle"></i> 90-Day Review</h4>
+                                        <span class="section-status">Pending</span>
+                                    </div>
+                                    <div class="checklist-items">
+                                        <div class="checklist-item pending">
+                                            <i class="fas fa-circle"></i>
+                                            <span>Performance evaluation</span>
+                                            <span class="assigned-to">Robert Taylor</span>
+                                        </div>
+                                        <div class="checklist-item pending">
+                                            <i class="fas fa-circle"></i>
+                                            <span>Goal setting for next quarter</span>
+                                            <span class="assigned-to">Robert Taylor</span>
+                                        </div>
+                                        <div class="checklist-item pending">
+                                            <i class="fas fa-circle"></i>
+                                            <span>Feedback session with HR</span>
+                                            <span class="assigned-to">HR Team</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="onboarding-actions">
+                                <button class="btn btn-outline" onclick="updateProgress('OB001')">
+                                    <i class="fas fa-edit"></i> Update Progress
+                                </button>
+                                <button class="btn btn-primary" onclick="sendReminder('OB001')">
+                                    <i class="fas fa-bell"></i> Send Reminder
+                                </button>
+                                <button class="btn btn-success" onclick="scheduleCheckIn('OB001')">
+                                    <i class="fas fa-calendar"></i> Schedule Check-in
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="onboarding-card early-stage">
+                            <div class="employee-header">
+                                <div class="employee-info">
+                                    <img src="https://via.placeholder.com/60" alt="Avatar">
+                                    <div>
+                                        <h3>Alex Rodriguez</h3>
+                                        <span class="position">Senior Full Stack Developer</span>
+                                        <span class="start-date">Started: Aug 1, 2025</span>
+                                    </div>
+                                </div>
+                                <div class="onboarding-progress">
+                                    <div class="progress-circle">
+                                        <div class="circle-progress-25">
+                                            <span>25%</span>
+                                        </div>
+                                    </div>
+                                    <span class="progress-label">Day 1 of 14</span>
+                                </div>
+                            </div>
+
+                            <div class="current-tasks">
+                                <h4>Today's Tasks</h4>
+                                <div class="task-list">
+                                    <div class="task-item active">
+                                        <i class="fas fa-clock"></i>
+                                        <span>HR Documentation (In Progress)</span>
+                                        <span class="time">Started 9:00 AM</span>
+                                    </div>
+                                    <div class="task-item upcoming">
+                                        <i class="fas fa-circle"></i>
+                                        <span>Company Orientation</span>
+                                        <span class="time">11:00 AM</span>
+                                    </div>
+                                    <div class="task-item upcoming">
+                                        <i class="fas fa-circle"></i>
+                                        <span>Meet Development Team</span>
+                                        <span class="time">2:00 PM</span>
+                                    </div>
+                                    <div class="task-item upcoming">
+                                        <i class="fas fa-circle"></i>
+                                        <span>IT Setup & Training</span>
+                                        <span class="time">3:30 PM</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="onboarding-actions">
+                                <button class="btn btn-outline" onclick="updateProgress('OB002')">
+                                    <i class="fas fa-edit"></i> Update Progress
+                                </button>
+                                <button class="btn btn-primary" onclick="viewSchedule('OB002')">
+                                    <i class="fas fa-calendar"></i> View Schedule
+                                </button>
+                                <button class="btn btn-success" onclick="checkIn('OB002')">
+                                    <i class="fas fa-comments"></i> Check In
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="upcoming" style="display: none;">
+                    <div class="upcoming-hires">
+                        <div class="hire-card">
+                            <div class="hire-info">
+                                <img src="https://via.placeholder.com/60" alt="Avatar">
+                                <div>
+                                    <h3>Jennifer Liu</h3>
+                                    <span class="position">Marketing Specialist</span>
+                                    <span class="start-date">Start Date: Aug 15, 2025</span>
+                                </div>
+                            </div>
+                            <div class="prep-status">
+                                <div class="prep-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 60%"></div>
+                                    </div>
+                                    <span>60% Prepared</span>
+                                </div>
+                                <div class="days-remaining">
+                                    <span>14 days to start</span>
+                                </div>
+                            </div>
+                            <div class="prep-tasks">
+                                <div class="task completed">
+                                    <i class="fas fa-check"></i>
+                                    <span>Workspace prepared</span>
+                                </div>
+                                <div class="task completed">
+                                    <i class="fas fa-check"></i>
+                                    <span>Equipment ordered</span>
+                                </div>
+                                <div class="task pending">
+                                    <i class="fas fa-circle"></i>
+                                    <span>System accounts creation</span>
+                                </div>
+                                <div class="task pending">
+                                    <i class="fas fa-circle"></i>
+                                    <span>Orientation scheduling</span>
+                                </div>
+                            </div>
+                            <div class="hire-actions">
+                                <button class="btn btn-outline" onclick="viewPrep('HIRE001')">
+                                    <i class="fas fa-list"></i> View Prep List
+                                </button>
+                                <button class="btn btn-primary" onclick="startOnboarding('HIRE001')">
+                                    <i class="fas fa-play"></i> Start Onboarding
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="hire-card">
+                            <div class="hire-info">
+                                <img src="https://via.placeholder.com/60" alt="Avatar">
+                                <div>
+                                    <h3>Thomas Anderson</h3>
+                                    <span class="position">Software Engineer</span>
+                                    <span class="start-date">Start Date: Aug 22, 2025</span>
+                                </div>
+                            </div>
+                            <div class="prep-status">
+                                <div class="prep-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 30%"></div>
+                                    </div>
+                                    <span>30% Prepared</span>
+                                </div>
+                                <div class="days-remaining">
+                                    <span>21 days to start</span>
+                                </div>
+                            </div>
+                            <div class="prep-tasks">
+                                <div class="task completed">
+                                    <i class="fas fa-check"></i>
+                                    <span>Welcome email sent</span>
+                                </div>
+                                <div class="task pending">
+                                    <i class="fas fa-circle"></i>
+                                    <span>Workspace preparation</span>
+                                </div>
+                                <div class="task pending">
+                                    <i class="fas fa-circle"></i>
+                                    <span>Equipment ordering</span>
+                                </div>
+                                <div class="task pending">
+                                    <i class="fas fa-circle"></i>
+                                    <span>System setup</span>
+                                </div>
+                            </div>
+                            <div class="hire-actions">
+                                <button class="btn btn-outline" onclick="viewPrep('HIRE002')">
+                                    <i class="fas fa-list"></i> View Prep List
+                                </button>
+                                <button class="btn btn-primary" onclick="assignTasks('HIRE002')">
+                                    <i class="fas fa-tasks"></i> Assign Tasks
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="completed" style="display: none;">
+                    <div class="completed-onboarding">
+                        <div class="completed-summary">
+                            <div class="summary-stats">
+                                <div class="stat-card">
+                                    <span class="stat-number">12</span>
+                                    <span class="stat-label">Completed This Quarter</span>
+                                </div>
+                                <div class="stat-card">
+                                    <span class="stat-number">96%</span>
+                                    <span class="stat-label">Success Rate</span>
+                                </div>
+                                <div class="stat-card">
+                                    <span class="stat-number">13.5</span>
+                                    <span class="stat-label">Avg Days to Complete</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="completed-list">
+                            <div class="completed-card">
+                                <div class="completion-info">
+                                    <img src="https://via.placeholder.com/50" alt="Avatar">
+                                    <div>
+                                        <h4>James Wilson</h4>
+                                        <span>Marketing Specialist</span>
+                                        <span class="completion-date">Completed: Jul 25, 2025</span>
+                                    </div>
+                                </div>
+                                <div class="completion-stats">
+                                    <div class="stat-item">
+                                        <label>Duration:</label>
+                                        <span>14 days</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <label>Completion Rate:</label>
+                                        <span>100%</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <label>Satisfaction:</label>
+                                        <div class="rating">
+                                            <i class="fas fa-star filled"></i>
+                                            <i class="fas fa-star filled"></i>
+                                            <i class="fas fa-star filled"></i>
+                                            <i class="fas fa-star filled"></i>
+                                            <i class="fas fa-star filled"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="completion-actions">
+                                    <button class="btn btn-outline" onclick="viewReport('OB003')">
+                                        <i class="fas fa-file-alt"></i> View Report
+                                    </button>
+                                    <button class="btn btn-primary" onclick="viewEmployee('EMP012')">
+                                        <i class="fas fa-user"></i> View Employee
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="completed-card">
+                                <div class="completion-info">
+                                    <img src="https://via.placeholder.com/50" alt="Avatar">
+                                    <div>
+                                        <h4>Sarah Kim</h4>
+                                        <span>HR Specialist</span>
+                                        <span class="completion-date">Completed: Jul 20, 2025</span>
+                                    </div>
+                                </div>
+                                <div class="completion-stats">
+                                    <div class="stat-item">
+                                        <label>Duration:</label>
+                                        <span>12 days</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <label>Completion Rate:</label>
+                                        <span>95%</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <label>Satisfaction:</label>
+                                        <div class="rating">
+                                            <i class="fas fa-star filled"></i>
+                                            <i class="fas fa-star filled"></i>
+                                            <i class="fas fa-star filled"></i>
+                                            <i class="fas fa-star filled"></i>
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="completion-actions">
+                                    <button class="btn btn-outline" onclick="viewReport('OB004')">
+                                        <i class="fas fa-file-alt"></i> View Report
+                                    </button>
+                                    <button class="btn btn-primary" onclick="viewEmployee('EMP011')">
+                                        <i class="fas fa-user"></i> View Employee
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="templates" style="display: none;">
+                    <div class="onboarding-templates">
+                        <div class="template-grid">
+                            <div class="template-card">
+                                <div class="template-header">
+                                    <h4>Standard Employee Onboarding</h4>
+                                    <span class="template-type">Default</span>
+                                </div>
+                                <div class="template-details">
+                                    <p>Comprehensive 30-day onboarding program for all new employees including orientation, training, and integration activities.</p>
+                                    <div class="template-stats">
+                                        <span>25 tasks</span>
+                                        <span>4 phases</span>
+                                        <span>30 days</span>
+                                    </div>
+                                </div>
+                                <div class="template-actions">
+                                    <button class="btn btn-outline" onclick="previewTemplate('TEMP001')">
+                                        <i class="fas fa-eye"></i> Preview
+                                    </button>
+                                    <button class="btn btn-primary" onclick="useTemplate('TEMP001')">
+                                        <i class="fas fa-plus"></i> Use Template
+                                    </button>
+                                    <button class="btn btn-secondary" onclick="editTemplate('TEMP001')">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="template-card">
+                                <div class="template-header">
+                                    <h4>IT Department Onboarding</h4>
+                                    <span class="template-type">Department-Specific</span>
+                                </div>
+                                <div class="template-details">
+                                    <p>Specialized onboarding for IT roles including technical setup, security protocols, and development environment configuration.</p>
+                                    <div class="template-stats">
+                                        <span>30 tasks</span>
+                                        <span>5 phases</span>
+                                        <span>21 days</span>
+                                    </div>
+                                </div>
+                                <div class="template-actions">
+                                    <button class="btn btn-outline" onclick="previewTemplate('TEMP002')">
+                                        <i class="fas fa-eye"></i> Preview
+                                    </button>
+                                    <button class="btn btn-primary" onclick="useTemplate('TEMP002')">
+                                        <i class="fas fa-plus"></i> Use Template
+                                    </button>
+                                    <button class="btn btn-secondary" onclick="editTemplate('TEMP002')">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="template-card">
+                                <div class="template-header">
+                                    <h4>Remote Employee Onboarding</h4>
+                                    <span class="template-type">Remote-Specific</span>
+                                </div>
+                                <div class="template-details">
+                                    <p>Adapted onboarding process for remote employees with virtual meetings, online training, and digital integration activities.</p>
+                                    <div class="template-stats">
+                                        <span>22 tasks</span>
+                                        <span>4 phases</span>
+                                        <span>28 days</span>
+                                    </div>
+                                </div>
+                                <div class="template-actions">
+                                    <button class="btn btn-outline" onclick="previewTemplate('TEMP003')">
+                                        <i class="fas fa-eye"></i> Preview
+                                    </button>
+                                    <button class="btn btn-primary" onclick="useTemplate('TEMP003')">
+                                        <i class="fas fa-plus"></i> Use Template
+                                    </button>
+                                    <button class="btn btn-secondary" onclick="editTemplate('TEMP003')">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="template-card create-new">
+                                <div class="create-template">
+                                    <i class="fas fa-plus-circle"></i>
+                                    <h4>Create New Template</h4>
+                                    <p>Build a custom onboarding template tailored to your specific needs</p>
+                                    <button class="btn btn-primary" onclick="createTemplate()">
+                                        <i class="fas fa-plus"></i> Create Template
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function showOnboardingTab(tabName) {
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.style.display = 'none');
+            
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabName).style.display = 'block';
+            event.target.classList.add('active');
+        }
+
+        function createOnboardingPlan() {
+            alert('Create new onboarding plan');
+        }
+
+        function generateReport() {
+            alert('Generate onboarding report');
+        }
+
+        function updateProgress(obId) {
+            alert('Update onboarding progress: ' + obId);
+        }
+
+        function sendReminder(obId) {
+            alert('Send reminder for onboarding: ' + obId);
+        }
+
+        function scheduleCheckIn(obId) {
+            alert('Schedule check-in for: ' + obId);
+        }
+
+        function viewSchedule(obId) {
+            alert('View schedule for: ' + obId);
+        }
+
+        function checkIn(obId) {
+            alert('Perform check-in for: ' + obId);
+        }
+
+        function viewPrep(hireId) {
+            alert('View preparation list for: ' + hireId);
+        }
+
+        function startOnboarding(hireId) {
+            alert('Start onboarding for: ' + hireId);
+        }
+
+        function assignTasks(hireId) {
+            alert('Assign preparation tasks for: ' + hireId);
+        }
+
+        function viewReport(obId) {
+            alert('View onboarding report for: ' + obId);
+        }
+
+        function viewEmployee(empId) {
+            alert('View employee profile: ' + empId);
+        }
+
+        function previewTemplate(tempId) {
+            alert('Preview template: ' + tempId);
+        }
+
+        function useTemplate(tempId) {
+            alert('Use template: ' + tempId);
+        }
+
+        function editTemplate(tempId) {
+            alert('Edit template: ' + tempId);
+        }
+
+        function createTemplate() {
+            alert('Create new onboarding template');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performance Reviews - Employee Management System</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-users"></i>
+                    <h1>EMS Pro</h1>
+                </div>
+                <div class="user-info">
+                    <span>Welcome, Admin</span>
+                    <button class="logout-btn"><i class="fas fa-sign-out-alt"></i></button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="sidebar">
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="../dashboard.html">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../employee.html">
+                        <i class="fas fa-users"></i>
+                        <span>Employee Management</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../attendance.html">
+                        <i class="fas fa-clock"></i>
+                        <span>Attendance & Leave</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../payroll.html">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>Payroll & Finance</span>
+                    </a>
+                </li>
+                <li class="nav-item active">
+                    <a href="../performance.html">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Performance</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../recruitment.html">
+                        <i class="fas fa-user-plus"></i>
+                        <span>Recruitment</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../system.html">
+                        <i class="fas fa-cog"></i>
+                        <span>System Management</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="module active">
+                <div class="module-header">
+                    <h2><i class="fas fa-clipboard-list"></i> Performance Reviews & Appraisals</h2>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary" onclick="history.back()">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button class="btn btn-primary" onclick="scheduleReview()">
+                            <i class="fas fa-calendar-plus"></i> Schedule Review
+                        </button>
+                        <button class="btn btn-success" onclick="createTemplate()">
+                            <i class="fas fa-file-alt"></i> Create Template
+                        </button>
+                    </div>
+                </div>
+
+                <div class="review-tabs">
+                    <button class="tab-btn active" onclick="showReviewTab('pending')">Pending Reviews</button>
+                    <button class="tab-btn" onclick="showReviewTab('completed')">Completed</button>
+                    <button class="tab-btn" onclick="showReviewTab('scheduled')">Scheduled</button>
+                    <button class="tab-btn" onclick="showReviewTab('templates')">Templates</button>
+                </div>
+
+                <div class="tab-content" id="pending">
+                    <div class="reviews-list">
+                        <div class="review-card pending">
+                            <div class="review-header">
+                                <div class="employee-info">
+                                    <img src="https://via.placeholder.com/60" alt="Avatar">
+                                    <div>
+                                        <h4>John Smith</h4>
+                                        <span>Senior Developer</span>
+                                        <span class="review-type">Annual Performance Review</span>
+                                    </div>
+                                </div>
+                                <div class="review-status">
+                                    <span class="status overdue">Overdue</span>
+                                    <span class="due-date">Due: Jul 25, 2025</span>
+                                </div>
+                            </div>
+                            <div class="review-details">
+                                <div class="detail-row">
+                                    <div class="detail-item">
+                                        <label>Review Period</label>
+                                        <span>Jul 2024 - Jul 2025</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <label>Reviewer</label>
+                                        <span>Sarah Johnson (Manager)</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <label>Review Type</label>
+                                        <span>Annual Appraisal</span>
+                                    </div>
+                                </div>
+                                <div class="review-progress">
+                                    <div class="progress-steps">
+                                        <div class="step completed">
+                                            <i class="fas fa-check"></i>
+                                            <span>Self Assessment</span>
+                                        </div>
+                                        <div class="step active">
+                                            <i class="fas fa-clock"></i>
+                                            <span>Manager Review</span>
+                                        </div>
+                                        <div class="step">
+                                            <i class="fas fa-comments"></i>
+                                            <span>Discussion</span>
+                                        </div>
+                                        <div class="step">
+                                            <i class="fas fa-file-signature"></i>
+                                            <span>Finalization</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="review-actions">
+                                <button class="btn btn-primary" onclick="startReview('REV001')">
+                                    <i class="fas fa-play"></i> Start Review
+                                </button>
+                                <button class="btn btn-outline" onclick="viewReviewDetails('REV001')">
+                                    <i class="fas fa-eye"></i> View Details
+                                </button>
+                                <button class="btn btn-warning" onclick="sendReminder('REV001')">
+                                    <i class="fas fa-bell"></i> Send Reminder
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="review-card pending">
+                            <div class="review-header">
+                                <div class="employee-info">
+                                    <img src="https://via.placeholder.com/60" alt="Avatar">
+                                    <div>
+                                        <h4>Alex Chen</h4>
+                                        <span>Junior Developer</span>
+                                        <span class="review-type">Probation Review</span>
+                                    </div>
+                                </div>
+                                <div class="review-status">
+                                    <span class="status due-soon">Due Soon</span>
+                                    <span class="due-date">Due: Aug 8, 2025</span>
+                                </div>
+                            </div>
+                            <div class="review-details">
+                                <div class="detail-row">
+                                    <div class="detail-item">
+                                        <label>Review Period</label>
+                                        <span>May 2025 - Aug 2025</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <label>Reviewer</label>
+                                        <span>John Smith (Senior Dev)</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <label>Review Type</label>
+                                        <span>3-Month Probation</span>
+                                    </div>
+                                </div>
+                                <div class="review-progress">
+                                    <div class="progress-steps">
+                                        <div class="step">
+                                            <i class="fas fa-user"></i>
+                                            <span>Self Assessment</span>
+                                        </div>
+                                        <div class="step">
+                                            <i class="fas fa-user-tie"></i>
+                                            <span>Supervisor Review</span>
+                                        </div>
+                                        <div class="step">
+                                            <i class="fas fa-handshake"></i>
+                                            <span>HR Meeting</span>
+                                        </div>
+                                        <div class="step">
+                                            <i class="fas fa-check-circle"></i>
+                                            <span>Decision</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="review-actions">
+                                <button class="btn btn-primary" onclick="startReview('REV002')">
+                                    <i class="fas fa-play"></i> Start Review
+                                </button>
+                                <button class="btn btn-outline" onclick="viewReviewDetails('REV002')">
+                                    <i class="fas fa-eye"></i> View Details
+                                </button>
+                                <button class="btn btn-info" onclick="scheduleInterview('REV002')">
+                                    <i class="fas fa-calendar"></i> Schedule Meeting
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="completed" style="display: none;">
+                    <div class="reviews-list">
+                        <div class="review-card completed">
+                            <div class="review-header">
+                                <div class="employee-info">
+                                    <img src="https://via.placeholder.com/60" alt="Avatar">
+                                    <div>
+                                        <h4>Sarah Wilson</h4>
+                                        <span>Marketing Manager</span>
+                                        <span class="review-type">Mid-Year Review</span>
+                                    </div>
+                                </div>
+                                <div class="review-status">
+                                    <span class="status completed">Completed</span>
+                                    <span class="completion-date">Completed: Jun 15, 2025</span>
+                                </div>
+                            </div>
+                            <div class="review-summary">
+                                <div class="rating-summary">
+                                    <div class="overall-rating">
+                                        <span class="rating-label">Overall Rating:</span>
+                                        <div class="star-rating">
+                                            <i class="fas fa-star filled"></i>
+                                            <i class="fas fa-star filled"></i>
+                                            <i class="fas fa-star filled"></i>
+                                            <i class="fas fa-star filled"></i>
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                        <span class="rating-score">4.2/5</span>
+                                    </div>
+                                </div>
+                                <div class="key-achievements">
+                                    <h5>Key Achievements:</h5>
+                                    <ul>
+                                        <li>Increased lead conversion by 35%</li>
+                                        <li>Successfully launched new product campaign</li>
+                                        <li>Mentored 2 junior team members</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="review-actions">
+                                <button class="btn btn-outline" onclick="viewFullReview('REV003')">
+                                    <i class="fas fa-file-alt"></i> View Full Review
+                                </button>
+                                <button class="btn btn-primary" onclick="downloadReview('REV003')">
+                                    <i class="fas fa-download"></i> Download PDF
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="review-card completed">
+                            <div class="review-header">
+                                <div class="employee-info">
+                                    <img src="https://via.placeholder.com/60" alt="Avatar">
+                                    <div>
+                                        <h4>Michael Johnson</h4>
+                                        <span>Software Engineer</span>
+                                        <span class="review-type">Quarterly Review</span>
+                                    </div>
+                                </div>
+                                <div class="review-status">
+                                    <span class="status completed">Completed</span>
+                                    <span class="completion-date">Completed: Jun 30, 2025</span>
+                                </div>
+                            </div>
+                            <div class="review-summary">
+                                <div class="rating-summary">
+                                    <div class="overall-rating">
+                                        <span class="rating-label">Overall Rating:</span>
+                                        <div class="star-rating">
+                                            <i class="fas fa-star filled"></i>
+                                            <i class="fas fa-star filled"></i>
+                                            <i class="fas fa-star filled"></i>
+                                            <i class="fas fa-star filled"></i>
+                                            <i class="fas fa-star filled"></i>
+                                        </div>
+                                        <span class="rating-score">4.8/5</span>
+                                    </div>
+                                </div>
+                                <div class="key-achievements">
+                                    <h5>Key Achievements:</h5>
+                                    <ul>
+                                        <li>Completed React migration ahead of schedule</li>
+                                        <li>Reduced application load time by 40%</li>
+                                        <li>Contributed to open source projects</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="review-actions">
+                                <button class="btn btn-outline" onclick="viewFullReview('REV004')">
+                                    <i class="fas fa-file-alt"></i> View Full Review
+                                </button>
+                                <button class="btn btn-primary" onclick="downloadReview('REV004')">
+                                    <i class="fas fa-download"></i> Download PDF
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="scheduled" style="display: none;">
+                    <div class="scheduled-calendar">
+                        <div class="calendar-header">
+                            <button onclick="previousMonth()">&lt;</button>
+                            <h3>August 2025</h3>
+                            <button onclick="nextMonth()">&gt;</button>
+                        </div>
+                        <div class="calendar-grid">
+                            <div class="calendar-day">
+                                <span class="day-number">5</span>
+                                <div class="scheduled-review">
+                                    <span class="review-employee">Alex Chen</span>
+                                    <span class="review-time">2:00 PM</span>
+                                </div>
+                            </div>
+                            <div class="calendar-day">
+                                <span class="day-number">8</span>
+                                <div class="scheduled-review">
+                                    <span class="review-employee">Emma Davis</span>
+                                    <span class="review-time">10:00 AM</span>
+                                </div>
+                            </div>
+                            <div class="calendar-day">
+                                <span class="day-number">12</span>
+                                <div class="scheduled-review">
+                                    <span class="review-employee">Robert Taylor</span>
+                                    <span class="review-time">3:30 PM</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="templates" style="display: none;">
+                    <div class="templates-grid">
+                        <div class="template-card">
+                            <div class="template-header">
+                                <h4>Annual Performance Review</h4>
+                                <span class="template-type">Standard Template</span>
+                            </div>
+                            <div class="template-details">
+                                <p>Comprehensive annual review covering performance, goals, and development plans.</p>
+                                <div class="template-stats">
+                                    <span>15 sections</span>
+                                    <span>25 questions</span>
+                                    <span>Used 45 times</span>
+                                </div>
+                            </div>
+                            <div class="template-actions">
+                                <button class="btn btn-outline" onclick="previewTemplate('TEMP001')">
+                                    <i class="fas fa-eye"></i> Preview
+                                </button>
+                                <button class="btn btn-primary" onclick="useTemplate('TEMP001')">
+                                    <i class="fas fa-plus"></i> Use Template
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="template-card">
+                            <div class="template-header">
+                                <h4>Probation Review</h4>
+                                <span class="template-type">Probation Template</span>
+                            </div>
+                            <div class="template-details">
+                                <p>Focused review for employees in probation period with performance evaluation.</p>
+                                <div class="template-stats">
+                                    <span>8 sections</span>
+                                    <span>12 questions</span>
+                                    <span>Used 12 times</span>
+                                </div>
+                            </div>
+                            <div class="template-actions">
+                                <button class="btn btn-outline" onclick="previewTemplate('TEMP002')">
+                                    <i class="fas fa-eye"></i> Preview
+                                </button>
+                                <button class="btn btn-primary" onclick="useTemplate('TEMP002')">
+                                    <i class="fas fa-plus"></i> Use Template
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="template-card">
+                            <div class="template-header">
+                                <h4>360-Degree Feedback</h4>
+                                <span class="template-type">Multi-source Template</span>
+                            </div>
+                            <div class="template-details">
+                                <p>Comprehensive feedback from peers, subordinates, and supervisors.</p>
+                                <div class="template-stats">
+                                    <span>12 sections</span>
+                                    <span>30 questions</span>
+                                    <span>Used 8 times</span>
+                                </div>
+                            </div>
+                            <div class="template-actions">
+                                <button class="btn btn-outline" onclick="previewTemplate('TEMP003')">
+                                    <i class="fas fa-eye"></i> Preview
+                                </button>
+                                <button class="btn btn-primary" onclick="useTemplate('TEMP003')">
+                                    <i class="fas fa-plus"></i> Use Template
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function showReviewTab(tabName) {
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.style.display = 'none');
+            
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabName).style.display = 'block';
+            event.target.classList.add('active');
+        }
+
+        function scheduleReview() {
+            alert('Schedule new performance review');
+        }
+
+        function createTemplate() {
+            alert('Create new review template');
+        }
+
+        function startReview(reviewId) {
+            alert('Start performance review: ' + reviewId);
+        }
+
+        function viewReviewDetails(reviewId) {
+            alert('View review details: ' + reviewId);
+        }
+
+        function sendReminder(reviewId) {
+            alert('Send reminder for review: ' + reviewId);
+        }
+
+        function scheduleInterview(reviewId) {
+            alert('Schedule interview for review: ' + reviewId);
+        }
+
+        function viewFullReview(reviewId) {
+            alert('View full review: ' + reviewId);
+        }
+
+        function downloadReview(reviewId) {
+            alert('Download review PDF: ' + reviewId);
+        }
+
+        function previousMonth() {
+            alert('Show previous month');
+        }
+
+        function nextMonth() {
+            alert('Show next month');
+        }
+
+        function previewTemplate(templateId) {
+            alert('Preview template: ' + templateId);
+        }
+
+        function useTemplate(templateId) {
+            alert('Use template for new review: ' + templateId);
+        }
+    </script>
+</body>
+</html>

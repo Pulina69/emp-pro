@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave Management - Employee Management System</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-users"></i>
+                    <h1>EMS Pro</h1>
+                </div>
+                <div class="user-info">
+                    <span>Welcome, Admin</span>
+                    <button class="logout-btn"><i class="fas fa-sign-out-alt"></i></button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="sidebar">
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="../dashboard.html">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../employee.html">
+                        <i class="fas fa-users"></i>
+                        <span>Employee Management</span>
+                    </a>
+                </li>
+                <li class="nav-item active">
+                    <a href="../attendance.html">
+                        <i class="fas fa-clock"></i>
+                        <span>Attendance & Leave</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../payroll.html">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>Payroll & Finance</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../performance.html">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Performance</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../recruitment.html">
+                        <i class="fas fa-user-plus"></i>
+                        <span>Recruitment</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../system.html">
+                        <i class="fas fa-cog"></i>
+                        <span>System Management</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="module active">
+                <div class="module-header">
+                    <h2><i class="fas fa-calendar-alt"></i> Leave Management</h2>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary" onclick="history.back()">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button class="btn btn-primary" onclick="addLeaveRequest()">
+                            <i class="fas fa-plus"></i> Add Leave Request
+                        </button>
+                    </div>
+                </div>
+
+                <div class="leave-tabs">
+                    <button class="tab-btn active" onclick="showLeaveTab('pending')">Pending Requests</button>
+                    <button class="tab-btn" onclick="showLeaveTab('approved')">Approved</button>
+                    <button class="tab-btn" onclick="showLeaveTab('rejected')">Rejected</button>
+                    <button class="tab-btn" onclick="showLeaveTab('balances')">Leave Balances</button>
+                </div>
+
+                <div class="tab-content" id="pending">
+                    <div class="leave-requests">
+                        <div class="leave-request-card pending">
+                            <div class="request-header">
+                                <div class="employee-info">
+                                    <img src="https://via.placeholder.com/50" alt="Avatar">
+                                    <div>
+                                        <h4>Sarah Wilson</h4>
+                                        <span>Marketing Manager</span>
+                                    </div>
+                                </div>
+                                <div class="request-status">
+                                    <span class="status pending">Pending</span>
+                                    <span class="request-date">Submitted: Jul 28, 2025</span>
+                                </div>
+                            </div>
+                            <div class="request-details">
+                                <div class="detail-row">
+                                    <div class="detail-item">
+                                        <label>Leave Type</label>
+                                        <span>Annual Leave</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <label>Duration</label>
+                                        <span>5 days</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <label>From Date</label>
+                                        <span>Aug 5, 2025</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <label>To Date</label>
+                                        <span>Aug 9, 2025</span>
+                                    </div>
+                                </div>
+                                <div class="request-reason">
+                                    <label>Reason:</label>
+                                    <p>Family vacation to celebrate wedding anniversary</p>
+                                </div>
+                            </div>
+                            <div class="request-actions">
+                                <button class="btn btn-success" onclick="approveLeave('REQ001')">
+                                    <i class="fas fa-check"></i> Approve
+                                </button>
+                                <button class="btn btn-danger" onclick="rejectLeave('REQ001')">
+                                    <i class="fas fa-times"></i> Reject
+                                </button>
+                                <button class="btn btn-outline" onclick="viewLeaveDetails('REQ001')">
+                                    <i class="fas fa-eye"></i> View Details
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="leave-request-card pending">
+                            <div class="request-header">
+                                <div class="employee-info">
+                                    <img src="https://via.placeholder.com/50" alt="Avatar">
+                                    <div>
+                                        <h4>Alex Chen</h4>
+                                        <span>Junior Developer</span>
+                                    </div>
+                                </div>
+                                <div class="request-status">
+                                    <span class="status pending">Pending</span>
+                                    <span class="request-date">Submitted: Jul 30, 2025</span>
+                                </div>
+                            </div>
+                            <div class="request-details">
+                                <div class="detail-row">
+                                    <div class="detail-item">
+                                        <label>Leave Type</label>
+                                        <span>Sick Leave</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <label>Duration</label>
+                                        <span>2 days</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <label>From Date</label>
+                                        <span>Aug 1, 2025</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <label>To Date</label>
+                                        <span>Aug 2, 2025</span>
+                                    </div>
+                                </div>
+                                <div class="request-reason">
+                                    <label>Reason:</label>
+                                    <p>Medical appointment and recovery</p>
+                                </div>
+                            </div>
+                            <div class="request-actions">
+                                <button class="btn btn-success" onclick="approveLeave('REQ002')">
+                                    <i class="fas fa-check"></i> Approve
+                                </button>
+                                <button class="btn btn-danger" onclick="rejectLeave('REQ002')">
+                                    <i class="fas fa-times"></i> Reject
+                                </button>
+                                <button class="btn btn-outline" onclick="viewLeaveDetails('REQ002')">
+                                    <i class="fas fa-eye"></i> View Details
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="approved" style="display: none;">
+                    <div class="leave-requests">
+                        <div class="leave-request-card approved">
+                            <div class="request-header">
+                                <div class="employee-info">
+                                    <img src="https://via.placeholder.com/50" alt="Avatar">
+                                    <div>
+                                        <h4>John Smith</h4>
+                                        <span>Senior Developer</span>
+                                    </div>
+                                </div>
+                                <div class="request-status">
+                                    <span class="status approved">Approved</span>
+                                    <span class="request-date">Approved: Jul 25, 2025</span>
+                                </div>
+                            </div>
+                            <div class="request-details">
+                                <div class="detail-row">
+                                    <div class="detail-item">
+                                        <label>Leave Type</label>
+                                        <span>Personal Leave</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <label>Duration</label>
+                                        <span>3 days</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <label>From Date</label>
+                                        <span>Aug 12, 2025</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <label>To Date</label>
+                                        <span>Aug 14, 2025</span>
+                                    </div>
+                                </div>
+                                <div class="approved-by">
+                                    <span>Approved by: <strong>Sarah Johnson</strong> on Jul 25, 2025</span>
+                                </div>
+                            </div>
+                            <div class="request-actions">
+                                <button class="btn btn-outline" onclick="viewLeaveDetails('REQ003')">
+                                    <i class="fas fa-eye"></i> View Details
+                                </button>
+                                <button class="btn btn-warning" onclick="cancelLeave('REQ003')">
+                                    <i class="fas fa-ban"></i> Cancel Leave
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="rejected" style="display: none;">
+                    <div class="leave-requests">
+                        <div class="leave-request-card rejected">
+                            <div class="request-header">
+                                <div class="employee-info">
+                                    <img src="https://via.placeholder.com/50" alt="Avatar">
+                                    <div>
+                                        <h4>Emma Davis</h4>
+                                        <span>Software Developer</span>
+                                    </div>
+                                </div>
+                                <div class="request-status">
+                                    <span class="status rejected">Rejected</span>
+                                    <span class="request-date">Rejected: Jul 26, 2025</span>
+                                </div>
+                            </div>
+                            <div class="request-details">
+                                <div class="detail-row">
+                                    <div class="detail-item">
+                                        <label>Leave Type</label>
+                                        <span>Annual Leave</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <label>Duration</label>
+                                        <span>7 days</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <label>From Date</label>
+                                        <span>Aug 8, 2025</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <label>To Date</label>
+                                        <span>Aug 16, 2025</span>
+                                    </div>
+                                </div>
+                                <div class="rejection-reason">
+                                    <label>Rejection Reason:</label>
+                                    <p>Project deadline conflicts. Alternative dates suggested.</p>
+                                </div>
+                            </div>
+                            <div class="request-actions">
+                                <button class="btn btn-outline" onclick="viewLeaveDetails('REQ004')">
+                                    <i class="fas fa-eye"></i> View Details
+                                </button>
+                                <button class="btn btn-primary" onclick="suggestAlternative('REQ004')">
+                                    <i class="fas fa-calendar"></i> Suggest Dates
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="balances" style="display: none;">
+                    <div class="leave-balances">
+                        <div class="balance-card">
+                            <div class="employee-info">
+                                <img src="https://via.placeholder.com/60" alt="Avatar">
+                                <div>
+                                    <h4>John Smith</h4>
+                                    <span>Senior Developer</span>
+                                </div>
+                            </div>
+                            <div class="balance-details">
+                                <div class="balance-item">
+                                    <label>Annual Leave</label>
+                                    <div class="balance-bar">
+                                        <div class="balance-used" style="width: 60%"></div>
+                                    </div>
+                                    <span>12/20 days used</span>
+                                </div>
+                                <div class="balance-item">
+                                    <label>Sick Leave</label>
+                                    <div class="balance-bar">
+                                        <div class="balance-used" style="width: 20%"></div>
+                                    </div>
+                                    <span>2/10 days used</span>
+                                </div>
+                                <div class="balance-item">
+                                    <label>Personal Leave</label>
+                                    <div class="balance-bar">
+                                        <div class="balance-used" style="width: 40%"></div>
+                                    </div>
+                                    <span>2/5 days used</span>
+                                </div>
+                            </div>
+                            <div class="balance-actions">
+                                <button class="btn btn-outline" onclick="viewBalanceHistory('EMP001')">
+                                    <i class="fas fa-history"></i> History
+                                </button>
+                                <button class="btn btn-primary" onclick="adjustBalance('EMP001')">
+                                    <i class="fas fa-edit"></i> Adjust
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="balance-card">
+                            <div class="employee-info">
+                                <img src="https://via.placeholder.com/60" alt="Avatar">
+                                <div>
+                                    <h4>Sarah Wilson</h4>
+                                    <span>Marketing Manager</span>
+                                </div>
+                            </div>
+                            <div class="balance-details">
+                                <div class="balance-item">
+                                    <label>Annual Leave</label>
+                                    <div class="balance-bar">
+                                        <div class="balance-used" style="width: 75%"></div>
+                                    </div>
+                                    <span>15/20 days used</span>
+                                </div>
+                                <div class="balance-item">
+                                    <label>Sick Leave</label>
+                                    <div class="balance-bar">
+                                        <div class="balance-used" style="width: 10%"></div>
+                                    </div>
+                                    <span>1/10 days used</span>
+                                </div>
+                                <div class="balance-item">
+                                    <label>Personal Leave</label>
+                                    <div class="balance-bar">
+                                        <div class="balance-used" style="width: 0%"></div>
+                                    </div>
+                                    <span>0/5 days used</span>
+                                </div>
+                            </div>
+                            <div class="balance-actions">
+                                <button class="btn btn-outline" onclick="viewBalanceHistory('EMP002')">
+                                    <i class="fas fa-history"></i> History
+                                </button>
+                                <button class="btn btn-primary" onclick="adjustBalance('EMP002')">
+                                    <i class="fas fa-edit"></i> Adjust
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function showLeaveTab(tabName) {
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.style.display = 'none');
+            
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabName).style.display = 'block';
+            event.target.classList.add('active');
+        }
+
+        function addLeaveRequest() {
+            alert('Add new leave request');
+        }
+
+        function approveLeave(reqId) {
+            alert('Leave request ' + reqId + ' approved');
+        }
+
+        function rejectLeave(reqId) {
+            alert('Leave request ' + reqId + ' rejected');
+        }
+
+        function viewLeaveDetails(reqId) {
+            alert('View details for request ' + reqId);
+        }
+
+        function cancelLeave(reqId) {
+            alert('Cancel leave request ' + reqId);
+        }
+
+        function suggestAlternative(reqId) {
+            alert('Suggest alternative dates for request ' + reqId);
+        }
+
+        function viewBalanceHistory(empId) {
+            alert('View leave balance history for ' + empId);
+        }
+
+        function adjustBalance(empId) {
+            alert('Adjust leave balance for ' + empId);
+        }
+    </script>
+</body>
+</html>

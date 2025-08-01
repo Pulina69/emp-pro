@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Attendance - Employee Management System</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-users"></i>
+                    <h1>EMS Pro</h1>
+                </div>
+                <div class="user-info">
+                    <span>Welcome, Admin</span>
+                    <button class="logout-btn"><i class="fas fa-sign-out-alt"></i></button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="sidebar">
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="../dashboard.html">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../employee.html">
+                        <i class="fas fa-users"></i>
+                        <span>Employee Management</span>
+                    </a>
+                </li>
+                <li class="nav-item active">
+                    <a href="../attendance.html">
+                        <i class="fas fa-clock"></i>
+                        <span>Attendance & Leave</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../payroll.html">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>Payroll & Finance</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../performance.html">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Performance</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../recruitment.html">
+                        <i class="fas fa-user-plus"></i>
+                        <span>Recruitment</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../system.html">
+                        <i class="fas fa-cog"></i>
+                        <span>System Management</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="module active">
+                <div class="module-header">
+                    <h2><i class="fas fa-clock"></i> Daily Attendance Tracking</h2>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary" onclick="history.back()">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button class="btn btn-primary" onclick="markAttendance()">
+                            <i class="fas fa-check"></i> Mark Attendance
+                        </button>
+                        <button class="btn btn-success" onclick="exportAttendance()">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                </div>
+
+                <div class="attendance-summary">
+                    <div class="date-selector">
+                        <button onclick="previousDay()">&lt;</button>
+                        <span id="currentDate">August 1, 2025</span>
+                        <button onclick="nextDay()">&gt;</button>
+                    </div>
+                    <div class="summary-stats">
+                        <div class="stat-card present">
+                            <i class="fas fa-user-check"></i>
+                            <div>
+                                <span class="stat-number">45</span>
+                                <span class="stat-label">Present</span>
+                            </div>
+                        </div>
+                        <div class="stat-card absent">
+                            <i class="fas fa-user-times"></i>
+                            <div>
+                                <span class="stat-number">5</span>
+                                <span class="stat-label">Absent</span>
+                            </div>
+                        </div>
+                        <div class="stat-card late">
+                            <i class="fas fa-user-clock"></i>
+                            <div>
+                                <span class="stat-number">3</span>
+                                <span class="stat-label">Late</span>
+                            </div>
+                        </div>
+                        <div class="stat-card leave">
+                            <i class="fas fa-user-minus"></i>
+                            <div>
+                                <span class="stat-number">7</span>
+                                <span class="stat-label">On Leave</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="attendance-filters">
+                    <input type="text" placeholder="Search employee..." id="searchEmployee">
+                    <select id="departmentFilter">
+                        <option value="">All Departments</option>
+                        <option value="IT">IT</option>
+                        <option value="HR">HR</option>
+                        <option value="Finance">Finance</option>
+                        <option value="Marketing">Marketing</option>
+                    </select>
+                    <select id="statusFilter">
+                        <option value="">All Status</option>
+                        <option value="present">Present</option>
+                        <option value="absent">Absent</option>
+                        <option value="late">Late</option>
+                        <option value="leave">On Leave</option>
+                    </select>
+                </div>
+
+                <div class="attendance-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Department</th>
+                                <th>Check In</th>
+                                <th>Check Out</th>
+                                <th>Working Hours</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="employee-info">
+                                        <img src="https://via.placeholder.com/40" alt="Avatar">
+                                        <div>
+                                            <strong>John Smith</strong>
+                                            <span>EMP001</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>IT</td>
+                                <td>09:00 AM</td>
+                                <td>06:15 PM</td>
+                                <td>9h 15m</td>
+                                <td><span class="status present">Present</span></td>
+                                <td>
+                                    <button class="btn-icon" onclick="editAttendance('EMP001')">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-icon" onclick="viewDetails('EMP001')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="employee-info">
+                                        <img src="https://via.placeholder.com/40" alt="Avatar">
+                                        <div>
+                                            <strong>Sarah Wilson</strong>
+                                            <span>EMP002</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Marketing</td>
+                                <td>09:15 AM</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td><span class="status late">Late</span></td>
+                                <td>
+                                    <button class="btn-icon" onclick="editAttendance('EMP002')">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-icon" onclick="viewDetails('EMP002')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="employee-info">
+                                        <img src="https://via.placeholder.com/40" alt="Avatar">
+                                        <div>
+                                            <strong>Michael Johnson</strong>
+                                            <span>EMP003</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>IT</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td><span class="status absent">Absent</span></td>
+                                <td>
+                                    <button class="btn-icon" onclick="editAttendance('EMP003')">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-icon" onclick="markPresent('EMP003')">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="employee-info">
+                                        <img src="https://via.placeholder.com/40" alt="Avatar">
+                                        <div>
+                                            <strong>Lisa Anderson</strong>
+                                            <span>EMP004</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>HR</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td><span class="status leave">Annual Leave</span></td>
+                                <td>
+                                    <button class="btn-icon" onclick="viewDetails('EMP004')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn-icon" onclick="viewLeave('EMP004')">
+                                        <i class="fas fa-calendar"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="employee-info">
+                                        <img src="https://via.placeholder.com/40" alt="Avatar">
+                                        <div>
+                                            <strong>David Brown</strong>
+                                            <span>EMP005</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Finance</td>
+                                <td>08:45 AM</td>
+                                <td>05:30 PM</td>
+                                <td>8h 45m</td>
+                                <td><span class="status present">Present</span></td>
+                                <td>
+                                    <button class="btn-icon" onclick="editAttendance('EMP005')">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-icon" onclick="viewDetails('EMP005')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="bulk-actions">
+                    <button class="btn btn-primary" onclick="bulkMarkPresent()">
+                        <i class="fas fa-check-double"></i> Mark All Present
+                    </button>
+                    <button class="btn btn-warning" onclick="sendAbsentNotification()">
+                        <i class="fas fa-bell"></i> Notify Absent
+                    </button>
+                    <button class="btn btn-info" onclick="generateReport()">
+                        <i class="fas fa-chart-bar"></i> Generate Report
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Edit Attendance Modal -->
+    <div id="editAttendanceModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Attendance</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group">
+                        <label>Employee</label>
+                        <input type="text" value="John Smith" readonly>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Check In Time</label>
+                            <input type="time" value="09:00">
+                        </div>
+                        <div class="form-group">
+                            <label>Check Out Time</label>
+                            <input type="time" value="18:15">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select>
+                            <option>Present</option>
+                            <option>Late</option>
+                            <option>Absent</option>
+                            <option>Half Day</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Notes</label>
+                        <textarea rows="3" placeholder="Additional notes..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveAttendance()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function markAttendance() {
+            alert('Mark attendance functionality');
+        }
+
+        function exportAttendance() {
+            alert('Export attendance data');
+        }
+
+        function previousDay() {
+            alert('Load previous day data');
+        }
+
+        function nextDay() {
+            alert('Load next day data');
+        }
+
+        function editAttendance(empId) {
+            document.getElementById('editAttendanceModal').style.display = 'block';
+        }
+
+        function viewDetails(empId) {
+            alert('View employee attendance details for ' + empId);
+        }
+
+        function markPresent(empId) {
+            alert('Mark employee ' + empId + ' as present');
+        }
+
+        function viewLeave(empId) {
+            alert('View leave details for ' + empId);
+        }
+
+        function closeModal() {
+            document.getElementById('editAttendanceModal').style.display = 'none';
+        }
+
+        function saveAttendance() {
+            alert('Attendance updated successfully');
+            closeModal();
+        }
+
+        function bulkMarkPresent() {
+            alert('Mark all selected employees as present');
+        }
+
+        function sendAbsentNotification() {
+            alert('Send notification to absent employees');
+        }
+
+        function generateReport() {
+            alert('Generate attendance report');
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('editAttendanceModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
