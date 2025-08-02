@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payroll Management - Employee Management System</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-users"></i>
+                    <h1>EMS Pro</h1>
+                </div>
+                <nav class="breadcrumb">
+                    <a href="/">Dashboard</a>
+                    <span>/</span>
+                    <span>Payroll Management</span>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="module active">
+                <div class="module-header">
+                    <h2><i class="fas fa-money-bill-wave"></i> Payroll Management</h2>
+                    <div class="header-actions">
+                        <button class="btn btn-primary" onclick="showProcessPayrollForm()">
+                            <i class="fas fa-calculator"></i> Process Payroll
+                        </button>
+                        <button class="btn btn-secondary" onclick="generatePayrollReport()">
+                            <i class="fas fa-file-pdf"></i> Generate Report
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Payroll Statistics -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 th:text="'$' + ${totalSalary}">$0</h3>
+                            <p>Total Monthly Salary</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 th:text="${processedEmployees}">0</h3>
+                            <p>Processed This Month</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 th:text="${pendingPayroll}">0</h3>
+                            <p>Pending Processing</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 th:text="'$' + ${totalDeductions}">$0</h3>
+                            <p>Total Deductions</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Process Payroll Form -->
+                <div id="processPayrollForm" class="form-container" style="display: none;">
+                    <div class="form-header">
+                        <h3>Process Payroll</h3>
+                        <button class="close-btn" onclick="hideProcessPayrollForm()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <form action="/web/payroll/process" method="post" class="form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="payrollMonth">Payroll Month:</label>
+                                <input type="month" id="payrollMonth" name="payrollMonth" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="payrollType">Payroll Type:</label>
+                                <select id="payrollType" name="payrollType" required>
+                                    <option value="">Select Type</option>
+                                    <option value="MONTHLY">Monthly</option>
+                                    <option value="WEEKLY">Weekly</option>
+                                    <option value="BIWEEKLY">Bi-weekly</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" name="includeBonus" value="true">
+                                Include Performance Bonus
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" name="includeOvertime" value="true" checked>
+                                Include Overtime Pay
+                            </label>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="hideProcessPayrollForm()">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Process Payroll</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Payroll Records Table -->
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3>Payroll Records</h3>
+                        <div class="table-filters">
+                            <select id="monthFilter" onchange="filterByMonth()">
+                                <option value="">All Months</option>
+                                <option value="2024-01">January 2024</option>
+                                <option value="2024-02">February 2024</option>
+                                <option value="2024-03">March 2024</option>
+                            </select>
+                            <select id="statusFilter" onchange="filterByStatus()">
+                                <option value="">All Status</option>
+                                <option value="PROCESSED">Processed</option>
+                                <option value="PENDING">Pending</option>
+                                <option value="PAID">Paid</option>
+                            </select>
+                        </div>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Basic Salary</th>
+                                <th>Overtime</th>
+                                <th>Bonus</th>
+                                <th>Gross Pay</th>
+                                <th>Deductions</th>
+                                <th>Net Pay</th>
+                                <th>Pay Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="payroll : ${payrollRecords}">
+                                <td>
+                                    <div class="employee-info">
+                                        <strong th:text="${payroll.employee.firstName + ' ' + payroll.employee.lastName}">John Doe</strong>
+                                        <small th:text="${payroll.employee.employeeId}">EMP001</small>
+                                    </div>
+                                </td>
+                                <td th:text="'$' + ${payroll.basicSalary}">$5000</td>
+                                <td th:text="'$' + ${payroll.overtimePay}">$200</td>
+                                <td th:text="'$' + ${payroll.bonus}">$300</td>
+                                <td th:text="'$' + ${payroll.grossPay}">$5500</td>
+                                <td th:text="'$' + ${payroll.totalDeductions}">$1100</td>
+                                <td>
+                                    <strong th:text="'$' + ${payroll.netPay}" class="net-pay">$4400</strong>
+                                </td>
+                                <td th:text="${#temporals.format(payroll.payDate, 'MMM dd, yyyy')}">Mar 01, 2024</td>
+                                <td>
+                                    <span class="status-badge" th:classappend="${payroll.status.toLowerCase()}" 
+                                          th:text="${payroll.status}">PROCESSED</span>
+                                </td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-sm btn-info" th:onclick="'viewPayslip(' + ${payroll.id} + ')'" title="View Payslip">
+                                            <i class="fas fa-file-alt"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-success" th:onclick="'downloadPayslip(' + ${payroll.id} + ')'" title="Download PDF">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                        <form th:if="${payroll.status == 'PROCESSED'}" action="/web/payroll/mark-paid" method="post" style="display: inline;">
+                                            <input type="hidden" name="id" th:value="${payroll.id}">
+                                            <button type="submit" class="btn btn-sm btn-primary" title="Mark as Paid">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Salary Structure -->
+                <div class="dashboard-section">
+                    <h3>Employee Salary Structure</h3>
+                    <div class="salary-grid">
+                        <div th:each="employee : ${employees}" class="salary-card">
+                            <div class="employee-header">
+                                <strong th:text="${employee.firstName + ' ' + employee.lastName}">John Doe</strong>
+                                <small th:text="${employee.employeeId + ' - ' + employee.department}">EMP001 - IT</small>
+                            </div>
+                            <div class="salary-details">
+                                <div class="salary-item">
+                                    <span>Basic Salary:</span>
+                                    <strong th:text="'$' + ${employee.salary}">$5000</strong>
+                                </div>
+                                <div class="salary-item">
+                                    <span>Position:</span>
+                                    <span th:text="${employee.position}">Software Developer</span>
+                                </div>
+                                <div class="salary-item">
+                                    <span>Join Date:</span>
+                                    <span th:text="${#temporals.format(employee.hireDate, 'MMM dd, yyyy')}">Jan 15, 2023</span>
+                                </div>
+                                <div class="salary-actions">
+                                    <button class="btn btn-sm btn-outline" th:onclick="'editSalary(' + ${employee.id} + ')'">
+                                        <i class="fas fa-edit"></i> Edit Salary
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payroll Summary -->
+                <div class="dashboard-section">
+                    <h3>Monthly Payroll Summary</h3>
+                    <div class="summary-cards">
+                        <div class="summary-card">
+                            <h4>Current Month</h4>
+                            <div class="summary-details">
+                                <div class="summary-item">
+                                    <span>Total Employees:</span>
+                                    <strong th:text="${totalEmployees}">25</strong>
+                                </div>
+                                <div class="summary-item">
+                                    <span>Gross Payroll:</span>
+                                    <strong th:text="'$' + ${grossPayroll}">$125,000</strong>
+                                </div>
+                                <div class="summary-item">
+                                    <span>Total Deductions:</span>
+                                    <strong th:text="'$' + ${totalDeductions}">$25,000</strong>
+                                </div>
+                                <div class="summary-item total">
+                                    <span>Net Payroll:</span>
+                                    <strong th:text="'$' + ${netPayroll}">$100,000</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <style>
+        .net-pay {
+            color: #28a745;
+            font-weight: 600;
+        }
+        
+        .salary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+        .salary-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .employee-header {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .employee-header strong {
+            display: block;
+            color: #333;
+        }
+        .employee-header small {
+            color: #6c757d;
+        }
+        .salary-details {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .salary-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .salary-item span:first-child {
+            color: #6c757d;
+            font-size: 14px;
+        }
+        .salary-actions {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+        }
+        .summary-card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .summary-card h4 {
+            margin-bottom: 20px;
+            color: #333;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+        }
+        .summary-details {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+        }
+        .summary-item.total {
+            border-top: 2px solid #eee;
+            padding-top: 15px;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+        .summary-item.total strong {
+            color: #28a745;
+            font-size: 18px;
+        }
+        
+        .table-filters {
+            display: flex;
+            gap: 10px;
+        }
+        .table-filters select {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .employee-info strong {
+            display: block;
+        }
+        .employee-info small {
+            color: #6c757d;
+        }
+        
+        .btn-outline {
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            background: transparent;
+        }
+        .btn-outline:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+    </style>
+
+    <script>
+        function showProcessPayrollForm() {
+            document.getElementById('processPayrollForm').style.display = 'block';
+            // Set default month to current month
+            const now = new Date();
+            const month = now.toISOString().slice(0, 7);
+            document.getElementById('payrollMonth').value = month;
+        }
+        
+        function hideProcessPayrollForm() {
+            document.getElementById('processPayrollForm').style.display = 'none';
+        }
+        
+        function filterByMonth() {
+            const month = document.getElementById('monthFilter').value;
+            filterTable('pay-date', month);
+        }
+        
+        function filterByStatus() {
+            const status = document.getElementById('statusFilter').value;
+            filterTable('status-badge', status);
+        }
+        
+        function filterTable(className, value) {
+            const rows = document.querySelectorAll('.data-table tbody tr');
+            rows.forEach(row => {
+                const cell = row.querySelector('.' + className);
+                if (!value || cell.textContent.includes(value)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+        
+        function viewPayslip(payrollId) {
+            // This would typically open a modal or redirect to a payslip page
+            window.open('/web/payroll/payslip/' + payrollId, '_blank');
+        }
+        
+        function downloadPayslip(payrollId) {
+            // This would typically download a PDF
+            window.location.href = '/web/payroll/payslip/' + payrollId + '/pdf';
+        }
+        
+        function editSalary(employeeId) {
+            // This would typically open a salary edit form
+            const newSalary = prompt('Enter new salary:');
+            if (newSalary && !isNaN(newSalary)) {
+                // Submit form to update salary
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = '/web/employees/update-salary';
+                
+                const idInput = document.createElement('input');
+                idInput.type = 'hidden';
+                idInput.name = 'employeeId';
+                idInput.value = employeeId;
+                
+                const salaryInput = document.createElement('input');
+                salaryInput.type = 'hidden';
+                salaryInput.name = 'salary';
+                salaryInput.value = newSalary;
+                
+                form.appendChild(idInput);
+                form.appendChild(salaryInput);
+                document.body.appendChild(form);
+                form.submit();
+            }
+        }
+        
+        function generatePayrollReport() {
+            // This would typically generate and download a comprehensive payroll report
+            window.location.href = '/web/payroll/report/pdf';
+        }
+    </script>
+</body>
+</html>

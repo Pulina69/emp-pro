@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave Management - Employee Management System</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-users"></i>
+                    <h1>EMS Pro</h1>
+                </div>
+                <nav class="breadcrumb">
+                    <a href="/">Dashboard</a>
+                    <span>/</span>
+                    <span>Leave Management</span>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="module active">
+                <div class="module-header">
+                    <h2><i class="fas fa-calendar-alt"></i> Leave Management</h2>
+                    <div class="header-actions">
+                        <button class="btn btn-primary" onclick="showAddLeaveForm()">
+                            <i class="fas fa-plus"></i> Request Leave
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Leave Statistics -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 th:text="${pendingRequests}">0</h3>
+                            <p>Pending Requests</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 th:text="${approvedRequests}">0</h3>
+                            <p>Approved This Month</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 th:text="${rejectedRequests}">0</h3>
+                            <p>Rejected This Month</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-day"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 th:text="${totalLeaveDays}">0</h3>
+                            <p>Total Leave Days</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Leave Request Form -->
+                <div id="addLeaveForm" class="form-container" style="display: none;">
+                    <div class="form-header">
+                        <h3>Request Leave</h3>
+                        <button class="close-btn" onclick="hideAddLeaveForm()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <form action="/web/leave-requests/add" method="post" class="form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="employeeId">Employee:</label>
+                                <select id="employeeId" name="employeeId" required>
+                                    <option value="">Select Employee</option>
+                                    <option th:each="employee : ${employees}" 
+                                            th:value="${employee.id}" 
+                                            th:text="${employee.firstName + ' ' + employee.lastName + ' (' + employee.employeeId + ')'}">
+                                    </option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="leaveType">Leave Type:</label>
+                                <select id="leaveType" name="leaveType" required>
+                                    <option value="">Select Leave Type</option>
+                                    <option value="SICK">Sick Leave</option>
+                                    <option value="VACATION">Vacation</option>
+                                    <option value="PERSONAL">Personal Leave</option>
+                                    <option value="EMERGENCY">Emergency Leave</option>
+                                    <option value="MATERNITY">Maternity/Paternity</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="startDate">Start Date:</label>
+                                <input type="date" id="startDate" name="startDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="endDate">End Date:</label>
+                                <input type="date" id="endDate" name="endDate" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="reason">Reason:</label>
+                            <textarea id="reason" name="reason" rows="3" placeholder="Enter reason for leave request"></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="hideAddLeaveForm()">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Submit Request</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Leave Requests Table -->
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3>Leave Requests</h3>
+                        <div class="table-filters">
+                            <select id="statusFilter" onchange="filterByStatus()">
+                                <option value="">All Status</option>
+                                <option value="PENDING">Pending</option>
+                                <option value="APPROVED">Approved</option>
+                                <option value="REJECTED">Rejected</option>
+                            </select>
+                            <select id="typeFilter" onchange="filterByType()">
+                                <option value="">All Types</option>
+                                <option value="SICK">Sick Leave</option>
+                                <option value="VACATION">Vacation</option>
+                                <option value="PERSONAL">Personal</option>
+                                <option value="EMERGENCY">Emergency</option>
+                                <option value="MATERNITY">Maternity/Paternity</option>
+                            </select>
+                        </div>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Leave Type</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                                <th>Days</th>
+                                <th>Status</th>
+                                <th>Applied Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="leave : ${leaveRequests}">
+                                <td>
+                                    <div class="employee-info">
+                                        <strong th:text="${leave.employee.firstName + ' ' + leave.employee.lastName}">John Doe</strong>
+                                        <small th:text="${leave.employee.employeeId}">EMP001</small>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="leave-type" th:classappend="${leave.leaveType.toLowerCase()}" 
+                                          th:text="${leave.leaveType}">SICK</span>
+                                </td>
+                                <td th:text="${#temporals.format(leave.startDate, 'MMM dd, yyyy')}">Jan 15, 2024</td>
+                                <td th:text="${#temporals.format(leave.endDate, 'MMM dd, yyyy')}">Jan 20, 2024</td>
+                                <td th:text="${T(java.time.temporal.ChronoUnit).DAYS.between(leave.startDate, leave.endDate) + 1}">5</td>
+                                <td>
+                                    <span class="status-badge" th:classappend="${leave.status.toLowerCase()}" 
+                                          th:text="${leave.status}">PENDING</span>
+                                </td>
+                                <td th:text="${#temporals.format(leave.appliedDate, 'MMM dd, yyyy')}">Jan 10, 2024</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <form th:if="${leave.status == 'PENDING'}" action="/web/leave-requests/approve" method="post" style="display: inline;">
+                                            <input type="hidden" name="id" th:value="${leave.id}">
+                                            <button type="submit" class="btn btn-sm btn-success" title="Approve">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                        </form>
+                                        <form th:if="${leave.status == 'PENDING'}" action="/web/leave-requests/reject" method="post" style="display: inline;">
+                                            <input type="hidden" name="id" th:value="${leave.id}">
+                                            <button type="submit" class="btn btn-sm btn-danger" title="Reject">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </form>
+                                        <button class="btn btn-sm btn-info" th:onclick="'viewLeaveDetails(' + ${leave.id} + ')'" title="View Details">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Leave Balance Overview -->
+                <div class="dashboard-section">
+                    <h3>Employee Leave Balance</h3>
+                    <div class="balance-grid">
+                        <div th:each="employee : ${employees}" class="balance-card">
+                            <div class="employee-header">
+                                <strong th:text="${employee.firstName + ' ' + employee.lastName}">John Doe</strong>
+                                <small th:text="${employee.employeeId}">EMP001</small>
+                            </div>
+                            <div class="balance-details">
+                                <div class="balance-item">
+                                    <span>Annual Leave:</span>
+                                    <strong>20 days</strong>
+                                </div>
+                                <div class="balance-item">
+                                    <span>Sick Leave:</span>
+                                    <strong>10 days</strong>
+                                </div>
+                                <div class="balance-item">
+                                    <span>Used This Year:</span>
+                                    <strong>5 days</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <style>
+        .leave-type {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .leave-type.sick { background-color: #ffeaa7; color: #fdcb6e; }
+        .leave-type.vacation { background-color: #74b9ff; color: white; }
+        .leave-type.personal { background-color: #a29bfe; color: white; }
+        .leave-type.emergency { background-color: #fd79a8; color: white; }
+        .leave-type.maternity { background-color: #55a3ff; color: white; }
+        
+        .balance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .balance-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .employee-header {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .employee-header strong {
+            display: block;
+            color: #333;
+        }
+        .employee-header small {
+            color: #6c757d;
+        }
+        .balance-details {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .balance-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .balance-item span {
+            color: #6c757d;
+            font-size: 14px;
+        }
+        .balance-item strong {
+            color: #333;
+        }
+        
+        .table-filters {
+            display: flex;
+            gap: 10px;
+        }
+        .table-filters select {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .employee-info strong {
+            display: block;
+        }
+        .employee-info small {
+            color: #6c757d;
+        }
+    </style>
+
+    <script>
+        function showAddLeaveForm() {
+            document.getElementById('addLeaveForm').style.display = 'block';
+        }
+        
+        function hideAddLeaveForm() {
+            document.getElementById('addLeaveForm').style.display = 'none';
+        }
+        
+        function filterByStatus() {
+            const status = document.getElementById('statusFilter').value;
+            filterTable('status-badge', status);
+        }
+        
+        function filterByType() {
+            const type = document.getElementById('typeFilter').value;
+            filterTable('leave-type', type);
+        }
+        
+        function filterTable(className, value) {
+            const rows = document.querySelectorAll('.data-table tbody tr');
+            rows.forEach(row => {
+                const cell = row.querySelector('.' + className);
+                if (!value || cell.textContent.includes(value)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+        
+        function viewLeaveDetails(leaveId) {
+            // This would typically open a modal or redirect to a details page
+            alert('View details for leave request ID: ' + leaveId);
+        }
+        
+        // Set minimum date to today for leave requests
+        document.addEventListener('DOMContentLoaded', function() {
+            const startDate = document.getElementById('startDate');
+            const endDate = document.getElementById('endDate');
+            const today = new Date().toISOString().split('T')[0];
+            
+            startDate.min = today;
+            endDate.min = today;
+            
+            startDate.addEventListener('change', function() {
+                endDate.min = this.value;
+                if (endDate.value && endDate.value < this.value) {
+                    endDate.value = this.value;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
