@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recruitment & Onboarding - Employee Management System</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-users"></i>
+                    <h1>EMS Pro</h1>
+                </div>
+                <div class="user-info">
+                    <span>Welcome, Admin</span>
+                    <button class="logout-btn"><i class="fas fa-sign-out-alt"></i></button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="sidebar">
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="../dashboard.html">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../employee/employee.html">
+                        <i class="fas fa-users"></i>
+                        <span>Employee Management</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../attendance/attendance.html">
+                        <i class="fas fa-clock"></i>
+                        <span>Attendance & Leave</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../payroll/payroll.html">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>Payroll & Finance</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../performance/performance.html">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Performance</span>
+                    </a>
+                </li>
+                <li class="nav-item active">
+                    <a href="recruitment.html">
+                        <i class="fas fa-user-plus"></i>
+                        <span>Recruitment</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../system/system.html">
+                        <i class="fas fa-cog"></i>
+                        <span>System Management</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Recruitment & Onboarding Module -->
+            <div class="module active">
+                <div class="module-header">
+                    <h2><i class="fas fa-user-plus"></i> Recruitment & Onboarding</h2>
+                    <button class="btn btn-primary">Post New Job</button>
+                </div>
+
+                <div class="recruitment-tabs">
+                    <button class="tab-btn active" onclick="showTab('jobs')">Job Postings</button>
+                    <button class="tab-btn" onclick="showTab('applications')">Applications</button>
+                    <button class="tab-btn" onclick="showTab('interviews')">Interviews</button>
+                    <button class="tab-btn" onclick="showTab('onboarding')">Onboarding</button>
+                </div>
+
+                <div id="jobs" class="tab-content active">
+                    <div class="job-postings">
+                        <div class="job-card">
+                            <div class="job-info">
+                                <h3>Senior Software Engineer</h3>
+                                <p>Department: IT</p>
+                                <p>Location: New York</p>
+                                <p>Posted: Dec 10, 2024</p>
+                                <p>Applications: 25</p>
+                            </div>
+                            <div class="job-actions">
+                                <button class="btn btn-primary">View Applications</button>
+                                <button class="btn btn-secondary">Edit</button>
+                                <button class="btn btn-danger">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="applications" class="tab-content">
+                    <div class="application-tracking">
+                        <h3>Application Tracking</h3>
+                        <div class="application-item">
+                            <div class="applicant-info">
+                                <h4>aluthge</h4>
+                                <p>Applied for: Senior Software Engineer</p>
+                                <p>Experience: 5 years</p>
+                                <p>Status: Under Review</p>
+                            </div>
+                            <div class="application-actions">
+                                <button class="btn btn-primary">View Resume</button>
+                                <button class="btn btn-secondary">Schedule Interview</button>
+                                <button class="btn btn-success">Shortlist</button>
+                                <button class="btn btn-danger">Reject</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="interviews" class="tab-content">
+                    <div class="interview-schedule">
+                        <h3>Interview Schedule</h3>
+                        <div class="interview-item">
+                            <div class="interview-info">
+                                <h4>aluthge</h4>
+                                <p>Position: Senior Software Engineer</p>
+                                <p>Date: Dec 20, 2024</p>
+                                <p>Time: 2:00 PM</p>
+                                <p>Interviewer: John Smith</p>
+                            </div>
+                            <div class="interview-actions">
+                                <button class="btn btn-primary">Update Result</button>
+                                <button class="btn btn-secondary">Reschedule</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="onboarding" class="tab-content">
+                    <div class="onboarding-checklist">
+                        <h3>Onboarding Checklist</h3>
+                        <div class="checklist-item">
+                            <h4>New Hire: disanayaka</h4>
+                            <div class="checklist">
+                                <label><input type="checkbox" checked> Send welcome email</label>
+                                <label><input type="checkbox" checked> Prepare workspace</label>
+                                <label><input type="checkbox"> IT setup (laptop, accounts)</label>
+                                <label><input type="checkbox"> HR orientation</label>
+                                <label><input type="checkbox"> Department introduction</label>
+                                <label><input type="checkbox"> Assign mentor</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Tab Navigation
+        function showTab(tabId) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabId).classList.add('active');
+            
+            // Add active class to clicked tab button
+            event.target.classList.add('active');
+        }
+
+        // Set active navigation item
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPage = window.location.pathname.split('/').pop();
+            const navItems = document.querySelectorAll('.nav-item');
+            
+            navItems.forEach(item => {
+                const link = item.querySelector('a');
+                if (link.getAttribute('href') === currentPage) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
