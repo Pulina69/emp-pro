@@ -5,6 +5,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
@@ -46,5 +47,5 @@ public interface AttendanceRepository extends JpaRepository<Attendance, Long> {
     // Calculate total working hours for employee in a period
     @Query("SELECT SUM(a.workingHours) FROM Attendance a WHERE a.employee.employeeId = :employeeId " +
            "AND a.attendanceDate BETWEEN :startDate AND :endDate")
-    Double getTotalWorkingHours(Long employeeId, LocalDate startDate, LocalDate endDate);
+    BigDecimal getTotalWorkingHours(Long employeeId, LocalDate startDate, LocalDate endDate);
 }

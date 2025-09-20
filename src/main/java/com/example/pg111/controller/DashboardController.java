@@ -1,9 +1,14 @@
 package com.example.pg111.controller;
 
+import com.example.pg111.service.EmployeeService;
+import com.example.pg111.service.DepartmentService;
+import com.example.pg111.service.PermissionService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 
@@ -13,30 +18,46 @@ import java.util.Map;
 @Controller
 public class DashboardController {
     
+    @Autowired
+    private EmployeeService employeeService;
+    
+    @Autowired
+    private DepartmentService departmentService;
+    
+    @Autowired
+    private PermissionService permissionService;
+    
     // Dashboard page
     @GetMapping("/dashboard.html")
+    @PreAuthorize("isAuthenticated()")
     public String dashboardPage(Model model) {
-        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        
-        // Basic dashboard without role-based permissions for now
-        Map<String, Boolean> moduleAccess = new HashMap<>();
-        moduleAccess.put("employee", true);
-        moduleAccess.put("attendance", true);
-        moduleAccess.put("payroll", true);
-        moduleAccess.put("performance", true);
-        moduleAccess.put("recruitment", true);
-        moduleAccess.put("system", true);
-        
-        model.addAttribute("moduleAccess", moduleAccess);
-        model.addAttribute("username", auth != null ? auth.getName() : "admin");
-        model.addAttribute("userRole", "ADMIN");
-        
-        return "dashboard";
+        return dashboard(model);
     }
     
     @GetMapping("/dashboard")
+    @PreAuthorize("isAuthenticated()")
     public String dashboard(Model model) {
-        return dashboardPage(model);
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        model.addAttribute("username", auth.getName());
+        
+        // Dashboard statistics
+        try {
+            long totalEmployees = employeeService.getActiveEmployeeCount();
+            long totalDepartments = departmentService.getActiveDepartmentCount();
+            
+            model.addAttribute("totalEmployees", totalEmployees);
+            model.addAttribute("totalDepartments", totalDepartments);
+            model.addAttribute("activeProjects", 0); // Placeholder
+            model.addAttribute("pendingTasks", 0); // Placeholder
+        } catch (Exception e) {
+            // Set default values if there's an error
+            model.addAttribute("totalEmployees", 0);
+            model.addAttribute("totalDepartments", 0);
+            model.addAttribute("activeProjects", 0);
+            model.addAttribute("pendingTasks", 0);
+        }
+        
+        return "dashboard";
     }
     
     // API endpoint to get user's module access

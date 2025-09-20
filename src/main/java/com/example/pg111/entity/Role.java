@@ -1,6 +1,7 @@
 package com.example.pg111.entity;
 
 import jakarta.persistence.*;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
@@ -12,7 +13,7 @@ public class Role {
     @Column(name = "RoleID")
     private Long roleId;
     
-    @Column(name = "RoleName", nullable = false, length = 50)
+    @Column(name = "RoleName", nullable = false, unique = true, length = 50)
     private String roleName;
     
     @Column(name = "Description", length = 255)
@@ -23,6 +24,9 @@ public class Role {
     
     @Column(name = "IsActive")
     private Boolean isActive = true;
+    
+    @Column(name = "CreatedDate")
+    private LocalDateTime createdDate;
     
     @OneToMany(mappedBy = "role", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<User> users;
@@ -37,10 +41,13 @@ public class Role {
     public static final String IT_ADMIN = "IT_ADMIN";
     
     // Default constructor
-    public Role() {}
+    public Role() {
+        this.createdDate = LocalDateTime.now();
+    }
     
     // Constructor with essential fields
     public Role(String roleName, String description) {
+        this();
         this.roleName = roleName;
         this.description = description;
     }
@@ -60,6 +67,9 @@ public class Role {
     
     public Boolean getIsActive() { return isActive; }
     public void setIsActive(Boolean isActive) { this.isActive = isActive; }
+    
+    public LocalDateTime getCreatedDate() { return createdDate; }
+    public void setCreatedDate(LocalDateTime createdDate) { this.createdDate = createdDate; }
     
     public List<User> getUsers() { return users; }
     public void setUsers(List<User> users) { this.users = users; }

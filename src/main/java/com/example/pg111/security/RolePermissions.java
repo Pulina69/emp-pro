@@ -30,6 +30,7 @@ public class RolePermissions {
     public static final String PAYROLL_VIEW_OWN = "PAYROLL_VIEW_OWN";
     public static final String PAYROLL_CALCULATE = "PAYROLL_CALCULATE";
     public static final String PAYROLL_REPORTS = "PAYROLL_REPORTS";
+    public static final String PAYROLL_GENERATE_PAYSLIPS = "PAYROLL_GENERATE_PAYSLIPS";
     public static final String PAYSLIP_GENERATE = "PAYSLIP_GENERATE";
     public static final String FINANCE_MANAGE = "FINANCE_MANAGE";
     
@@ -37,7 +38,9 @@ public class RolePermissions {
     public static final String PERFORMANCE_CREATE = "PERFORMANCE_CREATE";
     public static final String PERFORMANCE_VIEW_ALL = "PERFORMANCE_VIEW_ALL";
     public static final String PERFORMANCE_VIEW_OWN = "PERFORMANCE_VIEW_OWN";
+    public static final String PERFORMANCE_VIEW = "PERFORMANCE_VIEW";
     public static final String PERFORMANCE_UPDATE = "PERFORMANCE_UPDATE";
+    public static final String PERFORMANCE_REVIEW = "PERFORMANCE_REVIEW";
     public static final String KPI_MANAGE = "KPI_MANAGE";
     public static final String FEEDBACK_GIVE = "FEEDBACK_GIVE";
     public static final String FEEDBACK_VIEW = "FEEDBACK_VIEW";
@@ -49,12 +52,17 @@ public class RolePermissions {
     public static final String INTERVIEW_SCHEDULE = "INTERVIEW_SCHEDULE";
     public static final String ONBOARDING_MANAGE = "ONBOARDING_MANAGE";
     public static final String RECRUITMENT_REPORTS = "RECRUITMENT_REPORTS";
+    public static final String RECRUITMENT_POST_JOBS = "RECRUITMENT_POST_JOBS";
+    public static final String RECRUITMENT_MANAGE_APPLICATIONS = "RECRUITMENT_MANAGE_APPLICATIONS";
+    public static final String RECRUITMENT_SCHEDULE_INTERVIEWS = "RECRUITMENT_SCHEDULE_INTERVIEWS";
+    public static final String RECRUITMENT_ONBOARD = "RECRUITMENT_ONBOARD";
     
     // System & User Management Module Permissions
     public static final String USER_CREATE = "USER_CREATE";
     public static final String USER_UPDATE = "USER_UPDATE";
     public static final String USER_DELETE = "USER_DELETE";
     public static final String USER_VIEW_ALL = "USER_VIEW_ALL";
+    public static final String USER_MANAGEMENT = "USER_MANAGEMENT";
     public static final String ROLE_MANAGE = "ROLE_MANAGE";
     public static final String SYSTEM_BACKUP = "SYSTEM_BACKUP";
     public static final String SYSTEM_ANALYTICS = "SYSTEM_ANALYTICS";
@@ -79,18 +87,19 @@ public class RolePermissions {
             
             // All payroll permissions
             PAYROLL_PROCESS, PAYROLL_VIEW_ALL, PAYROLL_CALCULATE, PAYROLL_REPORTS, 
-            PAYSLIP_GENERATE, FINANCE_MANAGE,
+            PAYSLIP_GENERATE, PAYROLL_GENERATE_PAYSLIPS, FINANCE_MANAGE,
             
             // All performance permissions
-            PERFORMANCE_CREATE, PERFORMANCE_VIEW_ALL, PERFORMANCE_UPDATE, 
-            KPI_MANAGE, FEEDBACK_GIVE, FEEDBACK_VIEW,
+            PERFORMANCE_CREATE, PERFORMANCE_VIEW_ALL, PERFORMANCE_VIEW, PERFORMANCE_UPDATE, 
+            PERFORMANCE_REVIEW, KPI_MANAGE, FEEDBACK_GIVE, FEEDBACK_VIEW,
             
             // All recruitment permissions
             JOB_POST, JOB_MANAGE, APPLICATION_TRACK, INTERVIEW_SCHEDULE, 
-            ONBOARDING_MANAGE, RECRUITMENT_REPORTS,
+            ONBOARDING_MANAGE, RECRUITMENT_REPORTS, RECRUITMENT_POST_JOBS,
+            RECRUITMENT_MANAGE_APPLICATIONS, RECRUITMENT_SCHEDULE_INTERVIEWS, RECRUITMENT_ONBOARD,
             
             // All system permissions
-            USER_CREATE, USER_UPDATE, USER_DELETE, USER_VIEW_ALL, ROLE_MANAGE, 
+            USER_CREATE, USER_UPDATE, USER_DELETE, USER_VIEW_ALL, USER_MANAGEMENT, ROLE_MANAGE, 
             SYSTEM_BACKUP, SYSTEM_ANALYTICS, SYSTEM_SETTINGS,
             
             // General permissions
@@ -108,18 +117,19 @@ public class RolePermissions {
             ATTENDANCE_VIEW_ALL, LEAVE_APPROVE, LEAVE_VIEW_ALL, LEAVE_MANAGE,
             
             // Payroll (view and process)
-            PAYROLL_PROCESS, PAYROLL_VIEW_ALL, PAYSLIP_GENERATE, PAYROLL_REPORTS,
+            PAYROLL_PROCESS, PAYROLL_VIEW_ALL, PAYSLIP_GENERATE, PAYROLL_GENERATE_PAYSLIPS, PAYROLL_REPORTS,
             
             // Performance (full access)
-            PERFORMANCE_CREATE, PERFORMANCE_VIEW_ALL, PERFORMANCE_UPDATE, 
-            KPI_MANAGE, FEEDBACK_GIVE, FEEDBACK_VIEW,
+            PERFORMANCE_CREATE, PERFORMANCE_VIEW_ALL, PERFORMANCE_VIEW, PERFORMANCE_UPDATE, 
+            PERFORMANCE_REVIEW, KPI_MANAGE, FEEDBACK_GIVE, FEEDBACK_VIEW,
             
             // Recruitment (full access)
             JOB_POST, JOB_MANAGE, APPLICATION_TRACK, INTERVIEW_SCHEDULE, 
-            ONBOARDING_MANAGE, RECRUITMENT_REPORTS,
+            ONBOARDING_MANAGE, RECRUITMENT_REPORTS, RECRUITMENT_POST_JOBS,
+            RECRUITMENT_MANAGE_APPLICATIONS, RECRUITMENT_SCHEDULE_INTERVIEWS, RECRUITMENT_ONBOARD,
             
             // Limited system access
-            USER_CREATE, USER_UPDATE, USER_VIEW_ALL,
+            USER_CREATE, USER_UPDATE, USER_VIEW_ALL, USER_MANAGEMENT,
             
             // General permissions
             DASHBOARD_VIEW, PROFILE_VIEW, PROFILE_UPDATE, NOTIFICATION_VIEW
@@ -138,7 +148,7 @@ public class RolePermissions {
             PAYROLL_VIEW_OWN,
             
             // Own performance data
-            PERFORMANCE_VIEW_OWN, FEEDBACK_GIVE,
+            PERFORMANCE_VIEW_OWN, PERFORMANCE_VIEW, FEEDBACK_GIVE,
             
             // General permissions
             DASHBOARD_VIEW, PROFILE_VIEW, PROFILE_UPDATE, NOTIFICATION_VIEW
@@ -155,7 +165,7 @@ public class RolePermissions {
             
             // Full payroll access
             PAYROLL_PROCESS, PAYROLL_VIEW_ALL, PAYROLL_CALCULATE, PAYROLL_REPORTS, 
-            PAYSLIP_GENERATE, FINANCE_MANAGE,
+            PAYSLIP_GENERATE, PAYROLL_GENERATE_PAYSLIPS, FINANCE_MANAGE,
             
             // General permissions
             DASHBOARD_VIEW, PROFILE_VIEW, PROFILE_UPDATE, NOTIFICATION_VIEW
@@ -171,8 +181,8 @@ public class RolePermissions {
             ATTENDANCE_VIEW_ALL, LEAVE_APPROVE, LEAVE_VIEW_ALL,
             
             // Team performance management
-            PERFORMANCE_CREATE, PERFORMANCE_VIEW_ALL, PERFORMANCE_UPDATE, 
-            KPI_MANAGE, FEEDBACK_GIVE, FEEDBACK_VIEW,
+            PERFORMANCE_CREATE, PERFORMANCE_VIEW_ALL, PERFORMANCE_VIEW, PERFORMANCE_UPDATE, 
+            PERFORMANCE_REVIEW, KPI_MANAGE, FEEDBACK_GIVE, FEEDBACK_VIEW,
             
             // General permissions
             DASHBOARD_VIEW, PROFILE_VIEW, PROFILE_UPDATE, NOTIFICATION_VIEW
@@ -186,7 +196,8 @@ public class RolePermissions {
             
             // Full recruitment access
             JOB_POST, JOB_MANAGE, APPLICATION_TRACK, INTERVIEW_SCHEDULE, 
-            ONBOARDING_MANAGE, RECRUITMENT_REPORTS,
+            ONBOARDING_MANAGE, RECRUITMENT_REPORTS, RECRUITMENT_POST_JOBS,
+            RECRUITMENT_MANAGE_APPLICATIONS, RECRUITMENT_SCHEDULE_INTERVIEWS, RECRUITMENT_ONBOARD,
             
             // General permissions
             DASHBOARD_VIEW, PROFILE_VIEW, PROFILE_UPDATE, NOTIFICATION_VIEW
@@ -196,12 +207,12 @@ public class RolePermissions {
     public static List<String> getITAdminPermissions() {
         return Arrays.asList(
             // System management (full access)
-            USER_CREATE, USER_UPDATE, USER_DELETE, USER_VIEW_ALL, ROLE_MANAGE, 
+            USER_CREATE, USER_UPDATE, USER_DELETE, USER_VIEW_ALL, USER_MANAGEMENT, ROLE_MANAGE, 
             SYSTEM_BACKUP, SYSTEM_ANALYTICS, SYSTEM_SETTINGS,
             
             // Read access to all modules for maintenance
             EMPLOYEE_READ, ATTENDANCE_VIEW_ALL, PAYROLL_VIEW_ALL, 
-            PERFORMANCE_VIEW_ALL,
+            PERFORMANCE_VIEW_ALL, PERFORMANCE_VIEW,
             
             // General permissions
             DASHBOARD_VIEW, PROFILE_VIEW, PROFILE_UPDATE, NOTIFICATION_VIEW

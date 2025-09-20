@@ -142,7 +142,54 @@
         </main>
     </div>
 
+    <script src="/js/ems-api.js"></script>
     <script>
+        // Authentication check
+        if (!requireAuth()) return;
+
+        // Load dashboard data
+        async function loadDashboard() {
+            try {
+                // Update user info
+                const username = emsAPI.getCurrentUser();
+                const userSpan = document.querySelector('.user-info span');
+                if (userSpan && username) {
+                    userSpan.textContent = `Welcome, ${username}`;
+                }
+
+                // Load dashboard stats
+                const stats = await emsAPI.getDashboardStats();
+                updateStatCards(stats);
+
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+                showNotification('Error loading dashboard data', 'error');
+            }
+        }
+
+        function updateStatCards(stats) {
+            // Update the stat numbers
+            const statNumbers = document.querySelectorAll('.stat-number');
+            if (statNumbers.length >= 4) {
+                statNumbers[0].textContent = stats.totalEmployees || 0;
+                statNumbers[1].textContent = stats.presentToday || 0;
+                statNumbers[2].textContent = stats.pendingReviews || 0;
+                statNumbers[3].textContent = stats.activeJobs || 0;
+            }
+        }
+
+        // Setup logout functionality
+        function setupLogout() {
+            const logoutBtn = document.querySelector('.logout-btn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', () => {
+                    if (confirm('Are you sure you want to logout?')) {
+                        emsAPI.logout();
+                    }
+                });
+            }
+        }
+
         // Set active navigation item
         document.addEventListener('DOMContentLoaded', function() {
             const currentPage = window.location.pathname.split('/').pop();
@@ -156,6 +203,13 @@
                     item.classList.remove('active');
                 }
             });
+
+            // Initialize dashboard
+            loadDashboard();
+            setupLogout();
+
+            // Refresh every 5 minutes
+            setInterval(loadDashboard, 5 * 60 * 1000);
         });
     </script>
 </body>

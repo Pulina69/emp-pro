@@ -1,5 +1,6 @@
 package com.example.pg111.entity;
 import jakarta.persistence.*;
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
@@ -12,29 +13,9 @@ public class Employee {
     @Column(name = "EmployeeID")
     private Long employeeId;
     
-    @Column(name = "EmployeeCode", unique = true, nullable = false, length = 20)
-    private String employeeCode;
-    
-    @Column(name = "FirstName", nullable = false, length = 50)
-    private String firstName;
-    
-    @Column(name = "LastName", nullable = false, length = 50)
-    private String lastName;
-    
-    @Column(name = "Email", unique = true, nullable = false, length = 100)
-    private String email;
-    
-    @Column(name = "Phone", length = 20)
-    private String phone;
-    
-    @Column(name = "DateOfBirth")
-    private LocalDate dateOfBirth;
-    
-    @Column(name = "Gender", length = 10)
-    private String gender;
-    
-    @Column(name = "Address", length = 500)
-    private String address;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "EmployeeDetailsID", nullable = false, unique = true)
+    private EmployeeDetails employeeDetails;
     
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "DepartmentID", nullable = false)
@@ -48,7 +29,7 @@ public class Employee {
     private Employee manager;
     
     @Column(name = "EmploymentType", length = 20)
-    private String employmentType; // Full-time, Part-time, Contract, Intern
+    private String employmentType;
     
     @Column(name = "StartDate", nullable = false)
     private LocalDate startDate;
@@ -56,18 +37,32 @@ public class Employee {
     @Column(name = "EndDate")
     private LocalDate endDate;
     
-    @Column(name = "BasicSalary")
-    private Double basicSalary;
+    @Column(name = "BasicSalary", precision = 10, scale = 2)
+    private BigDecimal basicSalary;
+    
+    @Column(name = "MaritalStatus", length = 20)
+    private String maritalStatus;
+    
+    @Column(name = "Nationality", length = 50)
+    private String nationality;
+    
+    @Column(name = "IdentificationNumber", length = 50)
+    private String identificationNumber;
     
     @Column(name = "IsActive")
     private Boolean isActive = true;
     
-    @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "UserID")
-    private User user;
-    
     @Column(name = "CreatedDate")
     private LocalDateTime createdDate;
+    
+    @Column(name = "CreatedBy", length = 50)
+    private String createdBy;
+    
+    @Column(name = "ModifiedDate")
+    private LocalDateTime modifiedDate;
+    
+    @Column(name = "ModifiedBy", length = 50)
+    private String modifiedBy;
     
     // Default constructor
     public Employee() {
@@ -75,47 +70,35 @@ public class Employee {
     }
     
     // Constructor with essential fields
-    public Employee(String employeeCode, String firstName, String lastName, String email, String position) {
+    public Employee(EmployeeDetails employeeDetails, String position) {
         this();
-        this.employeeCode = employeeCode;
-        this.firstName = firstName;
-        this.lastName = lastName;
-        this.email = email;
+        this.employeeDetails = employeeDetails;
         this.position = position;
     }
     
-    // Helper method to get full name
+    // Helper methods
     public String getFullName() {
-        return firstName + " " + lastName;
+        return employeeDetails != null ? employeeDetails.getFullName() : "";
+    }
+    
+    public String getEmail() {
+        return employeeDetails != null ? employeeDetails.getEmail() : "";
+    }
+    
+    public String getFirstName() {
+        return employeeDetails != null ? employeeDetails.getFirstName() : "";
+    }
+    
+    public String getLastName() {
+        return employeeDetails != null ? employeeDetails.getLastName() : "";
     }
     
     // Getters and Setters
     public Long getEmployeeId() { return employeeId; }
     public void setEmployeeId(Long employeeId) { this.employeeId = employeeId; }
     
-    public String getEmployeeCode() { return employeeCode; }
-    public void setEmployeeCode(String employeeCode) { this.employeeCode = employeeCode; }
-    
-    public String getFirstName() { return firstName; }
-    public void setFirstName(String firstName) { this.firstName = firstName; }
-    
-    public String getLastName() { return lastName; }
-    public void setLastName(String lastName) { this.lastName = lastName; }
-    
-    public String getEmail() { return email; }
-    public void setEmail(String email) { this.email = email; }
-    
-    public String getPhone() { return phone; }
-    public void setPhone(String phone) { this.phone = phone; }
-    
-    public LocalDate getDateOfBirth() { return dateOfBirth; }
-    public void setDateOfBirth(LocalDate dateOfBirth) { this.dateOfBirth = dateOfBirth; }
-    
-    public String getGender() { return gender; }
-    public void setGender(String gender) { this.gender = gender; }
-    
-    public String getAddress() { return address; }
-    public void setAddress(String address) { this.address = address; }
+    public EmployeeDetails getEmployeeDetails() { return employeeDetails; }
+    public void setEmployeeDetails(EmployeeDetails employeeDetails) { this.employeeDetails = employeeDetails; }
     
     public Department getDepartment() { return department; }
     public void setDepartment(Department department) { this.department = department; }
@@ -135,15 +118,30 @@ public class Employee {
     public LocalDate getEndDate() { return endDate; }
     public void setEndDate(LocalDate endDate) { this.endDate = endDate; }
     
-    public Double getBasicSalary() { return basicSalary; }
-    public void setBasicSalary(Double basicSalary) { this.basicSalary = basicSalary; }
+    public BigDecimal getBasicSalary() { return basicSalary; }
+    public void setBasicSalary(BigDecimal basicSalary) { this.basicSalary = basicSalary; }
+    
+    public String getMaritalStatus() { return maritalStatus; }
+    public void setMaritalStatus(String maritalStatus) { this.maritalStatus = maritalStatus; }
+    
+    public String getNationality() { return nationality; }
+    public void setNationality(String nationality) { this.nationality = nationality; }
+    
+    public String getIdentificationNumber() { return identificationNumber; }
+    public void setIdentificationNumber(String identificationNumber) { this.identificationNumber = identificationNumber; }
     
     public Boolean getIsActive() { return isActive; }
     public void setIsActive(Boolean isActive) { this.isActive = isActive; }
     
-    public User getUser() { return user; }
-    public void setUser(User user) { this.user = user; }
-    
     public LocalDateTime getCreatedDate() { return createdDate; }
     public void setCreatedDate(LocalDateTime createdDate) { this.createdDate = createdDate; }
+    
+    public String getCreatedBy() { return createdBy; }
+    public void setCreatedBy(String createdBy) { this.createdBy = createdBy; }
+    
+    public LocalDateTime getModifiedDate() { return modifiedDate; }
+    public void setModifiedDate(LocalDateTime modifiedDate) { this.modifiedDate = modifiedDate; }
+    
+    public String getModifiedBy() { return modifiedBy; }
+    public void setModifiedBy(String modifiedBy) { this.modifiedBy = modifiedBy; }
 }

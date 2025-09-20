@@ -136,58 +136,78 @@
                             <h3>Add New Employee</h3>
                             <span class="close" onclick="hideAddEmployeeForm()">&times;</span>
                         </div>
-                        <form class="employee-form">
+                        <form class="employee-form" id="employeeForm">
                             <div class="form-section">
                                 <h4>Personal Information</h4>
                                 <div class="form-row">
                                     <div class="form-group">
                                         <label>First Name</label>
-                                        <input type="text" required>
+                                        <input type="text" id="firstName" name="firstName" required>
                                     </div>
                                     <div class="form-group">
                                         <label>Last Name</label>
-                                        <input type="text" required>
+                                        <input type="text" id="lastName" name="lastName" required>
                                     </div>
                                 </div>
                                 <div class="form-row">
                                     <div class="form-group">
                                         <label>Email</label>
-                                        <input type="email" required>
+                                        <input type="email" id="email" name="email" required>
                                     </div>
                                     <div class="form-group">
                                         <label>Phone</label>
-                                        <input type="tel" required>
+                                        <input type="tel" id="phone" name="phone">
                                     </div>
                                 </div>
                                 <div class="form-group">
                                     <label>Address</label>
-                                    <textarea rows="3"></textarea>
+                                    <textarea id="address" name="address" rows="3"></textarea>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Date of Birth</label>
+                                        <input type="date" id="dateOfBirth" name="dateOfBirth">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>National ID</label>
+                                        <input type="text" id="nationalId" name="nationalId">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Emergency Contact</label>
+                                    <input type="text" id="emergencyContact" name="emergencyContact">
                                 </div>
                             </div>
                             <div class="form-section">
                                 <h4>Job Information</h4>
                                 <div class="form-row">
                                     <div class="form-group">
-                                        <label>Employee ID</label>
-                                        <input type="text" required>
+                                        <label>Job Title</label>
+                                        <input type="text" id="jobTitle" name="jobTitle" required>
                                     </div>
                                     <div class="form-group">
-                                        <label>Position</label>
-                                        <input type="text" required>
+                                        <label>Department</label>
+                                        <select id="department" name="department" required>
+                                            <option value="">Select Department</option>
+                                            <option value="1">Human Resources</option>
+                                            <option value="2">Engineering</option>
+                                            <option value="3">Marketing</option>
+                                            <option value="4">Finance</option>
+                                            <option value="5">Sales</option>
+                                        </select>
                                     </div>
                                 </div>
                                 <div class="form-row">
                                     <div class="form-group">
-                                        <label>Department</label>
-                                        <select required>
-                                            <option>IT</option>
-                                            <option>HR</option>
-                                            <option>Finance</option>
-                                            <option>Marketing</option>
-                                        </select>
+                                        <label>Salary</label>
+                                        <input type="number" id="salary" name="salary" step="0.01" min="0" required>
                                     </div>
                                     <div class="form-group">
-                                        <label>Salary</label>
+                                        <label>Hire Date</label>
+                                        <input type="date" id="hireDate" name="hireDate" required>
+                                    </div>
+                                </div>
+                            </div>
                                         <input type="number" required>
                                     </div>
                                 </div>
@@ -226,25 +246,188 @@
         </main>
     </div>
 
+    <script src="../js/ems-api.js"></script>
     <script>
+        // Authentication check
+        if (!requireAuth()) return;
+
+        let employees = [];
+        let currentEditId = null;
+
+        // Load employees on page load
+        async function loadEmployees() {
+            try {
+                employees = await emsAPI.getAllEmployees();
+                displayEmployees(employees);
+            } catch (error) {
+                console.error('Error loading employees:', error);
+                showNotification('Error loading employees', 'error');
+            }
+        }
+
+        function displayEmployees(employeeList) {
+            const grid = document.querySelector('.employee-grid');
+            if (!employeeList || employeeList.length === 0) {
+                grid.innerHTML = '<div style="text-align: center; padding: 40px; color: #666;">No employees found</div>';
+                return;
+            }
+
+            grid.innerHTML = employeeList.map(employee => {
+                const fullName = employee.employeeDetails?.fullName || 
+                    `${employee.employeeDetails?.firstName || ''} ${employee.employeeDetails?.lastName || ''}`.trim() || 
+                    'Unknown';
+                
+                return `
+                    <div class="employee-card">
+                        <div class="employee-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="employee-info">
+                            <h3>${fullName}</h3>
+                            <p><i class="fas fa-id-badge"></i> ${employee.employeeId || 'N/A'}</p>
+                            <p><i class="fas fa-envelope"></i> ${employee.employeeDetails?.email || 'N/A'}</p>
+                            <p><i class="fas fa-phone"></i> ${employee.employeeDetails?.phoneNumber || 'N/A'}</p>
+                            <p><i class="fas fa-building"></i> ${employee.department?.departmentName || 'N/A'}</p>
+                            <p><i class="fas fa-briefcase"></i> ${employee.jobTitle || 'N/A'}</p>
+                        </div>
+                        <div class="employee-actions">
+                            <button class="btn btn-sm btn-primary" onclick="editEmployee(${employee.employeeId})">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteEmployee(${employee.employeeId})">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
         // Modal Functions
         function showAddEmployeeForm() {
+            currentEditId = null;
             document.getElementById('addEmployeeForm').style.display = 'block';
+            document.getElementById('employeeForm').reset();
         }
 
         function hideAddEmployeeForm() {
             document.getElementById('addEmployeeForm').style.display = 'none';
+            currentEditId = null;
+        }
+
+        // Employee CRUD operations
+        async function editEmployee(employeeId) {
+            try {
+                const employee = employees.find(emp => emp.employeeId === employeeId);
+                if (employee) {
+                    currentEditId = employeeId;
+                    
+                    // Populate form
+                    document.getElementById('firstName').value = employee.employeeDetails?.firstName || '';
+                    document.getElementById('lastName').value = employee.employeeDetails?.lastName || '';
+                    document.getElementById('email').value = employee.employeeDetails?.email || '';
+                    document.getElementById('phone').value = employee.employeeDetails?.phoneNumber || '';
+                    document.getElementById('jobTitle').value = employee.jobTitle || '';
+                    document.getElementById('salary').value = employee.salary || '';
+                    document.getElementById('hireDate').value = employee.hireDate ? employee.hireDate.split('T')[0] : '';
+                    document.getElementById('department').value = employee.department?.departmentId || '';
+                    
+                    showAddEmployeeForm();
+                }
+            } catch (error) {
+                console.error('Error editing employee:', error);
+                showNotification('Error loading employee details', 'error');
+            }
+        }
+
+        async function deleteEmployee(employeeId) {
+            if (!confirm('Are you sure you want to delete this employee?')) return;
+            
+            try {
+                const success = await emsAPI.deleteEmployee(employeeId);
+                if (success) {
+                    showNotification('Employee deleted successfully', 'success');
+                    await loadEmployees();
+                } else {
+                    showNotification('Failed to delete employee', 'error');
+                }
+            } catch (error) {
+                console.error('Error deleting employee:', error);
+                showNotification('Error deleting employee', 'error');
+            }
+        }
+
+        // Form submission
+        async function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const employeeData = {
+                employeeDetails: {
+                    firstName: formData.get('firstName'),
+                    lastName: formData.get('lastName'),
+                    fullName: `${formData.get('firstName')} ${formData.get('lastName')}`,
+                    email: formData.get('email'),
+                    phoneNumber: formData.get('phone'),
+                    address: formData.get('address'),
+                    dateOfBirth: formData.get('dateOfBirth'),
+                    nationalId: formData.get('nationalId'),
+                    emergencyContact: formData.get('emergencyContact')
+                },
+                jobTitle: formData.get('jobTitle'),
+                salary: parseFloat(formData.get('salary')),
+                hireDate: formData.get('hireDate'),
+                department: {
+                    departmentId: parseInt(formData.get('department'))
+                }
+            };
+
+            try {
+                if (currentEditId) {
+                    await emsAPI.updateEmployee(currentEditId, employeeData);
+                    showNotification('Employee updated successfully', 'success');
+                } else {
+                    await emsAPI.createEmployee(employeeData);
+                    showNotification('Employee created successfully', 'success');
+                }
+                
+                hideAddEmployeeForm();
+                await loadEmployees();
+            } catch (error) {
+                console.error('Error saving employee:', error);
+                showNotification('Error saving employee', 'error');
+            }
         }
 
         // Search Functionality
-        document.getElementById('employeeSearch')?.addEventListener('input', function(e) {
-            const searchTerm = e.target.value.toLowerCase();
-            // Implement search logic here
-            console.log('Searching for:', searchTerm);
-        });
+        async function performSearch(searchTerm) {
+            if (searchTerm.length > 2) {
+                try {
+                    const results = await emsAPI.searchEmployees(searchTerm);
+                    displayEmployees(results);
+                } catch (error) {
+                    console.error('Search error:', error);
+                }
+            } else if (searchTerm.length === 0) {
+                displayEmployees(employees);
+            }
+        }
 
-        // Set active navigation item
+        // Setup logout
+        function setupLogout() {
+            const logoutBtn = document.querySelector('.logout-btn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', () => {
+                    if (confirm('Are you sure you want to logout?')) {
+                        emsAPI.logout();
+                    }
+                });
+            }
+        }
+
+        // Initialize page
         document.addEventListener('DOMContentLoaded', function() {
+            // Set active navigation
             const currentPage = window.location.pathname.split('/').pop();
             const navItems = document.querySelectorAll('.nav-item');
             
@@ -256,6 +439,26 @@
                     item.classList.remove('active');
                 }
             });
+
+            // Setup search
+            const searchInput = document.getElementById('employeeSearch');
+            if (searchInput) {
+                let searchTimeout;
+                searchInput.addEventListener('input', function(e) {
+                    clearTimeout(searchTimeout);
+                    searchTimeout = setTimeout(() => performSearch(e.target.value.trim()), 300);
+                });
+            }
+
+            // Setup form submission
+            const form = document.getElementById('employeeForm');
+            if (form) {
+                form.addEventListener('submit', handleFormSubmit);
+            }
+
+            // Load initial data
+            loadEmployees();
+            setupLogout();
         });
     </script>
 </body>

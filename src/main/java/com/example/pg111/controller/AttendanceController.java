@@ -12,6 +12,8 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
@@ -31,6 +33,9 @@ public class AttendanceController {
     @GetMapping("")
     @PreAuthorize("@permissionService.canAccessAttendanceModule(authentication.principal)")
     public String attendancePage(Model model) {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        model.addAttribute("username", auth.getName());
+        
         // Get today's attendance summary
         Map<String, Long> summary = attendanceService.getTodayAttendanceSummary();
         model.addAttribute("attendanceSummary", summary);
@@ -45,9 +50,14 @@ public class AttendanceController {
     // Show daily attendance page
     @GetMapping("/daily")
     @PreAuthorize("@permissionService.canAccessAttendanceModule(authentication.principal)")
-    public String dailyAttendancePage(Model model) {
-        List<Attendance> todayAttendance = attendanceService.getAttendanceByDate(LocalDate.now());
-        model.addAttribute("attendanceRecords", todayAttendance);
+    public String dailyAttendancePage(@RequestParam(required = false) String date, Model model) {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        model.addAttribute("username", auth.getName());
+        
+        LocalDate targetDate = date != null ? LocalDate.parse(date) : LocalDate.now();
+        List<Attendance> attendanceRecords = attendanceService.getAttendanceByDate(targetDate);
+        model.addAttribute("attendanceRecords", attendanceRecords);
+        model.addAttribute("selectedDate", targetDate.toString());
         return "attendance/daily-attendance";
     }
     
@@ -56,7 +66,54 @@ public class AttendanceController {
     @PreAuthorize("@permissionService.hasAnyPermission(authentication.principal, '" + 
                   RolePermissions.LEAVE_REQUEST + "', '" + RolePermissions.LEAVE_APPROVE + "', '" + RolePermissions.LEAVE_MANAGE + "')")
     public String leaveManagementPage(Model model) {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        model.addAttribute("username", auth.getName());
         return "attendance/leave-management";
+    }
+    
+    // Process check-in form
+    @PostMapping("/checkin")
+    @PreAuthorize("@permissionService.hasPermission(authentication.principal, '" + RolePermissions.ATTENDANCE_MARK + "')")
+    public String processCheckIn(@RequestParam Long employeeId, org.springframework.web.servlet.mvc.support.RedirectAttributes redirectAttributes) {
+        try {
+            LocalTime currentTime = LocalTime.now();
+            attendanceService.markCheckIn(employeeId, currentTime);
+            redirectAttributes.addFlashAttribute("message", "Check-in successful!");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("error", "Check-in failed: " + e.getMessage());
+        }
+        return "redirect:/attendance";
+    }
+    
+    // Process check-out form
+    @PostMapping("/checkout")
+    @PreAuthorize("@permissionService.hasPermission(authentication.principal, '" + RolePermissions.ATTENDANCE_MARK + "')")
+    public String processCheckOut(@RequestParam Long employeeId, org.springframework.web.servlet.mvc.support.RedirectAttributes redirectAttributes) {
+        try {
+            LocalTime currentTime = LocalTime.now();
+            attendanceService.markCheckOut(employeeId, currentTime);
+            redirectAttributes.addFlashAttribute("message", "Check-out successful!");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("error", "Check-out failed: " + e.getMessage());
+        }
+        return "redirect:/attendance";
+    }
+    
+    // Process absence marking
+    @PostMapping("/absent")
+    @PreAuthorize("@permissionService.hasPermission(authentication.principal, '" + RolePermissions.ATTENDANCE_VIEW_ALL + "')")
+    public String markAbsentForm(@RequestParam Long employeeId,
+                                @RequestParam String date,
+                                @RequestParam(required = false) String reason,
+                                org.springframework.web.servlet.mvc.support.RedirectAttributes redirectAttributes) {
+        try {
+            LocalDate absenceDate = LocalDate.parse(date);
+            attendanceService.markAbsent(employeeId, absenceDate, reason);
+            redirectAttributes.addFlashAttribute("message", "Employee marked as absent");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("error", "Error marking absence: " + e.getMessage());
+        }
+        return "redirect:/attendance/daily?date=" + date;
     }
     
     // REST API Endpoints
@@ -177,14 +234,14 @@ public class AttendanceController {
     @PreAuthorize("@permissionService.hasAnyPermission(authentication.principal, '" + 
                   RolePermissions.ATTENDANCE_VIEW_ALL + "', '" + RolePermissions.ATTENDANCE_VIEW_OWN + "')")
     @ResponseBody
-    public ResponseEntity<Double> getWorkingHours(@PathVariable Long employeeId,
-                                                 @RequestParam String startDate,
-                                                 @RequestParam String endDate) {
+    public ResponseEntity<BigDecimal> getWorkingHours(@PathVariable Long employeeId,
+                                                     @RequestParam String startDate,
+                                                     @RequestParam String endDate) {
         try {
             // TODO: Add logic to check if user can view this employee's data (for VIEW_OWN permission)
             LocalDate start = LocalDate.parse(startDate);
             LocalDate end = LocalDate.parse(endDate);
-            Double totalHours = attendanceService.getTotalWorkingHours(employeeId, start, end);
+            BigDecimal totalHours = attendanceService.getTotalWorkingHours(employeeId, start, end);
             return ResponseEntity.ok(totalHours);
         } catch (Exception e) {
             return ResponseEntity.badRequest().build();

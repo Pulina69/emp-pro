@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performance Management - Employee Management System</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-users"></i>
+                    <h1>EMS Pro</h1>
+                </div>
+                <div class="user-info">
+                    <span th:text="'Welcome, ' + ${username}">Welcome, User</span>
+                    <form th:action="@{/logout}" method="post" style="display: inline;">
+                        <button type="submit" class="logout-btn"><i class="fas fa-sign-out-alt"></i></button>
+                    </form>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="sidebar">
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a th:href="@{/dashboard}">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a th:href="@{/employee}">
+                        <i class="fas fa-users"></i>
+                        <span>Employee Management</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a th:href="@{/attendance}">
+                        <i class="fas fa-clock"></i>
+                        <span>Attendance & Leave</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a th:href="@{/payroll}">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>Payroll & Finance</span>
+                    </a>
+                </li>
+                <li class="nav-item active">
+                    <a th:href="@{/performance}">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Performance</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a th:href="@{/recruitment}">
+                        <i class="fas fa-user-plus"></i>
+                        <span>Recruitment</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a th:href="@{/system}">
+                        <i class="fas fa-cog"></i>
+                        <span>System Management</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="module active">
+                <div class="module-header">
+                    <div>
+                        <h2><i class="fas fa-chart-line"></i> Performance Management</h2>
+                        <p>Track employee performance, set goals, and conduct reviews</p>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                    <div class="action-card" style="background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); border: 1px solid #e9ecef;">
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                            <div style="background: #e8f5e8; padding: 1rem; border-radius: 50%; color: #2e7d32;">
+                                <i class="fas fa-bullseye" style="font-size: 1.5rem;"></i>
+                            </div>
+                            <div>
+                                <h3 style="margin: 0; color: #2e7d32;">KPI Tracking</h3>
+                                <p style="margin: 0; color: #6c757d; font-size: 0.9rem;">Monitor key performance indicators</p>
+                            </div>
+                        </div>
+                        <a th:href="@{/performance/kpi-tracking}" class="btn btn-success" style="width: 100%;">
+                            <i class="fas fa-bullseye"></i> Track KPIs
+                        </a>
+                    </div>
+                    
+                    <div class="action-card" style="background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); border: 1px solid #e9ecef;">
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                            <div style="background: #e3f2fd; padding: 1rem; border-radius: 50%; color: #1976d2;">
+                                <i class="fas fa-clipboard-check" style="font-size: 1.5rem;"></i>
+                            </div>
+                            <div>
+                                <h3 style="margin: 0; color: #1976d2;">Performance Reviews</h3>
+                                <p style="margin: 0; color: #6c757d; font-size: 0.9rem;">Conduct and manage performance evaluations</p>
+                            </div>
+                        </div>
+                        <a th:href="@{/performance/performance-reviews}" class="btn btn-primary" style="width: 100%;">
+                            <i class="fas fa-clipboard-check"></i> Manage Reviews
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Performance Stats -->
+                <div class="stats-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+                    <div class="stat-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 1.5rem; border-radius: 12px; text-align: center;">
+                        <div class="stat-icon" style="font-size: 2rem; margin-bottom: 0.5rem;">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-value" style="font-size: 1.8rem; font-weight: bold;">4.2</div>
+                        <div class="stat-label">Average Rating</div>
+                    </div>
+                    
+                    <div class="stat-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; padding: 1.5rem; border-radius: 12px; text-align: center;">
+                        <div class="stat-icon" style="font-size: 2rem; margin-bottom: 0.5rem;">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <div class="stat-value" style="font-size: 1.8rem; font-weight: bold;">12</div>
+                        <div class="stat-label">Pending Reviews</div>
+                    </div>
+                    
+                    <div class="stat-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; padding: 1.5rem; border-radius: 12px; text-align: center;">
+                        <div class="stat-icon" style="font-size: 2rem; margin-bottom: 0.5rem;">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <div class="stat-value" style="font-size: 1.8rem; font-weight: bold;">85%</div>
+                        <div class="stat-label">Goals Met</div>
+                    </div>
+                    
+                    <div class="stat-card" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white; padding: 1.5rem; border-radius: 12px; text-align: center;">
+                        <div class="stat-icon" style="font-size: 2rem; margin-bottom: 0.5rem;">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-value" style="font-size: 1.8rem; font-weight: bold;">23</div>
+                        <div class="stat-label">Top Performers</div>
+                    </div>
+                </div>
+
+                <!-- Navigation Tabs -->
+                <div class="tab-navigation" style="display: flex; background: #f8f9fa; border-radius: 8px; padding: 0.5rem; margin-bottom: 2rem;">
+                    <a th:href="@{/performance}" class="tab-link active" style="flex: 1; text-align: center; padding: 0.75rem; border-radius: 6px; text-decoration: none; color: #495057; background: white; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                        <i class="fas fa-tachometer-alt"></i> Overview
+                    </a>
+                    <a th:href="@{/performance/kpi-tracking}" class="tab-link" style="flex: 1; text-align: center; padding: 0.75rem; border-radius: 6px; text-decoration: none; color: #495057;">
+                        <i class="fas fa-bullseye"></i> KPI Tracking
+                    </a>
+                    <a th:href="@{/performance/performance-reviews}" class="tab-link" style="flex: 1; text-align: center; padding: 0.75rem; border-radius: 6px; text-decoration: none; color: #495057;">
+                        <i class="fas fa-clipboard-check"></i> Reviews
+                    </a>
+                </div>
+
+                <!-- Recent Performance Activities -->
+                <div class="performance-overview" style="background: white; border-radius: 12px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); overflow: hidden;">
+                    <div style="padding: 1.5rem; border-bottom: 1px solid #e9ecef;">
+                        <h3><i class="fas fa-chart-bar"></i> Performance Overview</h3>
+                    </div>
+                    
+                    <div style="padding: 2rem;">
+                        <div style="text-align: center; color: #6c757d;">
+                            <i class="fas fa-chart-line" style="font-size: 4rem; margin-bottom: 1rem; color: #bdc3c7;"></i>
+                            <h4>Performance Management</h4>
+                            <p>Start tracking employee performance by setting KPIs and scheduling reviews.</p>
+                            <div style="margin-top: 2rem;">
+                                <a th:href="@{/performance/kpi-tracking}" class="btn btn-primary" style="margin-right: 1rem;">
+                                    <i class="fas fa-bullseye"></i> Set KPIs
+                                </a>
+                                <a th:href="@{/performance/performance-reviews}" class="btn btn-secondary">
+                                    <i class="fas fa-clipboard-check"></i> Schedule Reviews
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <style>
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: #007bff;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .tab-link:hover {
+            background: #f8f9fa;
+        }
+
+        .stat-card {
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .action-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</body>
+</html>

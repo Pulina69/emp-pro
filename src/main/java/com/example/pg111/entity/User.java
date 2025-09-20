@@ -8,15 +8,12 @@ import java.time.LocalDateTime;
 public class User {
     
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "UserID")
-    private Long userId;
-    
-    @Column(name = "Username", unique = true, nullable = false, length = 50)
+    @Column(name = "Username", length = 50)
     private String username;
     
-    @Column(name = "Email", unique = true, nullable = false, length = 100)
-    private String email;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "EmployeeDetailsID", nullable = false, unique = true)
+    private EmployeeDetails employeeDetails;
     
     @Column(name = "PasswordHash", nullable = false, length = 255)
     private String passwordHash;
@@ -31,12 +28,26 @@ public class User {
     @Column(name = "LastLogin")
     private LocalDateTime lastLogin;
     
+    @Column(name = "FailedLoginAttempts")
+    private Integer failedLoginAttempts = 0;
+    
+    @Column(name = "AccountLocked")
+    private Boolean accountLocked = false;
+    
+    @Column(name = "LockoutTime")
+    private LocalDateTime lockoutTime;
+    
     @Column(name = "CreatedDate")
     private LocalDateTime createdDate;
     
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "CreatedBy")
-    private User createdBy;
+    @Column(name = "CreatedBy", length = 50)
+    private String createdBy;
+    
+    @Column(name = "ModifiedDate")
+    private LocalDateTime modifiedDate;
+    
+    @Column(name = "ModifiedBy", length = 50)
+    private String modifiedBy;
     
     // Default constructor
     public User() {
@@ -44,14 +55,11 @@ public class User {
     }
     
     // Getters and Setters
-    public Long getUserId() { return userId; }
-    public void setUserId(Long userId) { this.userId = userId; }
-    
     public String getUsername() { return username; }
     public void setUsername(String username) { this.username = username; }
     
-    public String getEmail() { return email; }
-    public void setEmail(String email) { this.email = email; }
+    public EmployeeDetails getEmployeeDetails() { return employeeDetails; }
+    public void setEmployeeDetails(EmployeeDetails employeeDetails) { this.employeeDetails = employeeDetails; }
     
     public String getPasswordHash() { return passwordHash; }
     public void setPasswordHash(String passwordHash) { this.passwordHash = passwordHash; }
@@ -65,9 +73,24 @@ public class User {
     public LocalDateTime getLastLogin() { return lastLogin; }
     public void setLastLogin(LocalDateTime lastLogin) { this.lastLogin = lastLogin; }
     
+    public Integer getFailedLoginAttempts() { return failedLoginAttempts; }
+    public void setFailedLoginAttempts(Integer failedLoginAttempts) { this.failedLoginAttempts = failedLoginAttempts; }
+    
+    public Boolean getAccountLocked() { return accountLocked; }
+    public void setAccountLocked(Boolean accountLocked) { this.accountLocked = accountLocked; }
+    
+    public LocalDateTime getLockoutTime() { return lockoutTime; }
+    public void setLockoutTime(LocalDateTime lockoutTime) { this.lockoutTime = lockoutTime; }
+    
     public LocalDateTime getCreatedDate() { return createdDate; }
     public void setCreatedDate(LocalDateTime createdDate) { this.createdDate = createdDate; }
     
-    public User getCreatedBy() { return createdBy; }
-    public void setCreatedBy(User createdBy) { this.createdBy = createdBy; }
+    public String getCreatedBy() { return createdBy; }
+    public void setCreatedBy(String createdBy) { this.createdBy = createdBy; }
+    
+    public LocalDateTime getModifiedDate() { return modifiedDate; }
+    public void setModifiedDate(LocalDateTime modifiedDate) { this.modifiedDate = modifiedDate; }
+    
+    public String getModifiedBy() { return modifiedBy; }
+    public void setModifiedBy(String modifiedBy) { this.modifiedBy = modifiedBy; }
 }

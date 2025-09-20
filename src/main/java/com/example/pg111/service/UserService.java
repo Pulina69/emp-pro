@@ -68,8 +68,8 @@ public class UserService {
     }
     
     // Activate/Deactivate user
-    public void toggleUserStatus(Long userId) {
-        Optional<User> userOpt = userRepository.findById(userId);
+    public void toggleUserStatus(String username) {
+        Optional<User> userOpt = findByUsername(username);
         if (userOpt.isPresent()) {
             User user = userOpt.get();
             user.setIsActive(!user.getIsActive());

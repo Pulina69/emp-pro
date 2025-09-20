@@ -22,7 +22,7 @@ public class AuthController {
     
     @GetMapping("/")
     public String index() {
-        return "redirect:/dashboard.html";
+        return "redirect:/dashboard";
     }
     
     // Login page
@@ -51,9 +51,9 @@ public class AuthController {
                 
                 if (user != null) {
                     Map<String, Object> userInfo = new HashMap<>();
-                    userInfo.put("userId", user.getUserId());
                     userInfo.put("username", user.getUsername());
-                    userInfo.put("email", user.getEmail());
+                    userInfo.put("email", user.getEmployeeDetails() != null ? user.getEmployeeDetails().getEmail() : null);
+                    userInfo.put("fullName", user.getEmployeeDetails() != null ? user.getEmployeeDetails().getFullName() : null);
                     userInfo.put("role", user.getRole().getRoleName());
                     userInfo.put("isActive", user.getIsActive());
                     userInfo.put("lastLogin", user.getLastLogin());

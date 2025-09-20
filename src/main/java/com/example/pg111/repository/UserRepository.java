@@ -9,12 +9,13 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-public interface UserRepository extends JpaRepository<User, Long> {
+public interface UserRepository extends JpaRepository<User, String> {
     
-    // Find user by username
+    // Find user by username (already the ID)
     Optional<User> findByUsername(String username);
     
-    // Find user by email
+    // Find user by email through employee details
+    @Query("SELECT u FROM User u WHERE u.employeeDetails.email = :email")
     Optional<User> findByEmail(String email);
     
     // Find all active users
@@ -30,6 +31,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
     // Check if username exists
     boolean existsByUsername(String username);
     
-    // Check if email exists
+    // Check if email exists through employee details
+    @Query("SELECT COUNT(u) > 0 FROM User u WHERE u.employeeDetails.email = :email")
     boolean existsByEmail(String email);
 }

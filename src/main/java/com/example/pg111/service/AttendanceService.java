@@ -5,6 +5,8 @@ import com.example.pg111.repository.AttendanceRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.Duration;
@@ -61,7 +63,7 @@ public class AttendanceService {
         if (attendance.getCheckInTime() != null) {
             Duration duration = Duration.between(attendance.getCheckInTime(), checkOutTime);
             double hours = duration.toMinutes() / 60.0;
-            attendance.setWorkingHours(hours);
+            attendance.setWorkingHours(BigDecimal.valueOf(hours).setScale(2, RoundingMode.HALF_UP));
         }
         
         return attendanceRepository.save(attendance);
@@ -107,9 +109,9 @@ public class AttendanceService {
     }
     
     // Calculate total working hours for employee in a period
-    public Double getTotalWorkingHours(Long employeeId, LocalDate startDate, LocalDate endDate) {
-        Double total = attendanceRepository.getTotalWorkingHours(employeeId, startDate, endDate);
-        return total != null ? total : 0.0;
+    public BigDecimal getTotalWorkingHours(Long employeeId, LocalDate startDate, LocalDate endDate) {
+        BigDecimal total = attendanceRepository.getTotalWorkingHours(employeeId, startDate, endDate);
+        return total != null ? total : BigDecimal.ZERO;
     }
     
     // Mark employee as absent

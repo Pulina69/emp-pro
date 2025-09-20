@@ -1,10 +1,13 @@
 package com.example.pg111.service;
 
 import com.example.pg111.entity.Employee;
+import com.example.pg111.entity.EmployeeDetails;
 import com.example.pg111.repository.EmployeeRepository;
+import com.example.pg111.repository.EmployeeDetailsRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
@@ -14,12 +17,11 @@ public class EmployeeService {
     @Autowired
     private EmployeeRepository employeeRepository;
     
+    @Autowired
+    private EmployeeDetailsRepository employeeDetailsRepository;
+    
     // Create new employee
     public Employee createEmployee(Employee employee) {
-        // Generate employee code if not provided
-        if (employee.getEmployeeCode() == null || employee.getEmployeeCode().isEmpty()) {
-            employee.setEmployeeCode(generateEmployeeCode());
-        }
         return employeeRepository.save(employee);
     }
     
@@ -36,11 +38,6 @@ public class EmployeeService {
     // Find employee by ID
     public Optional<Employee> findById(Long id) {
         return employeeRepository.findById(id);
-    }
-    
-    // Find employee by employee code
-    public Optional<Employee> findByEmployeeCode(String employeeCode) {
-        return employeeRepository.findByEmployeeCode(employeeCode);
     }
     
     // Find employee by email
@@ -93,29 +90,18 @@ public class EmployeeService {
         return employeeRepository.countByIsActiveTrue();
     }
     
-    // Check if employee code exists
-    public boolean existsByEmployeeCode(String employeeCode) {
-        return employeeRepository.existsByEmployeeCode(employeeCode);
-    }
-    
     // Check if email exists
     public boolean existsByEmail(String email) {
         return employeeRepository.existsByEmail(email);
     }
     
-    // Generate unique employee code
-    private String generateEmployeeCode() {
-        long count = employeeRepository.count();
-        return String.format("EMP%04d", count + 1);
+    // Get employees by salary range
+    public List<Employee> getEmployeesBySalaryRange(BigDecimal minSalary, BigDecimal maxSalary) {
+        return employeeRepository.findByBasicSalaryBetween(minSalary, maxSalary);
     }
     
     // Get employees by employment type
     public List<Employee> getEmployeesByType(String employmentType) {
         return employeeRepository.findByEmploymentType(employmentType);
-    }
-    
-    // Get employees by salary range
-    public List<Employee> getEmployeesBySalaryRange(Double minSalary, Double maxSalary) {
-        return employeeRepository.findByBasicSalaryBetween(minSalary, maxSalary);
     }
 }
