@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Dashboard - Employee Management System</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-laptop-code"></i>
+                    <h1>IT Portal</h1>
+                </div>
+                <div class="user-info">
+                    <span th:text="${employeeName}">IT Manager</span>
+                    <span>|</span>
+                    <span th:text="${user.role}">IT</span>
+                    <a href="/logout" class="logout-btn" title="Logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <ul class="nav-menu">
+                <li class="nav-item active">
+                    <a href="#dashboard" onclick="showModule('dashboard')">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>IT Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#system" onclick="showModule('system')">
+                        <i class="fas fa-server"></i>
+                        <span>System Monitoring</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#employees" onclick="showModule('employees')">
+                        <i class="fas fa-users"></i>
+                        <span>Employee IT Support</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#security" onclick="showModule('security')">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Security Management</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#equipment" onclick="showModule('equipment')">
+                        <i class="fas fa-desktop"></i>
+                        <span>Equipment Management</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#tickets" onclick="showModule('tickets')">
+                        <i class="fas fa-ticket-alt"></i>
+                        <span>Support Tickets</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#maintenance" onclick="showModule('maintenance')">
+                        <i class="fas fa-tools"></i>
+                        <span>System Maintenance</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Dashboard Module -->
+            <div id="dashboard" class="module active">
+                <div class="module-header">
+                    <div>
+                        <h2><i class="fas fa-laptop-code"></i> IT Dashboard</h2>
+                        <p>Information Technology operations and system monitoring</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-sync-alt"></i> Refresh Systems
+                        </button>
+                    </div>
+                </div>
+
+                <!-- IT Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card hover-lift">
+                        <div class="stat-icon">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>System Uptime</h3>
+                            <div class="stat-number">99.8%</div>
+                        </div>
+                    </div>
+                    <div class="stat-card hover-lift">
+                        <div class="stat-icon">
+                            <i class="fas fa-ticket-alt"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Open Tickets</h3>
+                            <div class="stat-number">17</div>
+                        </div>
+                    </div>
+                    <div class="stat-card hover-lift">
+                        <div class="stat-icon">
+                            <i class="fas fa-desktop"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Active Devices</h3>
+                            <div class="stat-number">1,245</div>
+                        </div>
+                    </div>
+                    <div class="stat-card hover-lift">
+                        <div class="stat-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Security Score</h3>
+                            <div class="stat-number">95%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- IT Widgets -->
+                <div class="dashboard-widgets">
+                    <div class="widget">
+                        <h3><i class="fas fa-exclamation-triangle"></i> System Alerts</h3>
+                        <ul class="activity-list">
+                            <li>
+                                <i class="fas fa-server"></i>
+                                <span>Database server CPU usage at 85%</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-wifi"></i>
+                                <span>Network latency increased in Building A</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Security patch available for Windows servers</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-hdd"></i>
+                                <span>Backup storage 78% full</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="widget">
+                        <h3><i class="fas fa-clock"></i> Recent Support Tickets</h3>
+                        <ul class="activity-list">
+                            <li>
+                                <i class="fas fa-laptop"></i>
+                                <span>Laptop issue - Sarah Johnson (High Priority)</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-envelope"></i>
+                                <span>Email access problem - Mike Chen</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-print"></i>
+                                <span>Printer not working - Marketing Dept</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-key"></i>
+                                <span>Password reset request - Alex Rodriguez</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="widget">
+                        <h3><i class="fas fa-chart-line"></i> System Performance</h3>
+                        <div class="attendance-stats">
+                            <div class="stat">
+                                <span class="label">CPU Usage:</span>
+                                <span class="value late">72%</span>
+                            </div>
+                            <div class="stat">
+                                <span class="label">Memory Usage:</span>
+                                <span class="value present">65%</span>
+                            </div>
+                            <div class="stat">
+                                <span class="label">Disk Usage:</span>
+                                <span class="value present">58%</span>
+                            </div>
+                            <div class="stat">
+                                <span class="label">Network Load:</span>
+                                <span class="value present">42%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Monitoring Module -->
+            <div id="system" class="module">
+                <div class="module-header">
+                    <div>
+                        <h2><i class="fas fa-server"></i> System Monitoring</h2>
+                        <p>Monitor server performance, network status, and system health</p>
+                    </div>
+                </div>
+
+                <div class="system-tabs">
+                    <button class="tab-btn active" onclick="showTab('system', 'servers')">
+                        <i class="fas fa-server"></i> Servers
+                    </button>
+                    <button class="tab-btn" onclick="showTab('system', 'network')">
+                        <i class="fas fa-network-wired"></i> Network
+                    </button>
+                    <button class="tab-btn" onclick="showTab('system', 'database')">
+                        <i class="fas fa-database"></i> Database
+                    </button>
+                    <button class="tab-btn" onclick="showTab('system', 'performance')">
+                        <i class="fas fa-chart-line"></i> Performance
+                    </button>
+                </div>
+
+                <div id="system-servers" class="tab-content active">
+                    <div class="backup-status">
+                        <div class="status-card">
+                            <h4>Web Server 01</h4>
+                            <p class="status success">Online</p>
+                            <div class="backup-actions">
+                                <button class="btn btn-primary btn-sm">Monitor</button>
+                            </div>
+                        </div>
+                        <div class="status-card">
+                            <h4>Database Server</h4>
+                            <p class="status success">Online</p>
+                            <div class="backup-actions">
+                                <button class="btn btn-primary btn-sm">Monitor</button>
+                            </div>
+                        </div>
+                        <div class="status-card">
+                            <h4>Email Server</h4>
+                            <p class="status scheduled">Maintenance</p>
+                            <div class="backup-actions">
+                                <button class="btn btn-secondary btn-sm">Details</button>
+                            </div>
+                        </div>
+                        <div class="status-card">
+                            <h4>File Server</h4>
+                            <p class="status success">Online</p>
+                            <div class="backup-actions">
+                                <button class="btn btn-primary btn-sm">Monitor</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="system-network" class="tab-content">
+                    <div class="system-analytics">
+                        <h3>Network Status</h3>
+                        <div class="analytics-grid">
+                            <div class="analytics-card">
+                                <h4>Bandwidth Usage</h4>
+                                <div class="metric">78%</div>
+                                <div class="change">Peak: 89%</div>
+                            </div>
+                            <div class="analytics-card">
+                                <h4>Connected Devices</h4>
+                                <div class="metric">1,245</div>
+                                <div class="change positive">↑ 12 new</div>
+                            </div>
+                            <div class="analytics-card">
+                                <h4>Network Latency</h4>
+                                <div class="metric">23ms</div>
+                                <div class="change positive">↓ Improved</div>
+                            </div>
+                            <div class="analytics-card">
+                                <h4>Firewall Status</h4>
+                                <div class="metric">Secure</div>
+                                <div class="change positive">✓ Active</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="system-database" class="tab-content">
+                    <div class="backup-status">
+                        <div class="status-card">
+                            <h4>Primary Database</h4>
+                            <p class="status success">Operational</p>
+                            <div class="backup-actions">
+                                <button class="btn btn-primary btn-sm">Query</button>
+                            </div>
+                        </div>
+                        <div class="status-card">
+                            <h4>Backup Database</h4>
+                            <p class="status success">Synced</p>
+                            <div class="backup-actions">
+                                <button class="btn btn-secondary btn-sm">Check</button>
+                            </div>
+                        </div>
+                        <div class="status-card">
+                            <h4>Query Performance</h4>
+                            <p>Avg: 120ms</p>
+                            <div class="backup-actions">
+                                <button class="btn btn-outline btn-sm">Optimize</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="system-performance" class="tab-content">
+                    <div class="analytics-grid">
+                        <div class="analytics-card">
+                            <h4>CPU Usage</h4>
+                            <div class="metric">72%</div>
+                            <div class="change">Normal range</div>
+                        </div>
+                        <div class="analytics-card">
+                            <h4>Memory Usage</h4>
+                            <div class="metric">65%</div>
+                            <div class="change positive">↓ Optimized</div>
+                        </div>
+                        <div class="analytics-card">
+                            <h4>Disk I/O</h4>
+                            <div class="metric">45%</div>
+                            <div class="change positive">✓ Good</div>
+                        </div>
+                        <div class="analytics-card">
+                            <h4>Response Time</h4>
+                            <div class="metric">250ms</div>
+                            <div class="change positive">↓ Fast</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Employee IT Support Module -->
+            <div id="employees" class="module">
+                <div class="module-header">
+                    <div>
+                        <h2><i class="fas fa-users"></i> Employee IT Support</h2>
+                        <p>Manage employee IT accounts and technical support</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-user-plus"></i> Add IT Account
+                        </button>
+                    </div>
+                </div>
+
+                <div class="search-section">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search employees...">
+                    </div>
+                    <div class="filter-buttons">
+                        <button class="btn btn-outline btn-sm">All</button>
+                        <button class="btn btn-outline btn-sm">Active</button>
+                        <button class="btn btn-outline btn-sm">Issues</button>
+                        <button class="btn btn-outline btn-sm">New Users</button>
+                    </div>
+                </div>
+
+                <div class="employee-grid">
+                    <div class="employee-card hover-lift">
+                        <div class="employee-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="employee-info">
+                            <h3>John Smith</h3>
+                            <p>Software Engineer</p>
+                            <p>IT ID: IT001</p>
+                            <p><span class="status success">Active</span></p>
+                        </div>
+                        <div class="employee-actions">
+                            <button class="btn btn-primary btn-sm">IT Profile</button>
+                            <button class="btn btn-secondary btn-sm">Reset Password</button>
+                        </div>
+                    </div>
+                    
+                    <div class="employee-card hover-lift">
+                        <div class="employee-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="employee-info">
+                            <h3>Sarah Johnson</h3>
+                            <p>Marketing Manager</p>
+                            <p>IT ID: IT002</p>
+                            <p><span class="status absent">Issue Reported</span></p>
+                        </div>
+                        <div class="employee-actions">
+                            <button class="btn btn-primary btn-sm">IT Profile</button>
+                            <button class="btn btn-danger btn-sm">View Issue</button>
+                        </div>
+                    </div>
+
+                    <div class="employee-card hover-lift">
+                        <div class="employee-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="employee-info">
+                            <h3>Mike Chen</h3>
+                            <p>Financial Analyst</p>
+                            <p>IT ID: IT003</p>
+                            <p><span class="status scheduled">Setup Pending</span></p>
+                        </div>
+                        <div class="employee-actions">
+                            <button class="btn btn-success btn-sm">Complete Setup</button>
+                            <button class="btn btn-outline btn-sm">Assign Equipment</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security Management Module -->
+            <div id="security" class="module">
+                <div class="module-header">
+                    <div>
+                        <h2><i class="fas fa-shield-alt"></i> Security Management</h2>
+                        <p>Monitor security threats, access controls, and compliance</p>
+                    </div>
+                </div>
+
+                <div class="backup-status">
+                    <div class="status-card">
+                        <h4>Firewall Status</h4>
+                        <p class="status success">Active & Secure</p>
+                        <div class="backup-actions">
+                            <button class="btn btn-primary btn-sm">Configure</button>
+                        </div>
+                    </div>
+                    <div class="status-card">
+                        <h4>Antivirus Protection</h4>
+                        <p class="status success">All Systems Protected</p>
+                        <div class="backup-actions">
+                            <button class="btn btn-primary btn-sm">Scan Status</button>
+                        </div>
+                    </div>
+                    <div class="status-card">
+                        <h4>Access Monitoring</h4>
+                        <p class="status success">15 Login Attempts</p>
+                        <div class="backup-actions">
+                            <button class="btn btn-outline btn-sm">View Logs</button>
+                        </div>
+                    </div>
+                    <div class="status-card">
+                        <h4>SSL Certificates</h4>
+                        <p class="status scheduled">3 Expiring Soon</p>
+                        <div class="backup-actions">
+                            <button class="btn btn-secondary btn-sm">Renew</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Equipment Management Module -->
+            <div id="equipment" class="module">
+                <div class="module-header">
+                    <div>
+                        <h2><i class="fas fa-desktop"></i> Equipment Management</h2>
+                        <p>Track and manage IT equipment, software licenses, and inventory</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Add Equipment
+                        </button>
+                    </div>
+                </div>
+
+                <div class="equipment-tabs">
+                    <button class="tab-btn active" onclick="showTab('equipment', 'hardware')">
+                        <i class="fas fa-desktop"></i> Hardware
+                    </button>
+                    <button class="tab-btn" onclick="showTab('equipment', 'software')">
+                        <i class="fas fa-code"></i> Software
+                    </button>
+                    <button class="tab-btn" onclick="showTab('equipment', 'inventory')">
+                        <i class="fas fa-boxes"></i> Inventory
+                    </button>
+                </div>
+
+                <div id="equipment-hardware" class="tab-content active">
+                    <div class="attendance-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Equipment ID</th>
+                                    <th>Type</th>
+                                    <th>Assigned To</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>LAP001</td>
+                                    <td>Laptop - Dell XPS 13</td>
+                                    <td>John Smith</td>
+                                    <td><span class="status success">Active</span></td>
+                                    <td><button class="btn btn-outline btn-sm">Manage</button></td>
+                                </tr>
+                                <tr>
+                                    <td>DES002</td>
+                                    <td>Desktop - HP Workstation</td>
+                                    <td>Sarah Johnson</td>
+                                    <td><span class="status absent">Maintenance</span></td>
+                                    <td><button class="btn btn-outline btn-sm">Manage</button></td>
+                                </tr>
+                                <tr>
+                                    <td>MON003</td>
+                                    <td>Monitor - 27" 4K</td>
+                                    <td>Mike Chen</td>
+                                    <td><span class="status success">Active</span></td>
+                                    <td><button class="btn btn-outline btn-sm">Manage</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="equipment-software" class="tab-content">
+                    <div class="software-licenses">
+                        <h3>Software Licenses</h3>
+                        <div class="backup-status">
+                            <div class="status-card">
+                                <h4>Microsoft Office 365</h4>
+                                <p>847 / 1000 licenses used</p>
+                                <div class="backup-actions">
+                                    <button class="btn btn-outline btn-sm">Manage</button>
+                                </div>
+                            </div>
+                            <div class="status-card">
+                                <h4>Adobe Creative Suite</h4>
+                                <p>45 / 50 licenses used</p>
+                                <div class="backup-actions">
+                                    <button class="btn btn-outline btn-sm">Manage</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="equipment-inventory" class="tab-content">
+                    <div class="analytics-grid">
+                        <div class="analytics-card">
+                            <h4>Total Devices</h4>
+                            <div class="metric">1,245</div>
+                            <div class="change positive">↑ 23 this month</div>
+                        </div>
+                        <div class="analytics-card">
+                            <h4>Available Stock</h4>
+                            <div class="metric">156</div>
+                            <div class="change">Ready for deployment</div>
+                        </div>
+                        <div class="analytics-card">
+                            <h4>Under Maintenance</h4>
+                            <div class="metric">12</div>
+                            <div class="change">Expected return: 3-5 days</div>
+                        </div>
+                        <div class="analytics-card">
+                            <h4>End of Life</h4>
+                            <div class="metric">34</div>
+                            <div class="change">Replacement needed</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Support Tickets Module -->
+            <div id="tickets" class="module">
+                <div class="module-header">
+                    <div>
+                        <h2><i class="fas fa-ticket-alt"></i> Support Tickets</h2>
+                        <p>Manage IT support tickets and user requests</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Create Ticket
+                        </button>
+                    </div>
+                </div>
+
+                <div class="ticket-summary">
+                    <div class="summary-card">
+                        <h3>Ticket Summary</h3>
+                        <div class="attendance-stats">
+                            <div class="stat">
+                                <span class="label">Open:</span>
+                                <span class="value absent">17</span>
+                            </div>
+                            <div class="stat">
+                                <span class="label">In Progress:</span>
+                                <span class="value late">8</span>
+                            </div>
+                            <div class="stat">
+                                <span class="label">Resolved Today:</span>
+                                <span class="value present">23</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="attendance-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ticket ID</th>
+                                <th>User</th>
+                                <th>Issue</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>TK001</td>
+                                <td>Sarah Johnson</td>
+                                <td>Laptop not starting</td>
+                                <td><span class="status absent">High</span></td>
+                                <td><span class="status scheduled">In Progress</span></td>
+                                <td><button class="btn btn-primary btn-sm">Update</button></td>
+                            </tr>
+                            <tr>
+                                <td>TK002</td>
+                                <td>Mike Chen</td>
+                                <td>Email access issue</td>
+                                <td><span class="status late">Medium</span></td>
+                                <td><span class="status absent">Open</span></td>
+                                <td><button class="btn btn-primary btn-sm">Assign</button></td>
+                            </tr>
+                            <tr>
+                                <td>TK003</td>
+                                <td>Alex Rodriguez</td>
+                                <td>Password reset</td>
+                                <td><span class="status success">Low</span></td>
+                                <td><span class="status success">Resolved</span></td>
+                                <td><button class="btn btn-outline btn-sm">View</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Maintenance Module -->
+            <div id="maintenance" class="module">
+                <div class="module-header">
+                    <div>
+                        <h2><i class="fas fa-tools"></i> System Maintenance</h2>
+                        <p>Schedule and track system maintenance activities</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Schedule Maintenance
+                        </button>
+                    </div>
+                </div>
+
+                <div class="maintenance-schedule">
+                    <h3>Scheduled Maintenance</h3>
+                    <div class="request-card">
+                        <div class="request-info">
+                            <h4>Database Server Maintenance</h4>
+                            <p>Type: System Update & Optimization</p>
+                            <p>Scheduled: September 25, 2025 - 2:00 AM</p>
+                            <p>Duration: 2 hours</p>
+                        </div>
+                        <div class="request-actions">
+                            <button class="btn btn-primary btn-sm">View Details</button>
+                            <button class="btn btn-secondary btn-sm">Reschedule</button>
+                        </div>
+                    </div>
+
+                    <div class="request-card">
+                        <div class="request-info">
+                            <h4>Network Switch Upgrade</h4>
+                            <p>Type: Hardware Replacement</p>
+                            <p>Scheduled: October 1, 2025 - 8:00 PM</p>
+                            <p>Duration: 4 hours</p>
+                        </div>
+                        <div class="request-actions">
+                            <button class="btn btn-primary btn-sm">View Details</button>
+                            <button class="btn btn-secondary btn-sm">Reschedule</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Module Navigation
+        function showModule(moduleId) {
+            const modules = document.querySelectorAll('.module');
+            modules.forEach(module => module.classList.remove('active'));
+            
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            
+            document.getElementById(moduleId).classList.add('active');
+            event.target.closest('.nav-item').classList.add('active');
+        }
+
+        // Tab Navigation
+        function showTab(moduleId, tabId) {
+            const tabContents = document.querySelectorAll(`#${moduleId} .tab-content`);
+            tabContents.forEach(content => content.classList.remove('active'));
+            
+            const tabBtns = document.querySelectorAll(`#${moduleId} .tab-btn`);
+            tabBtns.forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(`${moduleId}-${tabId}`).classList.add('active');
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

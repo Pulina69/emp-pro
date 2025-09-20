@@ -10,6 +10,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import jakarta.servlet.http.HttpSession;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -20,22 +21,31 @@ public class AuthController {
     @Autowired
     private UserService userService;
     
-    @GetMapping("/")
+    @GetMapping("/auth")
     public String index() {
         return "redirect:/dashboard";
     }
     
-    // Login page
-    @GetMapping("/login")
-    public String loginPage(@RequestParam(value = "error", required = false) String error,
+    // Login page (alternative route)
+    @GetMapping("/auth/login")
+    public String loginPageAlt(@RequestParam(value = "error", required = false) String error,
                            @RequestParam(value = "logout", required = false) String logout,
+                           @RequestParam(value = "role", required = false) String role,
+                           @RequestParam(value = "username", required = false) String username,
+                           @RequestParam(value = "password", required = false) String password,
                            Model model) {
         if (error != null) {
-            model.addAttribute("errorMessage", "Invalid username or password");
+            model.addAttribute("error", "Invalid role, username, or password combination");
         }
         if (logout != null) {
             model.addAttribute("logoutMessage", "You have been successfully logged out");
         }
+        
+        // Pre-fill form if autofill parameters are present
+        if (role != null) model.addAttribute("selectedRole", role);
+        if (username != null) model.addAttribute("selectedUsername", username);
+        if (password != null) model.addAttribute("selectedPassword", password);
+        
         return "index"; // This will serve the index.html login page
     }
     

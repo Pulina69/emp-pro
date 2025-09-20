@@ -1,77 +1,149 @@
 package com.example.pg111.controller;
 
-import com.example.pg111.service.EmployeeService;
-import com.example.pg111.service.DepartmentService;
-import com.example.pg111.service.PermissionService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
+import jakarta.servlet.http.HttpSession;
 
 import java.util.HashMap;
 import java.util.Map;
 
 @Controller
-public class DashboardController {
-    
-    @Autowired
-    private EmployeeService employeeService;
-    
-    @Autowired
-    private DepartmentService departmentService;
-    
-    @Autowired
-    private PermissionService permissionService;
+public class DashboardController extends BaseAuthController {
     
     // Dashboard page
     @GetMapping("/dashboard.html")
-    @PreAuthorize("isAuthenticated()")
-    public String dashboardPage(Model model) {
-        return dashboard(model);
+    public String dashboardPage(HttpSession session, Model model) {
+        String redirect = redirectToLoginIfNotAuthenticated(session, model);
+        if (redirect != null) return redirect;
+        
+        return dashboard(session, model);
     }
     
     @GetMapping("/dashboard")
-    @PreAuthorize("isAuthenticated()")
-    public String dashboard(Model model) {
-        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        model.addAttribute("username", auth.getName());
+    public String dashboard(HttpSession session, Model model) {
+        String redirect = redirectToLoginIfNotAuthenticated(session, model);
+        if (redirect != null) return redirect;
         
-        // Dashboard statistics
-        try {
-            long totalEmployees = employeeService.getActiveEmployeeCount();
-            long totalDepartments = departmentService.getActiveDepartmentCount();
-            
-            model.addAttribute("totalEmployees", totalEmployees);
-            model.addAttribute("totalDepartments", totalDepartments);
-            model.addAttribute("activeProjects", 0); // Placeholder
-            model.addAttribute("pendingTasks", 0); // Placeholder
-        } catch (Exception e) {
-            // Set default values if there's an error
-            model.addAttribute("totalEmployees", 0);
-            model.addAttribute("totalDepartments", 0);
-            model.addAttribute("activeProjects", 0);
-            model.addAttribute("pendingTasks", 0);
+        // Get user role and redirect to appropriate dashboard
+        String userRole = (String) session.getAttribute("role");
+        if (userRole != null) {
+            switch (userRole) {
+                case "Admin":
+                    return "redirect:/admin-dashboard";
+                case "HR":
+                    return "redirect:/hr-dashboard";
+                case "IT":
+                    return "redirect:/it-dashboard";
+                case "Finance":
+                    return "redirect:/finance-dashboard";
+                case "Management":
+                    return "redirect:/management-dashboard";
+                case "Recruitment":
+                    return "redirect:/recruitment-dashboard";
+                case "Employee":
+                    return "redirect:/employee-dashboard";
+                default:
+                    // If unknown role, redirect to login
+                    return "redirect:/";
+            }
         }
         
-        return "dashboard";
+        // If no role found, redirect to login
+        return "redirect:/";
+    }
+    
+    // Role-specific dashboard endpoints
+    @GetMapping("/admin-dashboard")
+    public String adminDashboard(HttpSession session, Model model) {
+        String redirect = checkRoleAccessAndRedirect(session, "Admin", model);
+        if (redirect != null) return redirect;
+        
+        addUserInfoToModel(session, model);
+        model.addAttribute("dashboardType", "admin");
+        return "admin-dashboard";
+    }
+    
+    @GetMapping("/hr-dashboard")
+    public String hrDashboard(HttpSession session, Model model) {
+        String redirect = checkRoleAccessAndRedirect(session, "HR", model);
+        if (redirect != null) return redirect;
+        
+        addUserInfoToModel(session, model);
+        model.addAttribute("dashboardType", "hr");
+        return "hr-dashboard";
+    }
+    
+    @GetMapping("/it-dashboard")
+    public String itDashboard(HttpSession session, Model model) {
+        String redirect = checkRoleAccessAndRedirect(session, "IT", model);
+        if (redirect != null) return redirect;
+        
+        addUserInfoToModel(session, model);
+        model.addAttribute("dashboardType", "it");
+        return "it-dashboard";
+    }
+    
+    @GetMapping("/finance-dashboard")
+    public String financeDashboard(HttpSession session, Model model) {
+        String redirect = checkRoleAccessAndRedirect(session, "Finance", model);
+        if (redirect != null) return redirect;
+        
+        addUserInfoToModel(session, model);
+        model.addAttribute("dashboardType", "finance");
+        return "finance-dashboard";
+    }
+    
+    @GetMapping("/management-dashboard")
+    public String managementDashboard(HttpSession session, Model model) {
+        String redirect = checkRoleAccessAndRedirect(session, "Management", model);
+        if (redirect != null) return redirect;
+        
+        addUserInfoToModel(session, model);
+        model.addAttribute("dashboardType", "management");
+        return "management-dashboard";
+    }
+    
+    @GetMapping("/recruitment-dashboard")
+    public String recruitmentDashboard(HttpSession session, Model model) {
+        String redirect = checkRoleAccessAndRedirect(session, "Recruitment", model);
+        if (redirect != null) return redirect;
+        
+        addUserInfoToModel(session, model);
+        model.addAttribute("dashboardType", "recruitment");
+        return "recruitment-dashboard";
+    }
+    
+    @GetMapping("/employee-dashboard")
+    public String employeeDashboard(HttpSession session, Model model) {
+        String redirect = checkRoleAccessAndRedirect(session, "Employee", model);
+        if (redirect != null) return redirect;
+        
+        addUserInfoToModel(session, model);
+        model.addAttribute("dashboardType", "employee");
+        return "employee-dashboard";
     }
     
     // API endpoint to get user's module access
     @GetMapping("/api/dashboard/modules")
     @ResponseBody
-    public ResponseEntity<Map<String, Boolean>> getUserModuleAccess() {
+    public ResponseEntity<Map<String, Boolean>> getUserModuleAccess(HttpSession session) {
+        if (!isAuthenticated(session)) {
+            return ResponseEntity.status(401).build();
+        }
+        
         try {
+            String userRole = (String) session.getAttribute("role");
             Map<String, Boolean> moduleAccess = new HashMap<>();
-            moduleAccess.put("employee", true);
-            moduleAccess.put("attendance", true);
-            moduleAccess.put("payroll", true);
-            moduleAccess.put("performance", true);
-            moduleAccess.put("recruitment", true);
-            moduleAccess.put("system", true);
+            
+            // Role-based module access
+            moduleAccess.put("employee", hasRoleAccess(session, "HR") || hasRoleAccess(session, "Admin"));
+            moduleAccess.put("attendance", hasRoleAccess(session, "HR") || hasRoleAccess(session, "Admin") || hasRoleAccess(session, "Employee"));
+            moduleAccess.put("payroll", hasRoleAccess(session, "Finance") || hasRoleAccess(session, "Admin"));
+            moduleAccess.put("performance", hasRoleAccess(session, "Management") || hasRoleAccess(session, "HR") || hasRoleAccess(session, "Admin"));
+            moduleAccess.put("recruitment", hasRoleAccess(session, "Recruitment") || hasRoleAccess(session, "HR") || hasRoleAccess(session, "Admin"));
+            moduleAccess.put("system", hasRoleAccess(session, "IT") || hasRoleAccess(session, "Admin"));
             
             return ResponseEntity.ok(moduleAccess);
         } catch (Exception e) {
@@ -82,7 +154,11 @@ public class DashboardController {
     // API endpoint to get dashboard statistics
     @GetMapping("/api/dashboard/stats")
     @ResponseBody
-    public ResponseEntity<Map<String, Object>> getDashboardStats() {
+    public ResponseEntity<Map<String, Object>> getDashboardStats(HttpSession session) {
+        if (!isAuthenticated(session)) {
+            return ResponseEntity.status(401).build();
+        }
+        
         try {
             Map<String, Object> stats = new HashMap<>();
             

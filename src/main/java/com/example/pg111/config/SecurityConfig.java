@@ -23,18 +23,22 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable()) // Disable CSRF for API endpoints and testing
             .authorizeHttpRequests(authz -> authz
                 // Public access
-                .requestMatchers("/", "/index.html", "/login", "/register", "/styles.css", "/css/**", "/js/**", "/images/**").permitAll()
+                .requestMatchers("/", "/index.html", "/login", "/autofill", "/register", "/styles.css", "/css/**", "/js/**", "/images/**").permitAll()
                 .requestMatchers("/api/test/**").permitAll() // Allow database testing without authentication
                 
-                // All other requests require authentication
-                .anyRequest().authenticated()
+                // Dashboard access - allow all since we handle authentication in controllers
+                .requestMatchers("/admin-dashboard", "/hr-dashboard", "/it-dashboard", "/finance-dashboard", 
+                               "/management-dashboard", "/recruitment-dashboard", "/employee-dashboard", "/dashboard").permitAll()
+                
+                // HTML resource pages - allow access
+                .requestMatchers("/attendance/**", "/employee/**", "/payroll/**", "/performance/**", 
+                               "/recruitment/**", "/system/**").permitAll()
+                
+                // All other requests allow access (we handle auth in controllers)
+                .anyRequest().permitAll()
             )
-            .formLogin(form -> form
-                .loginPage("/login")
-                .defaultSuccessUrl("/dashboard", true)
-                .failureUrl("/login?error=true")
-                .permitAll()
-            )
+            .formLogin(form -> form.disable()) // Disable default form login
+            .httpBasic(basic -> basic.disable()) // Disable basic auth
             .logout(logout -> logout
                 .logoutUrl("/logout")
                 .logoutSuccessUrl("/login?logout=true")

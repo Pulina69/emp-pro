@@ -122,7 +122,7 @@ public class DataInitializer implements CommandLineRunner {
                 User adminUser = new User();
                 adminUser.setUsername("admin");
                 adminUser.setEmployeeDetails(adminDetails);
-                adminUser.setPasswordHash(passwordEncoder.encode("admin123"));
+                adminUser.setPassword(passwordEncoder.encode("admin123"));
                 adminUser.setRole(adminRole);
                 adminUser.setCreatedBy("SYSTEM");
                 userRepository.save(adminUser);

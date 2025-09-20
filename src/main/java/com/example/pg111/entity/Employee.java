@@ -17,6 +17,9 @@ public class Employee {
     @JoinColumn(name = "EmployeeDetailsID", nullable = false, unique = true)
     private EmployeeDetails employeeDetails;
     
+    @Column(name = "EmployeeCode", unique = true, length = 20)
+    private String employeeCode;
+    
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "DepartmentID", nullable = false)
     private Department department;
@@ -99,6 +102,9 @@ public class Employee {
     
     public EmployeeDetails getEmployeeDetails() { return employeeDetails; }
     public void setEmployeeDetails(EmployeeDetails employeeDetails) { this.employeeDetails = employeeDetails; }
+    
+    public String getEmployeeCode() { return employeeCode; }
+    public void setEmployeeCode(String employeeCode) { this.employeeCode = employeeCode; }
     
     public Department getDepartment() { return department; }
     public void setDepartment(Department department) { this.department = department; }

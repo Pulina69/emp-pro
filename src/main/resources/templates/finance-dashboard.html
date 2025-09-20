@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Dashboard - Employee Management System</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <h1>Finance Portal</h1>
+                </div>
+                <div class="user-info">
+                    <span th:text="${employeeName}">Finance Manager</span>
+                    <span>|</span>
+                    <span th:text="${user.role}">FINANCE</span>
+                    <a href="/logout" class="logout-btn" title="Logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <ul class="nav-menu">
+                <li class="nav-item active">
+                    <a href="#dashboard" onclick="showModule('dashboard')">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Finance Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#payroll" onclick="showModule('payroll')">
+                        <i class="fas fa-dollar-sign"></i>
+                        <span>Payroll Management</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#salary" onclick="showModule('salary')">
+                        <i class="fas fa-calculator"></i>
+                        <span>Salary Calculations</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#expenses" onclick="showModule('expenses')">
+                        <i class="fas fa-receipt"></i>
+                        <span>Expense Management</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#budget" onclick="showModule('budget')">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>Budget Planning</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#reports" onclick="showModule('reports')">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                        <span>Financial Reports</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#compliance" onclick="showModule('compliance')">
+                        <i class="fas fa-balance-scale"></i>
+                        <span>Tax & Compliance</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Dashboard Module -->
+            <div id="dashboard" class="module active">
+                <div class="module-header">
+                    <div>
+                        <h2><i class="fas fa-chart-line"></i> Finance Dashboard</h2>
+                        <p>Financial operations, payroll management, and budget oversight</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-sync-alt"></i> Refresh Data
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Finance Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card hover-lift">
+                        <div class="stat-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Monthly Payroll</h3>
+                            <div class="stat-number">$2.34M</div>
+                        </div>
+                    </div>
+                    <div class="stat-card hover-lift">
+                        <div class="stat-icon">
+                            <i class="fas fa-receipt"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Pending Expenses</h3>
+                            <div class="stat-number">$45K</div>
+                        </div>
+                    </div>
+                    <div class="stat-card hover-lift">
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Budget Utilization</h3>
+                            <div class="stat-number">73%</div>
+                        </div>
+                    </div>
+                    <div class="stat-card hover-lift">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Employees Paid</h3>
+                            <div class="stat-number">847</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Finance Widgets -->
+                <div class="dashboard-widgets">
+                    <div class="widget">
+                        <h3><i class="fas fa-exclamation-triangle"></i> Financial Alerts</h3>
+                        <ul class="activity-list">
+                            <li>
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>Payroll due in 3 days - September 23</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-receipt"></i>
+                                <span>12 expense reports awaiting approval</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-file-invoice"></i>
+                                <span>Q3 tax filing deadline approaching</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-chart-line"></i>
+                                <span>Budget variance detected in Marketing</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="widget">
+                        <h3><i class="fas fa-chart-bar"></i> Department Budgets</h3>
+                        <div class="kpi-progress">
+                            <div class="progress-item">
+                                <span>Engineering</span>
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 68%"></div>
+                                </div>
+                                <span>68%</span>
+                            </div>
+                            <div class="progress-item">
+                                <span>Sales</span>
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 82%"></div>
+                                </div>
+                                <span>82%</span>
+                            </div>
+                            <div class="progress-item">
+                                <span>Marketing</span>
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 91%"></div>
+                                </div>
+                                <span>91%</span>
+                            </div>
+                            <div class="progress-item">
+                                <span>HR</span>
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 45%"></div>
+                                </div>
+                                <span>45%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="widget">
+                        <h3><i class="fas fa-clock"></i> Recent Transactions</h3>
+                        <ul class="activity-list">
+                            <li>
+                                <i class="fas fa-dollar-sign"></i>
+                                <span>Salary processed - Engineering Dept</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-receipt"></i>
+                                <span>Expense approved - Sarah Johnson ($450)</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-credit-card"></i>
+                                <span>Vendor payment - Office Supplies</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-bank"></i>
+                                <span>Tax payment processed - $45,678</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payroll Management Module -->
+            <div id="payroll" class="module">
+                <div class="module-header">
+                    <div>
+                        <h2><i class="fas fa-dollar-sign"></i> Payroll Management</h2>
+                        <p>Process payroll, manage salaries, and generate payslips</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-play"></i> Process Payroll
+                        </button>
+                    </div>
+                </div>
+
+                <div class="payroll-tabs">
+                    <button class="tab-btn active" onclick="showTab('payroll', 'current')">
+                        <i class="fas fa-calendar"></i> Current Period
+                    </button>
+                    <button class="tab-btn" onclick="showTab('payroll', 'history')">
+                        <i class="fas fa-history"></i> Payroll History
+                    </button>
+                    <button class="tab-btn" onclick="showTab('payroll', 'generator')">
+                        <i class="fas fa-file-alt"></i> Payslip Generator
+                    </button>
+                </div>
+
+                <div id="payroll-current" class="tab-content active">
+                    <div class="salary-dashboard">
+                        <div class="salary-stats">
+                            <div class="stat-card">
+                                <h3>Total Payroll</h3>
+                                <div class="amount">$2,340,567</div>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Employees</h3>
+                                <div class="amount">847</div>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Avg Salary</h3>
+                                <div class="amount">$2,765</div>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Deductions</h3>
+                                <div class="amount">$468,113</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="salary-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Employee</th>
+                                    <th>Department</th>
+                                    <th>Base Salary</th>
+                                    <th>Deductions</th>
+                                    <th>Net Pay</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>John Smith</td>
+                                    <td>Engineering</td>
+                                    <td>$5,500</td>
+                                    <td>$1,100</td>
+                                    <td>$4,400</td>
+                                    <td><span class="status success">Processed</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Sarah Johnson</td>
+                                    <td>Marketing</td>
+                                    <td>$4,800</td>
+                                    <td>$960</td>
+                                    <td>$3,840</td>
+                                    <td><span class="status scheduled">Pending</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Mike Chen</td>
+                                    <td>Finance</td>
+                                    <td>$4,200</td>
+                                    <td>$840</td>
+                                    <td>$3,360</td>
+                                    <td><span class="status success">Processed</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="payroll-history" class="tab-content">
+                    <div class="payslip-list">
+                        <h3>Previous Payroll Periods</h3>
+                        <div class="payslip-item">
+                            <div class="payslip-info">
+                                <h4>August 2025 Payroll</h4>
+                                <p>Total: $2,298,432</p>
+                            </div>
+                            <div class="payslip-actions">
+                                <button class="btn btn-outline btn-sm">View Report</button>
+                                <button class="btn btn-secondary btn-sm">Download</button>
+                            </div>
+                        </div>
+                        <div class="payslip-item">
+                            <div class="payslip-info">
+                                <h4>July 2025 Payroll</h4>
+                                <p>Total: $2,276,891</p>
+                            </div>
+                            <div class="payslip-actions">
+                                <button class="btn btn-outline btn-sm">View Report</button>
+                                <button class="btn btn-secondary btn-sm">Download</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="payroll-generator" class="tab-content">
+                    <div class="payslip-generator">
+                        <h3>Generate Individual Payslips</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Select Employee</label>
+                                <select>
+                                    <option>Choose employee...</option>
+                                    <option>John Smith</option>
+                                    <option>Sarah Johnson</option>
+                                    <option>Mike Chen</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Pay Period</label>
+                                <select>
+                                    <option>September 2025</option>
+                                    <option>August 2025</option>
+                                    <option>July 2025</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button class="btn btn-primary">Generate Payslip</button>
+                            <button class="btn btn-secondary">Preview</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Salary Calculations Module -->
+            <div id="salary" class="module">
+                <div class="module-header">
+                    <div>
+                        <h2><i class="fas fa-calculator"></i> Salary Calculations</h2>
+                        <p>Calculate salaries, bonuses, deductions, and overtime</p>
+                    </div>
+                </div>
+
+                <div class="salary-calculations">
+                    <div class="calculation-card">
+                        <h3>Salary Calculator</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Base Salary</label>
+                                <input type="number" placeholder="Enter base salary">
+                            </div>
+                            <div class="form-group">
+                                <label>Overtime Hours</label>
+                                <input type="number" placeholder="Enter overtime hours">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Bonus Amount</label>
+                                <input type="number" placeholder="Enter bonus">
+                            </div>
+                            <div class="form-group">
+                                <label>Deductions</label>
+                                <input type="number" placeholder="Enter deductions">
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button class="btn btn-primary">Calculate</button>
+                            <button class="btn btn-outline">Reset</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Expense Management Module -->
+            <div id="expenses" class="module">
+                <div class="module-header">
+                    <div>
+                        <h2><i class="fas fa-receipt"></i> Expense Management</h2>
+                        <p>Review and approve employee expense reports</p>
+                    </div>
+                </div>
+
+                <div class="expense-summary">
+                    <div class="summary-card">
+                        <h3>Expense Summary</h3>
+                        <div class="attendance-stats">
+                            <div class="stat">
+                                <span class="label">Pending Approval:</span>
+                                <span class="value absent">$45,678</span>
+                            </div>
+                            <div class="stat">
+                                <span class="label">Approved This Month:</span>
+                                <span class="value present">$123,456</span>
+                            </div>
+                            <div class="stat">
+                                <span class="label">Total YTD:</span>
+                                <span class="value late">$987,654</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="attendance-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Expense Type</th>
+                                <th>Amount</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Sarah Johnson</td>
+                                <td>Travel</td>
+                                <td>$1,250</td>
+                                <td>Sep 18, 2025</td>
+                                <td><span class="status scheduled">Pending</span></td>
+                                <td>
+                                    <button class="btn btn-success btn-sm">Approve</button>
+                                    <button class="btn btn-danger btn-sm">Reject</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Alex Rodriguez</td>
+                                <td>Office Supplies</td>
+                                <td>$450</td>
+                                <td>Sep 17, 2025</td>
+                                <td><span class="status success">Approved</span></td>
+                                <td><button class="btn btn-outline btn-sm">View</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Budget Planning Module -->
+            <div id="budget" class="module">
+                <div class="module-header">
+                    <div>
+                        <h2><i class="fas fa-chart-pie"></i> Budget Planning</h2>
+                        <p>Plan and monitor departmental budgets and financial forecasts</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Create Budget
+                        </button>
+                    </div>
+                </div>
+
+                <div class="budget-overview">
+                    <h3>Department Budget Overview</h3>
+                    <div class="analytics-grid">
+                        <div class="analytics-card">
+                            <h4>Engineering</h4>
+                            <div class="metric">$1.2M</div>
+                            <div class="change">68% utilized</div>
+                        </div>
+                        <div class="analytics-card">
+                            <h4>Sales</h4>
+                            <div class="metric">$850K</div>
+                            <div class="change">82% utilized</div>
+                        </div>
+                        <div class="analytics-card">
+                            <h4>Marketing</h4>
+                            <div class="metric">$620K</div>
+                            <div class="change">91% utilized</div>
+                        </div>
+                        <div class="analytics-card">
+                            <h4>HR</h4>
+                            <div class="metric">$340K</div>
+                            <div class="change">45% utilized</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Financial Reports Module -->
+            <div id="reports" class="module">
+                <div class="module-header">
+                    <div>
+                        <h2><i class="fas fa-file-invoice-dollar"></i> Financial Reports</h2>
+                        <p>Generate comprehensive financial reports and analytics</p>
+                    </div>
+                </div>
+
+                <div class="report-cards">
+                    <div class="report-card hover-lift">
+                        <h4>Payroll Summary Report</h4>
+                        <p>Monthly payroll breakdown and analysis</p>
+                        <button class="btn btn-primary">Generate Report</button>
+                    </div>
+                    <div class="report-card hover-lift">
+                        <h4>Expense Analysis</h4>
+                        <p>Department-wise expense tracking and trends</p>
+                        <button class="btn btn-primary">Generate Report</button>
+                    </div>
+                    <div class="report-card hover-lift">
+                        <h4>Budget Variance Report</h4>
+                        <p>Budget vs actual spending analysis</p>
+                        <button class="btn btn-primary">Generate Report</button>
+                    </div>
+                    <div class="report-card hover-lift">
+                        <h4>Tax Compliance Report</h4>
+                        <p>Tax calculations and compliance status</p>
+                        <button class="btn btn-primary">Generate Report</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tax & Compliance Module -->
+            <div id="compliance" class="module">
+                <div class="module-header">
+                    <div>
+                        <h2><i class="fas fa-balance-scale"></i> Tax & Compliance</h2>
+                        <p>Manage tax obligations and regulatory compliance</p>
+                    </div>
+                </div>
+
+                <div class="compliance-status">
+                    <div class="status-card">
+                        <h4>Income Tax</h4>
+                        <p class="status success">Up to Date</p>
+                        <div class="backup-actions">
+                            <button class="btn btn-outline btn-sm">View Details</button>
+                        </div>
+                    </div>
+                    <div class="status-card">
+                        <h4>Payroll Tax</h4>
+                        <p class="status success">Filed</p>
+                        <div class="backup-actions">
+                            <button class="btn btn-outline btn-sm">View Details</button>
+                        </div>
+                    </div>
+                    <div class="status-card">
+                        <h4>Quarterly Filing</h4>
+                        <p class="status scheduled">Due Oct 15</p>
+                        <div class="backup-actions">
+                            <button class="btn btn-primary btn-sm">Prepare Filing</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Module Navigation
+        function showModule(moduleId) {
+            const modules = document.querySelectorAll('.module');
+            modules.forEach(module => module.classList.remove('active'));
+            
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            
+            document.getElementById(moduleId).classList.add('active');
+            event.target.closest('.nav-item').classList.add('active');
+        }
+
+        // Tab Navigation
+        function showTab(moduleId, tabId) {
+            const tabContents = document.querySelectorAll(`#${moduleId} .tab-content`);
+            tabContents.forEach(content => content.classList.remove('active'));
+            
+            const tabBtns = document.querySelectorAll(`#${moduleId} .tab-btn`);
+            tabBtns.forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(`${moduleId}-${tabId}`).classList.add('active');
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

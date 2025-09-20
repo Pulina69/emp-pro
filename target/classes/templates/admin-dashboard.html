@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Employee Management System</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <h1>Admin Portal</h1>
+                </div>
+                <div class="user-info">
+                    <span th:text="${employeeName}">Administrator</span>
+                    <span>|</span>
+                    <span th:text="${user.role}">ADMIN</span>
+                    <a href="/logout" class="logout-btn" title="Logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <ul class="nav-menu">
+                <li class="nav-item active">
+                    <a href="#dashboard" onclick="showModule('dashboard')">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#system" onclick="showModule('system')">
+                        <i class="fas fa-cogs"></i>
+                        <span>System Management</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#users" onclick="showModule('users')">
+                        <i class="fas fa-users-cog"></i>
+                        <span>User Management</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#employees" onclick="showModule('employees')">
+                        <i class="fas fa-users"></i>
+                        <span>Employee Management</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#payroll" onclick="showModule('payroll')">
+                        <i class="fas fa-dollar-sign"></i>
+                        <span>Payroll Management</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#attendance" onclick="showModule('attendance')">
+                        <i class="fas fa-calendar-check"></i>
+                        <span>Attendance</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#performance" onclick="showModule('performance')">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Performance</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#recruitment" onclick="showModule('recruitment')">
+                        <i class="fas fa-user-plus"></i>
+                        <span>Recruitment</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#reports" onclick="showModule('reports')">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Analytics & Reports</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Dashboard Module -->
+            <div id="dashboard" class="module active">
+                <div class="module-header">
+                    <div>
+                        <h2><i class="fas fa-tachometer-alt"></i> Administrator Dashboard</h2>
+                        <p>Complete system overview and management controls</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-sync-alt"></i> Refresh Data
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stats Overview -->
+                <div class="stats-grid">
+                    <div class="stat-card hover-lift">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Total Employees</h3>
+                            <div class="stat-number">1,247</div>
+                        </div>
+                    </div>
+                    <div class="stat-card hover-lift">
+                        <div class="stat-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Departments</h3>
+                            <div class="stat-number">12</div>
+                        </div>
+                    </div>
+                    <div class="stat-card hover-lift">
+                        <div class="stat-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Monthly Payroll</h3>
+                            <div class="stat-number">$2.3M</div>
+                        </div>
+                    </div>
+                    <div class="stat-card hover-lift">
+                        <div class="stat-icon">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>System Health</h3>
+                            <div class="stat-number">98.5%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Widgets -->
+                <div class="dashboard-widgets">
+                    <div class="widget">
+                        <h3><i class="fas fa-exclamation-triangle"></i> Critical Alerts</h3>
+                        <ul class="activity-list">
+                            <li>
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Security audit scheduled for next week</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-database"></i>
+                                <span>Database backup completed successfully</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-clock"></i>
+                                <span>3 pending user access requests</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-chart-line"></i>
+                                <span>System performance within normal range</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="widget">
+                        <h3><i class="fas fa-tasks"></i> Quick Actions</h3>
+                        <div class="form-row">
+                            <button class="btn btn-primary btn-sm">
+                                <i class="fas fa-user-plus"></i> Add Employee
+                            </button>
+                            <button class="btn btn-secondary btn-sm">
+                                <i class="fas fa-cog"></i> System Settings
+                            </button>
+                            <button class="btn btn-success btn-sm">
+                                <i class="fas fa-download"></i> Backup Data
+                            </button>
+                            <button class="btn btn-outline btn-sm">
+                                <i class="fas fa-chart-bar"></i> View Reports
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="widget">
+                        <h3><i class="fas fa-user-check"></i> Recent User Activity</h3>
+                        <ul class="activity-list">
+                            <li>
+                                <i class="fas fa-sign-in-alt"></i>
+                                <span>HR Manager logged in - 2 minutes ago</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-edit"></i>
+                                <span>Employee profile updated - 15 minutes ago</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-file-alt"></i>
+                                <span>Payroll report generated - 1 hour ago</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-calendar-plus"></i>
+                                <span>Leave request approved - 2 hours ago</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Management Module -->
+            <div id="system" class="module">
+                <div class="module-header">
+                    <div>
+                        <h2><i class="fas fa-cogs"></i> System Management</h2>
+                        <p>Configure system settings and monitor performance</p>
+                    </div>
+                </div>
+
+                <div class="system-tabs">
+                    <button class="tab-btn active" onclick="showTab('system', 'settings')">
+                        <i class="fas fa-cog"></i> Settings
+                    </button>
+                    <button class="tab-btn" onclick="showTab('system', 'backup')">
+                        <i class="fas fa-database"></i> Backup & Restore
+                    </button>
+                    <button class="tab-btn" onclick="showTab('system', 'logs')">
+                        <i class="fas fa-file-alt"></i> System Logs
+                    </button>
+                    <button class="tab-btn" onclick="showTab('system', 'maintenance')">
+                        <i class="fas fa-tools"></i> Maintenance
+                    </button>
+                </div>
+
+                <div id="system-settings" class="tab-content active">
+                    <div class="backup-status">
+                        <div class="status-card">
+                            <h4>Database Status</h4>
+                            <p class="status success">Online</p>
+                            <div class="backup-actions">
+                                <button class="btn btn-primary btn-sm">Configure</button>
+                            </div>
+                        </div>
+                        <div class="status-card">
+                            <h4>Security Settings</h4>
+                            <p class="status success">Secure</p>
+                            <div class="backup-actions">
+                                <button class="btn btn-primary btn-sm">Manage</button>
+                            </div>
+                        </div>
+                        <div class="status-card">
+                            <h4>Email Service</h4>
+                            <p class="status success">Active</p>
+                            <div class="backup-actions">
+                                <button class="btn btn-primary btn-sm">Settings</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="system-backup" class="tab-content">
+                    <div class="backup-management">
+                        <div class="section-header">
+                            <h3>Backup Management</h3>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-plus"></i> Create Backup
+                            </button>
+                        </div>
+                        <div class="backup-status">
+                            <div class="status-card">
+                                <h4>Last Backup</h4>
+                                <p>Today, 3:00 AM</p>
+                                <div class="backup-actions">
+                                    <button class="btn btn-success btn-sm">Download</button>
+                                </div>
+                            </div>
+                            <div class="status-card">
+                                <h4>Backup Size</h4>
+                                <p>2.4 GB</p>
+                                <div class="backup-actions">
+                                    <button class="btn btn-outline btn-sm">Details</button>
+                                </div>
+                            </div>
+                            <div class="status-card">
+                                <h4>Auto Backup</h4>
+                                <p class="status success">Enabled</p>
+                                <div class="backup-actions">
+                                    <button class="btn btn-secondary btn-sm">Configure</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="system-logs" class="tab-content">
+                    <div class="system-analytics">
+                        <h3>System Logs</h3>
+                        <div class="attendance-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Timestamp</th>
+                                        <th>Level</th>
+                                        <th>Module</th>
+                                        <th>Message</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>2025-09-20 14:30:15</td>
+                                        <td><span class="status success">INFO</span></td>
+                                        <td>AUTH</td>
+                                        <td>User admin logged in successfully</td>
+                                        <td><button class="btn btn-outline btn-sm">View</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>2025-09-20 14:25:10</td>
+                                        <td><span class="status scheduled">WARN</span></td>
+                                        <td>DATABASE</td>
+                                        <td>High memory usage detected</td>
+                                        <td><button class="btn btn-outline btn-sm">View</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>2025-09-20 14:20:05</td>
+                                        <td><span class="status success">INFO</span></td>
+                                        <td>BACKUP</td>
+                                        <td>Scheduled backup completed</td>
+                                        <td><button class="btn btn-outline btn-sm">View</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="system-maintenance" class="tab-content">
+                    <div class="backup-management">
+                        <h3>System Maintenance</h3>
+                        <div class="backup-status">
+                            <div class="status-card">
+                                <h4>Database Optimization</h4>
+                                <p>Last run: 2 days ago</p>
+                                <div class="backup-actions">
+                                    <button class="btn btn-primary btn-sm">Run Now</button>
+                                </div>
+                            </div>
+                            <div class="status-card">
+                                <h4>Cache Cleanup</h4>
+                                <p>Last run: 6 hours ago</p>
+                                <div class="backup-actions">
+                                    <button class="btn btn-primary btn-sm">Clear Cache</button>
+                                </div>
+                            </div>
+                            <div class="status-card">
+                                <h4>Log Rotation</h4>
+                                <p>Auto-managed</p>
+                                <div class="backup-actions">
+                                    <button class="btn btn-secondary btn-sm">Configure</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Management Module -->
+            <div id="users" class="module">
+                <div class="module-header">
+                    <div>
+                        <h2><i class="fas fa-users-cog"></i> User Management</h2>
+                        <p>Manage user accounts, roles, and permissions</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-user-plus"></i> Add User
+                        </button>
+                    </div>
+                </div>
+
+                <div class="role-management">
+                    <div class="role-cards">
+                        <div class="role-card">
+                            <h4>Administrator</h4>
+                            <p>Full system access and control</p>
+                            <ul>
+                                <li>✓ System Administration</li>
+                                <li>✓ User Management</li>
+                                <li>✓ All Module Access</li>
+                                <li>✓ Data Management</li>
+                            </ul>
+                            <div class="form-actions">
+                                <button class="btn btn-outline btn-sm">Edit Permissions</button>
+                            </div>
+                        </div>
+                        <div class="role-card">
+                            <h4>HR Manager</h4>
+                            <p>Human resources management</p>
+                            <ul>
+                                <li>✓ Employee Management</li>
+                                <li>✓ Recruitment</li>
+                                <li>✓ Performance Reviews</li>
+                                <li>✓ Attendance Management</li>
+                            </ul>
+                            <div class="form-actions">
+                                <button class="btn btn-outline btn-sm">Edit Permissions</button>
+                            </div>
+                        </div>
+                        <div class="role-card">
+                            <h4>Finance Manager</h4>
+                            <p>Financial operations management</p>
+                            <ul>
+                                <li>✓ Payroll Management</li>
+                                <li>✓ Salary Calculations</li>
+                                <li>✓ Financial Reports</li>
+                                <li>✓ Budget Planning</li>
+                            </ul>
+                            <div class="form-actions">
+                                <button class="btn btn-outline btn-sm">Edit Permissions</button>
+                            </div>
+                        </div>
+                        <div class="role-card">
+                            <h4>Department Manager</h4>
+                            <p>Department-level management</p>
+                            <ul>
+                                <li>✓ Team Management</li>
+                                <li>✓ Performance Tracking</li>
+                                <li>✓ Attendance Monitoring</li>
+                                <li>✓ Report Generation</li>
+                            </ul>
+                            <div class="form-actions">
+                                <button class="btn btn-outline btn-sm">Edit Permissions</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Other modules can be accessed through navigation -->
+            <div id="employees" class="module">
+                <div class="module-header">
+                    <h2><i class="fas fa-users"></i> Employee Management</h2>
+                    <p>Complete employee directory and management</p>
+                </div>
+                <div class="message info">
+                    <i class="fas fa-info-circle"></i>
+                    Employee management module - Click to load full interface
+                </div>
+            </div>
+
+            <div id="payroll" class="module">
+                <div class="module-header">
+                    <h2><i class="fas fa-dollar-sign"></i> Payroll Management</h2>
+                    <p>Salary processing and payroll administration</p>
+                </div>
+                <div class="message info">
+                    <i class="fas fa-info-circle"></i>
+                    Payroll management module - Click to load full interface
+                </div>
+            </div>
+
+            <div id="attendance" class="module">
+                <div class="module-header">
+                    <h2><i class="fas fa-calendar-check"></i> Attendance Management</h2>
+                    <p>Employee attendance tracking and reporting</p>
+                </div>
+                <div class="message info">
+                    <i class="fas fa-info-circle"></i>
+                    Attendance management module - Click to load full interface
+                </div>
+            </div>
+
+            <div id="performance" class="module">
+                <div class="module-header">
+                    <h2><i class="fas fa-chart-line"></i> Performance Management</h2>
+                    <p>Employee performance tracking and reviews</p>
+                </div>
+                <div class="message info">
+                    <i class="fas fa-info-circle"></i>
+                    Performance management module - Click to load full interface
+                </div>
+            </div>
+
+            <div id="recruitment" class="module">
+                <div class="module-header">
+                    <h2><i class="fas fa-user-plus"></i> Recruitment Management</h2>
+                    <p>Job postings, applications, and hiring process</p>
+                </div>
+                <div class="message info">
+                    <i class="fas fa-info-circle"></i>
+                    Recruitment management module - Click to load full interface
+                </div>
+            </div>
+
+            <div id="reports" class="module">
+                <div class="module-header">
+                    <div>
+                        <h2><i class="fas fa-chart-bar"></i> Analytics & Reports</h2>
+                        <p>Comprehensive business intelligence and reporting</p>
+                    </div>
+                </div>
+
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h4>Employee Growth</h4>
+                        <div class="metric">+15%</div>
+                        <div class="change positive">↑ vs last quarter</div>
+                    </div>
+                    <div class="analytics-card">
+                        <h4>Turnover Rate</h4>
+                        <div class="metric">3.2%</div>
+                        <div class="change positive">↓ 0.8% improvement</div>
+                    </div>
+                    <div class="analytics-card">
+                        <h4>Attendance Rate</h4>
+                        <div class="metric">96.8%</div>
+                        <div class="change positive">↑ 2.1% improvement</div>
+                    </div>
+                    <div class="analytics-card">
+                        <h4>System Uptime</h4>
+                        <div class="metric">99.9%</div>
+                        <div class="change positive">↑ Excellent</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Module Navigation
+        function showModule(moduleId) {
+            // Hide all modules
+            const modules = document.querySelectorAll('.module');
+            modules.forEach(module => module.classList.remove('active'));
+            
+            // Remove active class from all nav items
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            
+            // Show selected module
+            document.getElementById(moduleId).classList.add('active');
+            
+            // Add active class to clicked nav item
+            event.target.closest('.nav-item').classList.add('active');
+        }
+
+        // Tab Navigation
+        function showTab(moduleId, tabId) {
+            // Hide all tab contents for this module
+            const tabContents = document.querySelectorAll(`#${moduleId} .tab-content`);
+            tabContents.forEach(content => content.classList.remove('active'));
+            
+            // Remove active class from all tab buttons for this module
+            const tabBtns = document.querySelectorAll(`#${moduleId} .tab-btn`);
+            tabBtns.forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected tab
+            document.getElementById(`${moduleId}-${tabId}`).classList.add('active');
+            
+            // Add active class to clicked tab button
+            event.target.classList.add('active');
+        }
+
+        // Auto-refresh dashboard data
+        setInterval(function() {
+            // Simulate data refresh
+            console.log('Refreshing dashboard data...');
+        }, 60000); // Refresh every minute
+    </script>
+</body>
+</html>

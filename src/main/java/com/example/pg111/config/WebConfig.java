@@ -10,6 +10,10 @@ public class WebConfig implements WebMvcConfigurer {
     
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
+        // Specific handler for styles.css
+        registry.addResourceHandler("/styles.css")
+                .addResourceLocations("classpath:/static/", "classpath:/");
+        
         registry.addResourceHandler("/css/**")
                 .addResourceLocations("classpath:/static/css/");
         
@@ -20,11 +24,11 @@ public class WebConfig implements WebMvcConfigurer {
                 .addResourceLocations("classpath:/static/images/");
         
         registry.addResourceHandler("/**")
-                .addResourceLocations("classpath:/static/");
+                .addResourceLocations("classpath:/static/", "classpath:/");
     }
     
     @Override
     public void addViewControllers(ViewControllerRegistry registry) {
-        registry.addViewController("/").setViewName("forward:/login");
+        // Remove conflicting view controller - let LoginController handle routing
     }
 }

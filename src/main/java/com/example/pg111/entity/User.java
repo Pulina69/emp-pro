@@ -15,8 +15,8 @@ public class User {
     @JoinColumn(name = "EmployeeDetailsID", nullable = false, unique = true)
     private EmployeeDetails employeeDetails;
     
-    @Column(name = "PasswordHash", nullable = false, length = 255)
-    private String passwordHash;
+    @Column(name = "Password", nullable = false, length = 255)
+    private String password;
     
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "RoleID", nullable = false)
@@ -61,8 +61,8 @@ public class User {
     public EmployeeDetails getEmployeeDetails() { return employeeDetails; }
     public void setEmployeeDetails(EmployeeDetails employeeDetails) { this.employeeDetails = employeeDetails; }
     
-    public String getPasswordHash() { return passwordHash; }
-    public void setPasswordHash(String passwordHash) { this.passwordHash = passwordHash; }
+    public String getPassword() { return password; }
+    public void setPassword(String password) { this.password = password; }
     
     public Role getRole() { return role; }
     public void setRole(Role role) { this.role = role; }

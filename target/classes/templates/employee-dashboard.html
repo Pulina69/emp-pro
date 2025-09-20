@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Dashboard - Employee Management System</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-user"></i>
+                    <h1>Employee Portal</h1>
+                </div>
+                <div class="user-info">
+                    <span th:text="${employeeName}">Employee</span>
+                    <span>|</span>
+                    <span th:text="${user.role}">EMPLOYEE</span>
+                    <a href="/logout" class="logout-btn" title="Logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <ul class="nav-menu">
+                <li class="nav-item active">
+                    <a href="#dashboard" onclick="showModule('dashboard')">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>My Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#profile" onclick="showModule('profile')">
+                        <i class="fas fa-user-circle"></i>
+                        <span>My Profile</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#attendance" onclick="showModule('attendance')">
+                        <i class="fas fa-calendar-check"></i>
+                        <span>My Attendance</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#leave" onclick="showModule('leave')">
+                        <i class="fas fa-calendar-times"></i>
+                        <span>Leave Requests</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#payslips" onclick="showModule('payslips')">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                        <span>Payslips</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#performance" onclick="showModule('performance')">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Performance</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#documents" onclick="showModule('documents')">
+                        <i class="fas fa-folder"></i>
+                        <span>Documents</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Dashboard Module -->
+            <div id="dashboard" class="module active">
+                <div class="module-header">
+                    <div>
+                        <h2><i class="fas fa-user"></i> Welcome, <span th:text="${employeeName}">Employee</span>!</h2>
+                        <p>Your personal employee portal for all work-related information</p>
+                    </div>
+                </div>
+
+                <!-- Employee Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card hover-lift">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Attendance This Month</h3>
+                            <div class="stat-number">22/23</div>
+                        </div>
+                    </div>
+                    <div class="stat-card hover-lift">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-times"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Leave Days Left</h3>
+                            <div class="stat-number">12</div>
+                        </div>
+                    </div>
+                    <div class="stat-card hover-lift">
+                        <div class="stat-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Performance Score</h3>
+                            <div class="stat-number">4.2/5</div>
+                        </div>
+                    </div>
+                    <div class="stat-card hover-lift">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Hours This Week</h3>
+                            <div class="stat-number">38.5</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Employee Widgets -->
+                <div class="dashboard-widgets">
+                    <div class="widget">
+                        <h3><i class="fas fa-bell"></i> Notifications</h3>
+                        <ul class="activity-list">
+                            <li>
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>Performance review scheduled for Sept 25</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-file-invoice-dollar"></i>
+                                <span>Payslip for September is available</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-clock"></i>
+                                <span>Don't forget to clock out today</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-users"></i>
+                                <span>Team meeting tomorrow at 10:00 AM</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="widget">
+                        <h3><i class="fas fa-chart-bar"></i> Quick Stats</h3>
+                        <div class="attendance-stats">
+                            <div class="stat">
+                                <span class="label">Days Present:</span>
+                                <span class="value present">22</span>
+                            </div>
+                            <div class="stat">
+                                <span class="label">Days Absent:</span>
+                                <span class="value absent">1</span>
+                            </div>
+                            <div class="stat">
+                                <span class="label">Late Arrivals:</span>
+                                <span class="value late">2</span>
+                            </div>
+                            <div class="stat">
+                                <span class="label">Overtime Hours:</span>
+                                <span class="value present">8.5</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="widget">
+                        <h3><i class="fas fa-tasks"></i> Quick Actions</h3>
+                        <div class="form-row">
+                            <button class="btn btn-primary btn-sm">
+                                <i class="fas fa-calendar-plus"></i> Request Leave
+                            </button>
+                            <button class="btn btn-secondary btn-sm">
+                                <i class="fas fa-clock"></i> Clock In/Out
+                            </button>
+                            <button class="btn btn-success btn-sm">
+                                <i class="fas fa-download"></i> Download Payslip
+                            </button>
+                            <button class="btn btn-outline btn-sm">
+                                <i class="fas fa-edit"></i> Update Profile
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Module -->
+            <div id="profile" class="module">
+                <div class="module-header">
+                    <div>
+                        <h2><i class="fas fa-user-circle"></i> My Profile</h2>
+                        <p>View and update your personal information</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-edit"></i> Edit Profile
+                        </button>
+                    </div>
+                </div>
+
+                <div class="profile-info">
+                    <div class="employee-card">
+                        <div class="employee-avatar">
+                            <i class="fas fa-user-circle" style="font-size: 5rem; color: #3498db;"></i>
+                        </div>
+                        <div class="employee-info">
+                            <h3 th:text="${employeeName}">Employee Name</h3>
+                            <p>Sales Representative</p>
+                            <p>Employee ID: EMP007</p>
+                            <p>Department: Sales</p>
+                            <p>Email: <span th:text="${user.email}">employee@company.com</span></p>
+                            <p>Phone: +1 (555) 123-4567</p>
+                            <p>Start Date: January 15, 2023</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Attendance Module -->
+            <div id="attendance" class="module">
+                <div class="module-header">
+                    <div>
+                        <h2><i class="fas fa-calendar-check"></i> My Attendance</h2>
+                        <p>Track your daily attendance and work hours</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-clock"></i> Clock In/Out
+                        </button>
+                    </div>
+                </div>
+
+                <div class="attendance-summary">
+                    <div class="summary-card">
+                        <h3>September 2025 Attendance Summary</h3>
+                        <div class="attendance-stats">
+                            <div class="stat">
+                                <span class="label">Present Days:</span>
+                                <span class="value present">22</span>
+                            </div>
+                            <div class="stat">
+                                <span class="label">Absent Days:</span>
+                                <span class="value absent">1</span>
+                            </div>
+                            <div class="stat">
+                                <span class="label">Late Arrivals:</span>
+                                <span class="value late">2</span>
+                            </div>
+                            <div class="stat">
+                                <span class="label">Total Hours:</span>
+                                <span class="value present">176</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="attendance-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Check In</th>
+                                <th>Check Out</th>
+                                <th>Hours Worked</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Sept 20, 2025</td>
+                                <td>9:00 AM</td>
+                                <td>5:30 PM</td>
+                                <td>8.5 hours</td>
+                                <td><span class="status success">Present</span></td>
+                            </tr>
+                            <tr>
+                                <td>Sept 19, 2025</td>
+                                <td>9:15 AM</td>
+                                <td>5:00 PM</td>
+                                <td>7.75 hours</td>
+                                <td><span class="status scheduled">Late</span></td>
+                            </tr>
+                            <tr>
+                                <td>Sept 18, 2025</td>
+                                <td>8:45 AM</td>
+                                <td>5:15 PM</td>
+                                <td>8.5 hours</td>
+                                <td><span class="status success">Present</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Leave Requests Module -->
+            <div id="leave" class="module">
+                <div class="module-header">
+                    <div>
+                        <h2><i class="fas fa-calendar-times"></i> Leave Requests</h2>
+                        <p>Submit and track your leave requests</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Request Leave
+                        </button>
+                    </div>
+                </div>
+
+                <div class="leave-balance">
+                    <h3>Leave Balance</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Annual Leave</h3>
+                            <div class="stat-number">12 days</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Sick Leave</h3>
+                            <div class="stat-number">5 days</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Personal Leave</h3>
+                            <div class="stat-number">3 days</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="leave-requests">
+                    <h3>My Leave Requests</h3>
+                    <div class="request-card">
+                        <div class="request-info">
+                            <h4>Annual Leave</h4>
+                            <p>Duration: Oct 15-19, 2025 (5 days)</p>
+                            <p>Reason: Family vacation</p>
+                            <p>Applied: Sept 15, 2025</p>
+                        </div>
+                        <div class="request-actions">
+                            <span class="status scheduled">Pending Approval</span>
+                        </div>
+                    </div>
+
+                    <div class="request-card">
+                        <div class="request-info">
+                            <h4>Sick Leave</h4>
+                            <p>Duration: Sept 10, 2025 (1 day)</p>
+                            <p>Reason: Medical appointment</p>
+                            <p>Applied: Sept 9, 2025</p>
+                        </div>
+                        <div class="request-actions">
+                            <span class="status success">Approved</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payslips Module -->
+            <div id="payslips" class="module">
+                <div class="module-header">
+                    <div>
+                        <h2><i class="fas fa-file-invoice-dollar"></i> My Payslips</h2>
+                        <p>View and download your salary statements</p>
+                    </div>
+                </div>
+
+                <div class="salary-dashboard">
+                    <div class="salary-stats">
+                        <div class="stat-card">
+                            <h3>Current Month Salary</h3>
+                            <div class="amount">$3,200</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>YTD Gross Pay</h3>
+                            <div class="amount">$28,800</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>YTD Deductions</h3>
+                            <div class="amount">$5,760</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>YTD Net Pay</h3>
+                            <div class="amount">$23,040</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="payslip-list">
+                    <h3>Payslip History</h3>
+                    <div class="payslip-item">
+                        <div class="payslip-info">
+                            <h4>September 2025 Payslip</h4>
+                            <p>Gross: $3,200 | Net: $2,560</p>
+                        </div>
+                        <div class="payslip-actions">
+                            <button class="btn btn-primary btn-sm">View</button>
+                            <button class="btn btn-outline btn-sm">Download</button>
+                        </div>
+                    </div>
+                    <div class="payslip-item">
+                        <div class="payslip-info">
+                            <h4>August 2025 Payslip</h4>
+                            <p>Gross: $3,200 | Net: $2,560</p>
+                        </div>
+                        <div class="payslip-actions">
+                            <button class="btn btn-primary btn-sm">View</button>
+                            <button class="btn btn-outline btn-sm">Download</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Module -->
+            <div id="performance" class="module">
+                <div class="module-header">
+                    <div>
+                        <h2><i class="fas fa-chart-line"></i> My Performance</h2>
+                        <p>Track your performance metrics and goals</p>
+                    </div>
+                </div>
+
+                <div class="kpi-dashboard">
+                    <div class="kpi-card">
+                        <h3>Performance Metrics</h3>
+                        <div class="kpi-progress">
+                            <div class="progress-item">
+                                <span>Sales Target</span>
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 87%"></div>
+                                </div>
+                                <span>87%</span>
+                            </div>
+                            <div class="progress-item">
+                                <span>Customer Satisfaction</span>
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 92%"></div>
+                                </div>
+                                <span>4.6/5</span>
+                            </div>
+                            <div class="progress-item">
+                                <span>Project Completion</span>
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 78%"></div>
+                                </div>
+                                <span>78%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="performance-reviews">
+                    <h3>Performance Reviews</h3>
+                    <div class="review-item">
+                        <div class="review-info">
+                            <h4>Mid-Year Review 2025</h4>
+                            <p>Review Date: June 15, 2025</p>
+                            <p>Overall Rating: 4.2/5</p>
+                            <p>Reviewer: Sarah Johnson (Manager)</p>
+                        </div>
+                        <div class="review-actions">
+                            <button class="btn btn-outline btn-sm">View Details</button>
+                        </div>
+                    </div>
+
+                    <div class="review-item">
+                        <div class="review-info">
+                            <h4>Annual Review 2024</h4>
+                            <p>Review Date: December 20, 2024</p>
+                            <p>Overall Rating: 4.0/5</p>
+                            <p>Reviewer: Sarah Johnson (Manager)</p>
+                        </div>
+                        <div class="review-actions">
+                            <button class="btn btn-outline btn-sm">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Documents Module -->
+            <div id="documents" class="module">
+                <div class="module-header">
+                    <div>
+                        <h2><i class="fas fa-folder"></i> My Documents</h2>
+                        <p>Access your employment documents and company policies</p>
+                    </div>
+                </div>
+
+                <div class="document-categories">
+                    <div class="report-card hover-lift">
+                        <h4>Employment Contract</h4>
+                        <p>Your employment agreement and terms</p>
+                        <button class="btn btn-primary">View Document</button>
+                    </div>
+                    <div class="report-card hover-lift">
+                        <h4>Employee Handbook</h4>
+                        <p>Company policies and procedures</p>
+                        <button class="btn btn-primary">View Document</button>
+                    </div>
+                    <div class="report-card hover-lift">
+                        <h4>Benefits Information</h4>
+                        <p>Health insurance and benefit details</p>
+                        <button class="btn btn-primary">View Document</button>
+                    </div>
+                    <div class="report-card hover-lift">
+                        <h4>Tax Documents</h4>
+                        <p>W-2 forms and tax-related documents</p>
+                        <button class="btn btn-primary">View Document</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Module Navigation
+        function showModule(moduleId) {
+            const modules = document.querySelectorAll('.module');
+            modules.forEach(module => module.classList.remove('active'));
+            
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            
+            document.getElementById(moduleId).classList.add('active');
+            event.target.closest('.nav-item').classList.add('active');
+        }
+    </script>
+</body>
+</html>

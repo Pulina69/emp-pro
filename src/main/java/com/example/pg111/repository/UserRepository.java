@@ -14,6 +14,10 @@ public interface UserRepository extends JpaRepository<User, String> {
     // Find user by username (already the ID)
     Optional<User> findByUsername(String username);
     
+    // Find user by username with role eagerly loaded (for authentication)
+    @Query("SELECT u FROM User u JOIN FETCH u.role LEFT JOIN FETCH u.employeeDetails WHERE u.username = :username")
+    Optional<User> findByUsernameWithRole(String username);
+    
     // Find user by email through employee details
     @Query("SELECT u FROM User u WHERE u.employeeDetails.email = :email")
     Optional<User> findByEmail(String email);

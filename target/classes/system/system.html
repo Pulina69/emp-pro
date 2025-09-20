@@ -8,199 +8,590 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
 <body>
-    <div class="container">
-        <!-- Header -->
-        <header class="header">
-            <div class="header-content">
-                <div class="logo">
-                    <i class="fas fa-users"></i>
-                    <h1>EMS Pro</h1>
-                </div>
-                <div class="user-info">
-                    <span>Welcome, Admin</span>
-                    <button class="logout-btn"><i class="fas fa-sign-out-alt"></i></button>
-                </div>
-            </div>
-        </header>
-
-        <!-- Navigation -->
-        <nav class="sidebar">
-            <ul class="nav-menu">
-                <li class="nav-item">
-                    <a href="../dashboard.html">
-                        <i class="fas fa-tachometer-alt"></i>
-                        <span>Dashboard</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="../employee/employee.html">
-                        <i class="fas fa-users"></i>
-                        <span>Employee Management</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="../attendance/attendance.html">
-                        <i class="fas fa-clock"></i>
-                        <span>Attendance & Leave</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="../payroll/payroll.html">
-                        <i class="fas fa-money-bill-wave"></i>
-                        <span>Payroll & Finance</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="../performance/performance.html">
-                        <i class="fas fa-chart-line"></i>
-                        <span>Performance</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="../recruitment/recruitment.html">
-                        <i class="fas fa-user-plus"></i>
-                        <span>Recruitment</span>
-                    </a>
-                </li>
-                <li class="nav-item active">
-                    <a href="system.html">
-                        <i class="fas fa-cog"></i>
-                        <span>System Management</span>
-                    </a>
-                </li>
-            </ul>
-        </nav>
-
-        <!-- Main Content -->
-        <main class="main-content">
-            <!-- System & User Management Module -->
-            <div class="module active">
-                <div class="module-header">
-                    <h2><i class="fas fa-cog"></i> System & User Management</h2>
-                </div>
-
-                <div class="system-tabs">
-                    <button class="tab-btn active" onclick="showTab('users')">User Management</button>
-                    <button class="tab-btn" onclick="showTab('roles')">Roles & Permissions</button>
-                    <button class="tab-btn" onclick="showTab('backup')">Data Backup</button>
-                    <button class="tab-btn" onclick="showTab('analytics')">Analytics</button>
-                </div>
-
-                <div id="users" class="tab-content active">
-                    <div class="user-management">
-                        <div class="section-header">
-                            <h3>System Users</h3>
-                            <button class="btn btn-primary">Add User</button>
-                        </div>
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Username</th>
-                                    <th>Email</th>
-                                    <th>Role</th>
-                                    <th>Last Login</th>
-                                    <th>Status</th>
-                                    <th>Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>admin</td>
-                                    <td>admin@company.com</td>
-                                    <td>Administrator</td>
-                                    <td>Dec 18, 2024</td>
-                                    <td><span class="status active">Active</span></td>
-                                    <td>
-                                        <button class="btn btn-sm">Edit</button>
-                                        <button class="btn btn-sm btn-danger">Disable</button>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <div id="roles" class="tab-content">
-                    <div class="role-management">
-                        <h3>Roles & Permissions</h3>
-                        <div class="role-cards">
-                            <div class="role-card">
-                                <h4>Administrator</h4>
-                                <p>Full system access</p>
-                                <ul>
-                                    <li>✓ User Management</li>
-                                    <li>✓ Employee Management</li>
-                                    <li>✓ Payroll Access</li>
-                                    <li>✓ System Settings</li>
-                                </ul>
-                                <button class="btn btn-secondary">Edit Permissions</button>
-                            </div>
-                            <div class="role-card">
-                                <h4>HR Manager</h4>
-                                <p>HR operations access</p>
-                                <ul>
-                                    <li>✓ Employee Management</li>
-                                    <li>✓ Recruitment</li>
-                                    <li>✓ Performance Reviews</li>
-                                    <li>✗ System Settings</li>
-                                </ul>
-                                <button class="btn btn-secondary">Edit Permissions</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="backup" class="tab-content">
-                    <div class="backup-management">
-                        <h3>Data Backup & Recovery</h3>
-                        <div class="backup-status">
-                            <div class="status-card">
-                                <h4>Last Backup</h4>
-                                <p>Dec 18, 2024 - 2:00 AM</p>
-                                <span class="status success">Successful</span>
-                            </div>
-                            <div class="status-card">
-                                <h4>Next Scheduled</h4>
-                                <p>Dec 19, 2024 - 2:00 AM</p>
-                                <span class="status scheduled">Scheduled</span>
-                            </div>
-                        </div>
-                        <div class="backup-actions">
-                            <button class="btn btn-primary">Create Backup Now</button>
-                            <button class="btn btn-secondary">Restore Data</button>
-                            <button class="btn btn-outline">Schedule Settings</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="analytics" class="tab-content">
-                    <div class="system-analytics">
-                        <h3>System Usage Analytics</h3>
-                        <div class="analytics-grid">
-                            <div class="analytics-card">
-                                <h4>Active Users</h4>
-                                <p class="metric">45</p>
-                                <p class="change positive">+12% from last month</p>
-                            </div>
-                            <div class="analytics-card">
-                                <h4>Daily Logins</h4>
-                                <p class="metric">128</p>
-                                <p class="change positive">+8% from yesterday</p>
-                            </div>
-                            <div class="analytics-card">
-                                <h4>Most Used Module</h4>
-                                <p class="metric">Attendance</p>
-                                <p class="change">45% of total usage</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </main>
+    <div class="loading-spinner" id="loadingSpinner">
+        <i class="fas fa-spinner"></i>
+        <p>Loading system management...</p>
     </div>
 
+    <!-- System Management Module -->
+    <div class="module active" id="systemModule" style="display: none;">
+        <div class="module-header">
+            <h2><i class="fas fa-cog"></i> System Administration</h2>
+            <div class="header-actions">
+                <span class="role-badge admin">Admin Access Required</span>
+            </div>
+        </div>
+
+        <div class="system-tabs">
+            <button class="tab-btn active" onclick="showTab('users')">
+                <i class="fas fa-users"></i> User Management
+            </button>
+            <button class="tab-btn" onclick="showTab('roles')">
+                <i class="fas fa-shield-alt"></i> Roles & Permissions
+            </button>
+            <button class="tab-btn" onclick="showTab('backup')">
+                <i class="fas fa-database"></i> Data Backup
+            </button>
+            <button class="tab-btn" onclick="showTab('analytics')">
+                <i class="fas fa-chart-bar"></i> System Analytics
+            </button>
+        </div>
+
+        <!-- User Management Tab -->
+        <div id="users" class="tab-content active">
+            <div class="user-management">
+                <div class="section-header">
+                    <h3>System Users</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-primary" onclick="showAddUserModal()">
+                            <i class="fas fa-plus"></i> Add User
+                        </button>
+                        <button class="btn btn-secondary" onclick="exportUsers()">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="filters">
+                    <select id="roleFilter" onchange="filterUsers()">
+                        <option value="">All Roles</option>
+                        <option value="ADMIN">Administrator</option>
+                        <option value="HR">HR Manager</option>
+                        <option value="FINANCE">Finance Manager</option>
+                        <option value="IT">IT Manager</option>
+                        <option value="MANAGEMENT">Management</option>
+                        <option value="RECRUITMENT">Recruitment</option>
+                        <option value="EMPLOYEE">Employee</option>
+                    </select>
+                    
+                    <select id="statusFilter" onchange="filterUsers()">
+                        <option value="">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                </div>
+
+                <div class="table-container">
+                    <table class="system-table" id="usersTable">
+                        <thead>
+                            <tr>
+                                <th>Username</th>
+                                <th>Employee Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Last Login</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <!-- User data will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Roles & Permissions Tab -->
+        <div id="roles" class="tab-content">
+            <div class="role-management">
+                <div class="section-header">
+                    <h3>Roles & Permissions</h3>
+                    <button class="btn btn-primary" onclick="showAddRoleModal()">
+                        <i class="fas fa-plus"></i> Create Role
+                    </button>
+                </div>
+                
+                <div class="role-cards" id="roleCards">
+                    <!-- Role cards will be populated here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Backup Tab -->
+        <div id="backup" class="tab-content">
+            <div class="backup-management">
+                <div class="section-header">
+                    <h3>Data Backup & Recovery</h3>
+                </div>
+                
+                <div class="backup-status">
+                    <div class="status-card success">
+                        <div class="status-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="status-info">
+                            <h4>Last Backup</h4>
+                            <p id="lastBackupTime">Loading...</p>
+                            <span class="status-label success">Successful</span>
+                        </div>
+                    </div>
+                    
+                    <div class="status-card scheduled">
+                        <div class="status-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="status-info">
+                            <h4>Next Scheduled</h4>
+                            <p id="nextBackupTime">Loading...</p>
+                            <span class="status-label scheduled">Scheduled</span>
+                        </div>
+                    </div>
+                    
+                    <div class="status-card info">
+                        <div class="status-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <div class="status-info">
+                            <h4>Database Size</h4>
+                            <p id="databaseSize">Loading...</p>
+                            <span class="status-label info">Current</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="backup-actions">
+                    <button class="btn btn-primary" onclick="createBackup()">
+                        <i class="fas fa-save"></i> Create Backup Now
+                    </button>
+                    <button class="btn btn-secondary" onclick="showRestoreModal()">
+                        <i class="fas fa-upload"></i> Restore Data
+                    </button>
+                    <button class="btn btn-outline" onclick="showScheduleModal()">
+                        <i class="fas fa-calendar"></i> Schedule Settings
+                    </button>
+                </div>
+                
+                <div class="backup-history">
+                    <h4>Recent Backups</h4>
+                    <div class="backup-list" id="backupList">
+                        <!-- Backup history will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Analytics Tab -->
+        <div id="analytics" class="tab-content">
+            <div class="system-analytics">
+                <div class="section-header">
+                    <h3>System Usage Analytics</h3>
+                    <div class="time-range">
+                        <select id="analyticsRange" onchange="loadAnalytics()">
+                            <option value="today">Today</option>
+                            <option value="week">This Week</option>
+                            <option value="month" selected>This Month</option>
+                            <option value="quarter">This Quarter</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="analytics-grid" id="analyticsGrid">
+                    <!-- Analytics cards will be populated here -->
+                </div>
+                
+                <div class="charts-section">
+                    <div class="chart-container">
+                        <h4>User Activity</h4>
+                        <div class="chart-placeholder">
+                            <i class="fas fa-chart-line"></i>
+                            <p>User activity chart would be rendered here</p>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h4>Module Usage</h4>
+                        <div class="chart-placeholder">
+                            <i class="fas fa-chart-pie"></i>
+                            <p>Module usage pie chart would be rendered here</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load required scripts -->
+    <script src="../js/auth.js"></script>
+    <script src="../js/navigation.js"></script>
+    <script src="../js/page-template.js"></script>
+    
     <script>
-        // Tab Navigation
+        let pageTemplate;
+        let users = [];
+        let roles = [];
+
+        // Initialize page with admin-only access
+        document.addEventListener('DOMContentLoaded', function() {
+            pageTemplate = new PageTemplate({
+                pageTitle: 'System Administration',
+                requiredPermissions: ['SYSTEM_ADMIN'],
+                showNavigation: true
+            });
+
+            pageTemplate.on('pageTemplateReady', function() {
+                initializeSystemPage();
+            });
+
+            pageTemplate.init();
+        });
+
+        async function initializeSystemPage() {
+            const loadingSpinner = document.getElementById('loadingSpinner');
+            const systemModule = document.getElementById('systemModule');
+
+            try {
+                // Load initial data
+                await Promise.all([
+                    loadUsers(),
+                    loadRoles(),
+                    loadBackupStatus(),
+                    loadAnalytics()
+                ]);
+
+                // Show content and hide loading
+                loadingSpinner.style.display = 'none';
+                systemModule.style.display = 'block';
+
+            } catch (error) {
+                console.error('Error initializing system page:', error);
+                showError('Failed to load system administration page. Please refresh and try again.');
+            }
+        }
+
+        // User Management Functions
+        async function loadUsers() {
+            try {
+                // Simulate loading users from the authentication system
+                users = getDemoUsers();
+                displayUsers(users);
+            } catch (error) {
+                console.error('Error loading users:', error);
+                showError('Failed to load users');
+            }
+        }
+
+        function getDemoUsers() {
+            return [
+                {
+                    id: 1,
+                    username: 'admin',
+                    employeeName: 'System Administrator',
+                    email: 'admin@company.com',
+                    role: 'ADMIN',
+                    lastLogin: new Date('2024-12-18T10:30:00'),
+                    status: 'active',
+                    loginCount: 245
+                },
+                {
+                    id: 2,
+                    username: 'hr.manager',
+                    employeeName: 'Sarah Johnson',
+                    email: 'hr.manager@company.com',
+                    role: 'HR',
+                    lastLogin: new Date('2024-12-18T09:15:00'),
+                    status: 'active',
+                    loginCount: 189
+                },
+                {
+                    id: 3,
+                    username: 'finance.manager',
+                    employeeName: 'Mike Chen',
+                    email: 'finance.manager@company.com',
+                    role: 'FINANCE',
+                    lastLogin: new Date('2024-12-17T16:45:00'),
+                    status: 'active',
+                    loginCount: 156
+                },
+                {
+                    id: 4,
+                    username: 'it.manager',
+                    employeeName: 'Alex Rodriguez',
+                    email: 'it.manager@company.com',
+                    role: 'IT',
+                    lastLogin: new Date('2024-12-18T08:20:00'),
+                    status: 'active',
+                    loginCount: 203
+                },
+                {
+                    id: 5,
+                    username: 'sales.rep',
+                    employeeName: 'Emma Wilson',
+                    email: 'sales.rep@company.com',
+                    role: 'EMPLOYEE',
+                    lastLogin: new Date('2024-12-16T17:30:00'),
+                    status: 'inactive',
+                    loginCount: 67
+                }
+            ];
+        }
+
+        function displayUsers(userList) {
+            const tbody = document.getElementById('usersTableBody');
+            
+            tbody.innerHTML = userList.map(user => `
+                <tr>
+                    <td>
+                        <strong>${user.username}</strong>
+                    </td>
+                    <td>${user.employeeName}</td>
+                    <td>${user.email}</td>
+                    <td>
+                        <span class="role-badge ${user.role.toLowerCase()}">${getRoleName(user.role)}</span>
+                    </td>
+                    <td>${formatDate(user.lastLogin)}</td>
+                    <td>
+                        <span class="status-badge ${user.status}">${user.status.toUpperCase()}</span>
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn btn-sm btn-primary" onclick="editUser(${user.id})" title="Edit User">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-sm btn-secondary" onclick="resetPassword(${user.id})" title="Reset Password">
+                                <i class="fas fa-key"></i>
+                            </button>
+                            <button class="btn btn-sm ${user.status === 'active' ? 'btn-warning' : 'btn-success'}" 
+                                    onclick="toggleUserStatus(${user.id})" 
+                                    title="${user.status === 'active' ? 'Deactivate' : 'Activate'} User">
+                                <i class="fas fa-${user.status === 'active' ? 'ban' : 'check'}"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function getRoleName(roleCode) {
+            const roleNames = {
+                'ADMIN': 'Administrator',
+                'HR': 'HR Manager',
+                'FINANCE': 'Finance Manager',
+                'IT': 'IT Manager',
+                'MANAGEMENT': 'Management',
+                'RECRUITMENT': 'Recruitment',
+                'EMPLOYEE': 'Employee'
+            };
+            return roleNames[roleCode] || roleCode;
+        }
+
+        function filterUsers() {
+            const roleFilter = document.getElementById('roleFilter').value;
+            const statusFilter = document.getElementById('statusFilter').value;
+            
+            let filteredUsers = users.filter(user => {
+                const roleMatch = !roleFilter || user.role === roleFilter;
+                const statusMatch = !statusFilter || user.status === statusFilter;
+                return roleMatch && statusMatch;
+            });
+            
+            displayUsers(filteredUsers);
+        }
+
+        // Role Management Functions
+        async function loadRoles() {
+            try {
+                roles = getDemoRoles();
+                displayRoles(roles);
+            } catch (error) {
+                console.error('Error loading roles:', error);
+                showError('Failed to load roles');
+            }
+        }
+
+        function getDemoRoles() {
+            return [
+                {
+                    id: 1,
+                    code: 'ADMIN',
+                    name: 'Administrator',
+                    description: 'Full system access and administration',
+                    permissions: ['SYSTEM_ADMIN', 'VIEW_EMPLOYEES', 'ADD_EMPLOYEE', 'EDIT_EMPLOYEE', 'DELETE_EMPLOYEE', 'VIEW_PAYROLL', 'EDIT_PAYROLL', 'VIEW_ATTENDANCE', 'EDIT_ATTENDANCE', 'VIEW_PERFORMANCE', 'EDIT_PERFORMANCE', 'VIEW_RECRUITMENT', 'EDIT_RECRUITMENT'],
+                    userCount: 1
+                },
+                {
+                    id: 2,
+                    code: 'HR',
+                    name: 'HR Manager',
+                    description: 'Human resources operations',
+                    permissions: ['VIEW_EMPLOYEES', 'ADD_EMPLOYEE', 'EDIT_EMPLOYEE', 'VIEW_ATTENDANCE', 'EDIT_ATTENDANCE', 'VIEW_PERFORMANCE', 'EDIT_PERFORMANCE', 'VIEW_RECRUITMENT', 'EDIT_RECRUITMENT'],
+                    userCount: 3
+                },
+                {
+                    id: 3,
+                    code: 'FINANCE',
+                    name: 'Finance Manager',
+                    description: 'Financial operations and payroll',
+                    permissions: ['VIEW_EMPLOYEES', 'VIEW_PAYROLL', 'EDIT_PAYROLL', 'VIEW_ATTENDANCE'],
+                    userCount: 2
+                },
+                {
+                    id: 4,
+                    code: 'EMPLOYEE',
+                    name: 'Employee',
+                    description: 'Basic employee access',
+                    permissions: ['VIEW_EMPLOYEES'],
+                    userCount: 8
+                }
+            ];
+        }
+
+        function displayRoles(roleList) {
+            const container = document.getElementById('roleCards');
+            
+            container.innerHTML = roleList.map(role => `
+                <div class="role-card">
+                    <div class="role-header">
+                        <h4>${role.name}</h4>
+                        <span class="user-count">${role.userCount} users</span>
+                    </div>
+                    <p class="role-description">${role.description}</p>
+                    <div class="permissions-list">
+                        <h5>Permissions:</h5>
+                        <ul>
+                            ${role.permissions.slice(0, 4).map(permission => 
+                                `<li><i class="fas fa-check"></i> ${formatPermission(permission)}</li>`
+                            ).join('')}
+                            ${role.permissions.length > 4 ? `<li class="more">+${role.permissions.length - 4} more</li>` : ''}
+                        </ul>
+                    </div>
+                    <div class="role-actions">
+                        <button class="btn btn-secondary" onclick="editRole(${role.id})">
+                            <i class="fas fa-edit"></i> Edit Permissions
+                        </button>
+                        ${role.code !== 'ADMIN' ? `
+                            <button class="btn btn-outline btn-danger" onclick="deleteRole(${role.id})">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function formatPermission(permission) {
+            return permission.replace(/_/g, ' ').toLowerCase().replace(/\b\w/g, l => l.toUpperCase());
+        }
+
+        // Backup Management Functions
+        async function loadBackupStatus() {
+            try {
+                const now = new Date();
+                const lastBackup = new Date(now.getTime() - 6 * 60 * 60 * 1000); // 6 hours ago
+                const nextBackup = new Date(now.getTime() + 18 * 60 * 60 * 1000); // 18 hours from now
+                
+                document.getElementById('lastBackupTime').textContent = formatDate(lastBackup);
+                document.getElementById('nextBackupTime').textContent = formatDate(nextBackup);
+                document.getElementById('databaseSize').textContent = '247.8 MB';
+                
+                displayBackupHistory();
+            } catch (error) {
+                console.error('Error loading backup status:', error);
+                showError('Failed to load backup status');
+            }
+        }
+
+        function displayBackupHistory() {
+            const container = document.getElementById('backupList');
+            const backups = [
+                { date: new Date(), size: '247.8 MB', status: 'completed' },
+                { date: new Date(Date.now() - 24 * 60 * 60 * 1000), size: '245.2 MB', status: 'completed' },
+                { date: new Date(Date.now() - 48 * 60 * 60 * 1000), size: '243.1 MB', status: 'completed' },
+                { date: new Date(Date.now() - 72 * 60 * 60 * 1000), size: '241.9 MB', status: 'completed' }
+            ];
+            
+            container.innerHTML = backups.map(backup => `
+                <div class="backup-item">
+                    <div class="backup-info">
+                        <strong>${formatDate(backup.date)}</strong>
+                        <span class="backup-size">${backup.size}</span>
+                    </div>
+                    <div class="backup-actions">
+                        <span class="status-badge ${backup.status}">${backup.status}</span>
+                        <button class="btn btn-sm btn-outline" onclick="downloadBackup('${backup.date}')">
+                            <i class="fas fa-download"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Analytics Functions
+        async function loadAnalytics() {
+            try {
+                const analytics = getDemoAnalytics();
+                displayAnalytics(analytics);
+            } catch (error) {
+                console.error('Error loading analytics:', error);
+                showError('Failed to load analytics');
+            }
+        }
+
+        function getDemoAnalytics() {
+            return [
+                {
+                    title: 'Active Users',
+                    value: '45',
+                    change: '+12%',
+                    trend: 'positive',
+                    icon: 'fas fa-users'
+                },
+                {
+                    title: 'Daily Logins',
+                    value: '128',
+                    change: '+8%',
+                    trend: 'positive',
+                    icon: 'fas fa-sign-in-alt'
+                },
+                {
+                    title: 'System Uptime',
+                    value: '99.8%',
+                    change: 'Stable',
+                    trend: 'neutral',
+                    icon: 'fas fa-server'
+                },
+                {
+                    title: 'Database Queries',
+                    value: '2,345',
+                    change: '+15%',
+                    trend: 'positive',
+                    icon: 'fas fa-database'
+                },
+                {
+                    title: 'Most Used Module',
+                    value: 'Attendance',
+                    change: '45% usage',
+                    trend: 'neutral',
+                    icon: 'fas fa-clock'
+                },
+                {
+                    title: 'Error Rate',
+                    value: '0.02%',
+                    change: '-5%',
+                    trend: 'positive',
+                    icon: 'fas fa-exclamation-triangle'
+                }
+            ];
+        }
+
+        function displayAnalytics(analyticsData) {
+            const container = document.getElementById('analyticsGrid');
+            
+            container.innerHTML = analyticsData.map(item => `
+                <div class="analytics-card">
+                    <div class="analytics-icon">
+                        <i class="${item.icon}"></i>
+                    </div>
+                    <div class="analytics-content">
+                        <h4>${item.title}</h4>
+                        <p class="metric">${item.value}</p>
+                        <p class="change ${item.trend}">${item.change}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Tab Management
         function showTab(tabId) {
             // Hide all tab contents
             document.querySelectorAll('.tab-content').forEach(tab => {
@@ -219,20 +610,517 @@
             event.target.classList.add('active');
         }
 
-        // Set active navigation item
-        document.addEventListener('DOMContentLoaded', function() {
-            const currentPage = window.location.pathname.split('/').pop();
-            const navItems = document.querySelectorAll('.nav-item');
-            
-            navItems.forEach(item => {
-                const link = item.querySelector('a');
-                if (link.getAttribute('href') === currentPage) {
-                    item.classList.add('active');
-                } else {
-                    item.classList.remove('active');
+        // User Actions
+        function editUser(userId) {
+            const user = users.find(u => u.id === userId);
+            if (user) {
+                alert(`Edit user: ${user.username}\n\nThis would open the user edit modal.`);
+            }
+        }
+
+        function resetPassword(userId) {
+            const user = users.find(u => u.id === userId);
+            if (user && confirm(`Reset password for ${user.username}?`)) {
+                showSuccess(`Password reset for ${user.username}`);
+            }
+        }
+
+        function toggleUserStatus(userId) {
+            const user = users.find(u => u.id === userId);
+            if (user) {
+                const newStatus = user.status === 'active' ? 'inactive' : 'active';
+                const action = newStatus === 'active' ? 'activate' : 'deactivate';
+                
+                if (confirm(`Are you sure you want to ${action} ${user.username}?`)) {
+                    user.status = newStatus;
+                    displayUsers(users);
+                    showSuccess(`User ${user.username} ${action}d successfully`);
                 }
-            });
-        });
+            }
+        }
+
+        // Backup Actions
+        function createBackup() {
+            if (confirm('Create a backup now? This may take a few minutes.')) {
+                showSuccess('Backup started. You will be notified when complete.');
+                // Simulate backup process
+                setTimeout(() => {
+                    showSuccess('Backup completed successfully!');
+                    loadBackupStatus();
+                }, 3000);
+            }
+        }
+
+        function downloadBackup(date) {
+            showSuccess(`Downloading backup from ${date}`);
+        }
+
+        // Utility Functions
+        function formatDate(date) {
+            return new Intl.DateTimeFormat('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            }).format(new Date(date));
+        }
+
+        function showError(message) {
+            alert('Error: ' + message); // Replace with proper notification system
+        }
+
+        function showSuccess(message) {
+            alert('Success: ' + message); // Replace with proper notification system
+        }
+
+        // Modal Functions (stubs)
+        function showAddUserModal() {
+            alert('Add User modal would open here');
+        }
+
+        function showAddRoleModal() {
+            alert('Add Role modal would open here');
+        }
+
+        function showRestoreModal() {
+            alert('Restore Data modal would open here');
+        }
+
+        function showScheduleModal() {
+            alert('Schedule Settings modal would open here');
+        }
+
+        function editRole(roleId) {
+            const role = roles.find(r => r.id === roleId);
+            if (role) {
+                alert(`Edit permissions for ${role.name} role`);
+            }
+        }
+
+        function deleteRole(roleId) {
+            const role = roles.find(r => r.id === roleId);
+            if (role && confirm(`Delete role: ${role.name}?`)) {
+                showSuccess(`Role ${role.name} deleted`);
+            }
+        }
+
+        function exportUsers() {
+            showSuccess('User data exported to CSV');
+        }
     </script>
+
+    <style>
+        .system-tabs {
+            display: flex;
+            border-bottom: 2px solid #e9ecef;
+            margin-bottom: 2rem;
+            gap: 0.5rem;
+        }
+
+        .tab-btn {
+            padding: 1rem 1.5rem;
+            border: none;
+            background: none;
+            color: #6c757d;
+            font-size: 1rem;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tab-btn:hover {
+            color: #3498db;
+            background: #f8f9fa;
+        }
+
+        .tab-btn.active {
+            color: #3498db;
+            border-bottom-color: #3498db;
+            background: #f8f9fa;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .section-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .role-badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .role-badge.admin {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .system-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .system-table th,
+        .system-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .system-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-badge.active {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-badge.inactive {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-badge.completed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .filters select {
+            padding: 0.5rem;
+            border: 1px solid #e9ecef;
+            border-radius: 4px;
+        }
+
+        .role-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .role-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-left: 4px solid #3498db;
+        }
+
+        .role-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .user-count {
+            background: #e9ecef;
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            color: #6c757d;
+        }
+
+        .role-description {
+            color: #6c757d;
+            margin-bottom: 1rem;
+        }
+
+        .permissions-list ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .permissions-list li {
+            padding: 0.25rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .permissions-list i {
+            color: #27ae60;
+            width: 12px;
+        }
+
+        .role-actions {
+            margin-top: 1rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .backup-status {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .status-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .status-card.success {
+            border-left: 4px solid #27ae60;
+        }
+
+        .status-card.scheduled {
+            border-left: 4px solid #f39c12;
+        }
+
+        .status-card.info {
+            border-left: 4px solid #3498db;
+        }
+
+        .status-icon {
+            font-size: 2rem;
+            color: inherit;
+        }
+
+        .status-info h4 {
+            margin: 0 0 0.5rem 0;
+            color: #2c3e50;
+        }
+
+        .status-info p {
+            margin: 0;
+            color: #6c757d;
+        }
+
+        .status-label {
+            display: inline-block;
+            margin-top: 0.5rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-label.success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-label.scheduled {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-label.info {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .backup-actions {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .backup-history h4 {
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .backup-list {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .backup-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .backup-item:last-child {
+            border-bottom: none;
+        }
+
+        .backup-size {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-left: 1rem;
+        }
+
+        .backup-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .analytics-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .analytics-icon {
+            font-size: 2.5rem;
+            color: #3498db;
+            width: 60px;
+            text-align: center;
+        }
+
+        .analytics-content h4 {
+            margin: 0 0 0.5rem 0;
+            color: #2c3e50;
+            font-size: 0.9rem;
+        }
+
+        .metric {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0;
+            color: #2c3e50;
+        }
+
+        .change {
+            margin: 0.25rem 0 0 0;
+            font-size: 0.8rem;
+        }
+
+        .change.positive {
+            color: #27ae60;
+        }
+
+        .change.negative {
+            color: #e74c3c;
+        }
+
+        .change.neutral {
+            color: #6c757d;
+        }
+
+        .charts-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+
+        .chart-container {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .chart-container h4 {
+            margin: 0 0 1rem 0;
+            color: #2c3e50;
+        }
+
+        .chart-placeholder {
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #f8f9fa;
+            border: 2px dashed #e9ecef;
+            border-radius: 4px;
+            color: #6c757d;
+        }
+
+        .chart-placeholder i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .time-range select {
+            padding: 0.5rem;
+            border: 1px solid #e9ecef;
+            border-radius: 4px;
+        }
+
+        @media (max-width: 768px) {
+            .section-header {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 1rem;
+            }
+
+            .backup-actions {
+                flex-direction: column;
+            }
+
+            .backup-item {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 1rem;
+            }
+        }
+    </style>
 </body>
 </html>
