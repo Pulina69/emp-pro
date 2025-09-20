@@ -104,46 +104,40 @@ public class DashboardController {
         }
     }
     
-    // Module pages
-    @GetMapping("/employee")
-    public String employee(Model model) {
-        model.addAttribute("pageTitle", "Employee Management");
-        return "employee/employee";
+    // Module navigation redirects - these redirect to the actual module controllers
+    @GetMapping("/modules/employee")
+    public String employeeModule() {
+        return "redirect:/employee";
     }
 
-    @GetMapping("/attendance")
-    public String attendance(Model model) {
-        model.addAttribute("pageTitle", "Attendance Management");
-        return "attendance/attendance";
+    @GetMapping("/modules/attendance")
+    public String attendanceModule() {
+        return "redirect:/attendance";
     }
 
-    @GetMapping("/payroll")
-    public String payroll(Model model) {
-        model.addAttribute("pageTitle", "Payroll Management");
-        return "payroll/payroll";
+    @GetMapping("/modules/payroll")
+    public String payrollModule() {
+        return "redirect:/payroll";
     }
 
-    @GetMapping("/performance")
-    public String performance(Model model) {
-        model.addAttribute("pageTitle", "Performance Management");
-        return "performance/performance";
+    @GetMapping("/modules/performance")
+    public String performanceModule() {
+        return "redirect:/performance";
     }
 
-    @GetMapping("/recruitment")
-    public String recruitment(Model model) {
-        model.addAttribute("pageTitle", "Recruitment Management");
-        return "recruitment/recruitment";
+    @GetMapping("/modules/recruitment")
+    public String recruitmentModule() {
+        return "redirect:/recruitment";
     }
 
-    @GetMapping("/system")
-    public String system(Model model) {
-        model.addAttribute("pageTitle", "System Management");
-        return "system/system";
+    @GetMapping("/modules/system")
+    public String systemModule() {
+        return "redirect:/system";
     }
     
     // Redirect root to dashboard
-    @GetMapping("/")
-    public String redirectToDashboard() {
-        return "redirect:/dashboard";
-    }
+    // @GetMapping("/")
+    // public String redirectToDashboard() {
+    //     return "redirect:/dashboard";
+    // }
 }

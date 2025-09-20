@@ -31,6 +31,7 @@ IF OBJECT_ID('Employees', 'U') IS NOT NULL DROP TABLE Employees;
 IF OBJECT_ID('Departments', 'U') IS NOT NULL DROP TABLE Departments;
 IF OBJECT_ID('Users', 'U') IS NOT NULL DROP TABLE Users;
 IF OBJECT_ID('Roles', 'U') IS NOT NULL DROP TABLE Roles;
+IF OBJECT_ID('EmployeeDetails', 'U') IS NOT NULL DROP TABLE EmployeeDetails;
 GO
 -- Generalization: EmployeeDetails table for shared fields
 CREATE TABLE EmployeeDetails (
@@ -56,7 +57,7 @@ CREATE TABLE Roles (
 CREATE TABLE Users (
     Username NVARCHAR(50) PRIMARY KEY,
     EmployeeDetailsID INT NOT NULL UNIQUE,
-    PasswordHash NVARCHAR(255) NOT NULL,
+    Password NVARCHAR(255) NOT NULL,
     RoleID INT NOT NULL,
     IsActive BIT DEFAULT 1,
     LastLogin DATETIME,
@@ -80,13 +81,14 @@ CREATE TABLE Departments (
     Location NVARCHAR(100),
     IsActive BIT DEFAULT 1,
     CreatedDate DATETIME DEFAULT GETDATE(),
-    CreatedBy INT,
-    FOREIGN KEY (CreatedBy) REFERENCES Users(UserID)
+    CreatedBy NVARCHAR(50),
+    FOREIGN KEY (CreatedBy) REFERENCES Users(Username)
 );
 
 CREATE TABLE Employees (
     EmployeeID INT IDENTITY(1,1) PRIMARY KEY,
     EmployeeDetailsID INT NOT NULL UNIQUE,
+    EmployeeCode NVARCHAR(20) UNIQUE,
     DepartmentID INT NOT NULL,
     Position NVARCHAR(100) NOT NULL,
     ManagerID INT,
@@ -122,12 +124,12 @@ CREATE TABLE Attendance (
     IsOvertimeApproved BIT DEFAULT 0,
     OvertimeHours DECIMAL(4,2) DEFAULT 0,
     CreatedDate DATETIME DEFAULT GETDATE(),
-    CreatedBy INT,
+    CreatedBy NVARCHAR(50),
     ModifiedDate DATETIME,
-    ModifiedBy INT,
+    ModifiedBy NVARCHAR(50),
     FOREIGN KEY (EmployeeID) REFERENCES Employees(EmployeeID),
-    FOREIGN KEY (CreatedBy) REFERENCES Users(UserID),
-    FOREIGN KEY (ModifiedBy) REFERENCES Users(UserID),
+    FOREIGN KEY (CreatedBy) REFERENCES Users(Username),
+    FOREIGN KEY (ModifiedBy) REFERENCES Users(Username),
     UNIQUE(EmployeeID, AttendanceDate)
 );
 
@@ -196,10 +198,10 @@ CREATE TABLE EmployeeSalaryStructure (
     EndDate DATE,
     IsActive BIT DEFAULT 1,
     CreatedDate DATETIME DEFAULT GETDATE(),
-    CreatedBy INT,
+    CreatedBy NVARCHAR(50),
     FOREIGN KEY (EmployeeID) REFERENCES Employees(EmployeeID),
     FOREIGN KEY (ComponentID) REFERENCES SalaryComponents(ComponentID),
-    FOREIGN KEY (CreatedBy) REFERENCES Users(UserID)
+    FOREIGN KEY (CreatedBy) REFERENCES Users(Username)
 );
 
 CREATE TABLE Payroll (
@@ -220,12 +222,12 @@ CREATE TABLE Payroll (
     SocialSecurity DECIMAL(10,2) DEFAULT 0,
     Status NVARCHAR(20) DEFAULT 'Pending',
     ProcessedDate DATETIME,
-    ProcessedBy INT,
+    ProcessedBy NVARCHAR(50),
     PaidDate DATETIME,
     PaymentMethod NVARCHAR(50),
     CreatedDate DATETIME DEFAULT GETDATE(),
     FOREIGN KEY (EmployeeID) REFERENCES Employees(EmployeeID),
-    FOREIGN KEY (ProcessedBy) REFERENCES Users(UserID),
+    FOREIGN KEY (ProcessedBy) REFERENCES Users(Username),
     UNIQUE(EmployeeID, PayPeriodMonth, PayPeriodYear)
 );
 
@@ -235,11 +237,11 @@ CREATE TABLE Payslips (
     PayslipNumber NVARCHAR(50) UNIQUE NOT NULL,
     PayslipData NVARCHAR(MAX),
     GeneratedDate DATETIME DEFAULT GETDATE(),
-    GeneratedBy INT,
+    GeneratedBy NVARCHAR(50),
     IsEmailSent BIT DEFAULT 0,
     EmailSentDate DATETIME,
     FOREIGN KEY (PayrollID) REFERENCES Payroll(PayrollID),
-    FOREIGN KEY (GeneratedBy) REFERENCES Users(UserID)
+    FOREIGN KEY (GeneratedBy) REFERENCES Users(Username)
 );
 
 CREATE TABLE PerformanceReviews (
@@ -277,9 +279,9 @@ CREATE TABLE KPITracking (
     TrackingYear INT NOT NULL,
     Comments NVARCHAR(255),
     CreatedDate DATETIME DEFAULT GETDATE(),
-    CreatedBy INT,
+    CreatedBy NVARCHAR(50),
     FOREIGN KEY (EmployeeID) REFERENCES Employees(EmployeeID),
-    FOREIGN KEY (CreatedBy) REFERENCES Users(UserID)
+    FOREIGN KEY (CreatedBy) REFERENCES Users(Username)
 );
 
 CREATE TABLE JobPostings (
@@ -299,10 +301,10 @@ CREATE TABLE JobPostings (
     PostedDate DATETIME DEFAULT GETDATE(),
     ClosingDate DATE,
     Status NVARCHAR(20) DEFAULT 'Open',
-    PostedBy INT NOT NULL,
+    PostedBy NVARCHAR(50) NOT NULL,
     IsInternal BIT DEFAULT 0,
     FOREIGN KEY (DepartmentID) REFERENCES Departments(DepartmentID),
-    FOREIGN KEY (PostedBy) REFERENCES Users(UserID)
+    FOREIGN KEY (PostedBy) REFERENCES Users(Username)
 );
 
 CREATE TABLE JobApplications (
@@ -343,10 +345,10 @@ CREATE TABLE InterviewSchedule (
     Recommendation NVARCHAR(20),
     Status NVARCHAR(20) DEFAULT 'Scheduled',
     CreatedDate DATETIME DEFAULT GETDATE(),
-    CreatedBy INT,
+    CreatedBy NVARCHAR(50),
     FOREIGN KEY (ApplicationID) REFERENCES JobApplications(ApplicationID),
     FOREIGN KEY (InterviewerID) REFERENCES Employees(EmployeeID),
-    FOREIGN KEY (CreatedBy) REFERENCES Users(UserID)
+    FOREIGN KEY (CreatedBy) REFERENCES Users(Username)
 );
 
 CREATE TABLE EmergencyContacts (
@@ -377,14 +379,14 @@ CREATE TABLE Documents (
     ExpiryDate DATE,
     IsConfidential BIT DEFAULT 0,
     UploadDate DATETIME DEFAULT GETDATE(),
-    UploadedBy INT NOT NULL,
+    UploadedBy NVARCHAR(50) NOT NULL,
     FOREIGN KEY (EmployeeID) REFERENCES Employees(EmployeeID),
-    FOREIGN KEY (UploadedBy) REFERENCES Users(UserID)
+    FOREIGN KEY (UploadedBy) REFERENCES Users(Username)
 );
 
 CREATE TABLE SystemLogs (
     LogID INT IDENTITY(1,1) PRIMARY KEY,
-    UserID INT,
+    Username NVARCHAR(50),
     Action NVARCHAR(100) NOT NULL,
     Module NVARCHAR(50),
     Description NVARCHAR(500),
@@ -395,7 +397,7 @@ CREATE TABLE SystemLogs (
     LogLevel NVARCHAR(20),
     Status NVARCHAR(20),
     ErrorDetails NVARCHAR(MAX),
-    FOREIGN KEY (UserID) REFERENCES Users(UserID)
+    FOREIGN KEY (Username) REFERENCES Users(Username)
 );
 
 CREATE TABLE DataBackups (
@@ -410,15 +412,15 @@ CREATE TABLE DataBackups (
     ErrorMessage NVARCHAR(MAX),
     RetentionDate DATE,
     IsAutomatic BIT DEFAULT 0,
-    CreatedBy INT NOT NULL,
-    FOREIGN KEY (CreatedBy) REFERENCES Users(UserID)
+    CreatedBy NVARCHAR(50) NOT NULL,
+    FOREIGN KEY (CreatedBy) REFERENCES Users(Username)
 );
 
 CREATE INDEX IX_Attendance_EmployeeID_Date ON Attendance(EmployeeID, AttendanceDate);
 CREATE INDEX IX_Attendance_Date ON Attendance(AttendanceDate);
 CREATE INDEX IX_Employee_DepartmentID ON Employees(DepartmentID);
 CREATE INDEX IX_Employee_ManagerID ON Employees(ManagerID);
-CREATE INDEX IX_Employee_Email ON Employees(Email);
+CREATE INDEX IX_EmployeeDetails_Email ON EmployeeDetails(Email);
 CREATE INDEX IX_Employee_Code ON Employees(EmployeeCode);
 CREATE INDEX IX_LeaveRequest_EmployeeID ON LeaveRequests(EmployeeID);
 CREATE INDEX IX_LeaveRequest_Status ON LeaveRequests(Status);
@@ -427,8 +429,8 @@ CREATE INDEX IX_Payroll_EmployeeID ON Payroll(EmployeeID);
 CREATE INDEX IX_Payroll_Period ON Payroll(PayPeriodYear, PayPeriodMonth);
 CREATE INDEX IX_Payroll_Status ON Payroll(Status);
 CREATE INDEX IX_User_Username ON Users(Username);
-CREATE INDEX IX_User_Email ON Users(Email);
+CREATE INDEX IX_User_EmployeeDetailsID ON Users(EmployeeDetailsID);
 CREATE INDEX IX_User_RoleID ON Users(RoleID);
-CREATE INDEX IX_SystemLogs_UserID ON SystemLogs(UserID);
+CREATE INDEX IX_SystemLogs_Username ON SystemLogs(Username);
 CREATE INDEX IX_SystemLogs_Date ON SystemLogs(LogDate);
 CREATE INDEX IX_SystemLogs_Action ON SystemLogs(Action);

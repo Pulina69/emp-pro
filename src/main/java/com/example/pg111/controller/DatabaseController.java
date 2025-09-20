@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/api/database")
+@RequestMapping("/api/database/raw")
 public class DatabaseController {
 
     private static final String JDBC_URL = "jdbc:sqlserver://localhost\\MSSQLLocalDB;databaseName=master;encrypt=true;trustServerCertificate=true";
