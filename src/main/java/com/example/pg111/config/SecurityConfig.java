@@ -22,8 +22,11 @@ public class SecurityConfig {
         http
             .csrf(csrf -> csrf.disable()) // Disable CSRF for API endpoints and testing
             .authorizeHttpRequests(authz -> authz
-                // Public access
-                .requestMatchers("/", "/index.html", "/login", "/autofill", "/register", "/styles.css", "/css/**", "/js/**", "/images/**").permitAll()
+                // Public access for static resources - very permissive to ensure CSS loads
+                .requestMatchers("/", "/index.html", "/login", "/autofill", "/register").permitAll()
+                .requestMatchers("/styles.css", "/css/**", "/js/**", "/images/**", "/static/**").permitAll()
+                .requestMatchers("/webjars/**", "/favicon.ico").permitAll()
+                .requestMatchers("/debug/**", "/css-test").permitAll() // Allow debug endpoints and CSS test page
                 .requestMatchers("/api/test/**").permitAll() // Allow database testing without authentication
                 
                 // Dashboard access - allow all since we handle authentication in controllers

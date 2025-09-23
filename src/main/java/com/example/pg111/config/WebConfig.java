@@ -10,21 +10,40 @@ public class WebConfig implements WebMvcConfigurer {
     
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
-        // Specific handler for styles.css
+        // Primary CSS handler with multiple fallback locations
         registry.addResourceHandler("/styles.css")
-                .addResourceLocations("classpath:/static/", "classpath:/");
+                .addResourceLocations(
+                    "classpath:/static/",
+                    "classpath:/public/", 
+                    "classpath:/resources/",
+                    "classpath:/META-INF/resources/"
+                )
+                .setCachePeriod(0); // Disable caching for development
         
+        // CSS folder handler
         registry.addResourceHandler("/css/**")
-                .addResourceLocations("classpath:/static/css/");
+                .addResourceLocations("classpath:/static/css/")
+                .setCachePeriod(0);
         
+        // JS folder handler
         registry.addResourceHandler("/js/**")
-                .addResourceLocations("classpath:/static/js/");
+                .addResourceLocations("classpath:/static/js/")
+                .setCachePeriod(0);
         
+        // Images folder handler
         registry.addResourceHandler("/images/**")
-                .addResourceLocations("classpath:/static/images/");
+                .addResourceLocations("classpath:/static/images/")
+                .setCachePeriod(0);
         
-        registry.addResourceHandler("/**")
-                .addResourceLocations("classpath:/static/", "classpath:/");
+        // Static folder handler with explicit mapping
+        registry.addResourceHandler("/static/**")
+                .addResourceLocations("classpath:/static/")
+                .setCachePeriod(0);
+        
+        // Webjars support (for external CSS/JS libraries)
+        registry.addResourceHandler("/webjars/**")
+                .addResourceLocations("classpath:/META-INF/resources/webjars/")
+                .setCachePeriod(0);
     }
     
     @Override
