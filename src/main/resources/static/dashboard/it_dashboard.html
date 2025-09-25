@@ -39,43 +39,75 @@
                     <h2><i class="fas fa-tachometer-alt"></i> IT Dashboard</h2>
                     <p>Overview of system health and IT operations</p>
                 </div>
-                <div class="stats-grid">
+                <div class="stats-grid" id="itStats">
                     <div class="stat-card">
                         <div class="stat-icon"><i class="fas fa-server"></i></div>
-                        <div class="stat-info"><h3>System Status</h3><p class="stat-number text-success">Online</p></div>
+                        <div class="stat-info"><h3>System Status</h3><p class="stat-number text-success" id="systemStatus">Checking...</p></div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-icon"><i class="fas fa-users-cog"></i></div>
-                        <div class="stat-info"><h3>Active Users</h3><p class="stat-number">250</p></div>
+                        <div class="stat-info"><h3>Active Users</h3><p class="stat-number" id="activeUsers">-</p></div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-icon"><i class="fas fa-database"></i></div>
-                        <div class="stat-info"><h3>Last Backup</h3><p class="stat-number">Today</p></div>
+                        <div class="stat-icon"><i class="fas fa-sign-in-alt"></i></div>
+                        <div class="stat-info"><h3>Login Events</h3><p class="stat-number" id="loginEvents">-</p></div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-icon"><i class="fas fa-exclamation-triangle"></i></div>
-                        <div class="stat-info"><h3>System Alerts</h3><p class="stat-number">0</p></div>
+                        <div class="stat-icon"><i class="fas fa-user-check"></i></div>
+                        <div class="stat-info"><h3>Leave Approvals</h3><p class="stat-number" id="leaveApprovals">-</p></div>
                     </div>
                 </div>
                 <div class="dashboard-widgets">
                     <div class="widget">
                         <h3>Recent System Logs</h3>
-                        <ul class="activity-list">
-                            <li><i class="fas fa-sign-in-alt"></i> 50 new user logins in the last hour.</li>
-                            <li><i class="fas fa-user-plus"></i> New user 'alex.r' created.</li>
-                            <li><i class="fas fa-key"></i> Password reset for 'john.s'.</li>
+                        <ul class="activity-list" id="logList">
+                            <li>Loading logs...</li>
                         </ul>
                     </div>
                     <div class="widget">
                         <h3>IT Reminders</h3>
-                        <ul class="reminder-list">
-                            <li><i class="fas fa-hdd"></i> Scheduled server maintenance on Aug 30.</li>
-                            <li><i class="fas fa-shield-alt"></i> Review security policies.</li>
+                        <ul class="reminder-list" id="reminders">
+                            <li><i class="fas fa-hdd"></i> Scheduled server maintenance window review.</li>
+                            <li><i class="fas fa-shield-alt"></i> Quarterly security policy audit.</li>
                         </ul>
                     </div>
                 </div>
             </div>
         </main>
     </div>
+<script>
+async function loadSummary(){
+  try {
+    const res = await fetch('/api/it-dashboard/summary');
+    if(!res.ok) throw new Error('summary failed');
+    const data = await res.json();
+    document.getElementById('systemStatus').textContent = 'Online';
+    document.getElementById('activeUsers').textContent = data.activeUsers;
+    document.getElementById('loginEvents').textContent = data.loginEvents;
+    document.getElementById('leaveApprovals').textContent = data.leaveApprovals;
+  } catch(e){
+    document.getElementById('systemStatus').textContent = 'Error';
+    console.error(e);
+  }
+}
+async function loadLogs(){
+  const ul = document.getElementById('logList');
+  ul.innerHTML = '<li>Loading logs...</li>';
+  try {
+    const res = await fetch('/api/system-logs'); // fallback: raw list
+    const logs = await res.json();
+    if(!Array.isArray(logs) || logs.length===0){ ul.innerHTML='<li>No logs</li>'; return; }
+    ul.innerHTML = '';
+    logs.slice(-10).reverse().forEach(l => {
+       const li = document.createElement('li');
+       li.innerHTML = `<i class="fas fa-info-circle"></i> <strong>${l.action||''}</strong> - ${l.details||''} <span style="float:right; opacity:0.6;">${(l.timestamp||'').toString().replace('T',' ')}</span>`;
+       ul.appendChild(li);
+    });
+  } catch(e){ ul.innerHTML='<li>Error loading logs</li>'; console.error(e); }
+}
+loadSummary();
+loadLogs();
+setInterval(()=>{loadSummary(); loadLogs();}, 60000);
+</script>
 </body>
 </html>

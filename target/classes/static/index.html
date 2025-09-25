@@ -16,6 +16,8 @@
             <h1 class="login-title">EMS Pro</h1>
             <p>Employee Management System</p>
             
+            <div id="error-message" class="error-message" style="display: none;"></div>
+            
             <form action="/login" method="post">
                 <div class="form-group">
                     <label for="username">Username</label>
@@ -26,9 +28,9 @@
                     <input id="password" name="password" type="password" placeholder="Enter password" required>
                 </div>
                 <div class="form-group">
-                    <label for="selectedRole">Select Role (manual)</label>
+                    <label for="selectedRole">Select Your Role</label>
                     <select id="selectedRole" name="selectedRole" required>
-                        <option value="">-- Choose Role --</option>
+                        <option value="">-- Choose Your Role --</option>
                         <option value="Admin">Admin</option>
                         <option value="HR">HR</option>
                         <option value="IT">IT</option>
@@ -36,6 +38,7 @@
                         <option value="Finance">Finance</option>
                         <option value="Management">Management</option>
                     </select>
+                    <small class="role-note">* Select the role that matches your account</small>
                 </div>
                 <button type="submit" class="login-btn">
                     <i class="fas fa-sign-in-alt"></i> Login
@@ -45,5 +48,71 @@
                                     <p style="color: #6c757d; margin-top: 2rem; font-size: 0.9rem;">Use one of the seeded users (e.g. pulina / password)</p>
         </div>
     </div>
+
+    <script>
+        // Check for error messages in URL parameters
+        window.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const error = urlParams.get('error');
+            
+            if (error) {
+                const errorDiv = document.getElementById('error-message');
+                errorDiv.textContent = decodeURIComponent(error);
+                errorDiv.style.display = 'block';
+                
+                // Clear the error from URL without refreshing the page
+                const url = new URL(window.location);
+                url.searchParams.delete('error');
+                window.history.replaceState({}, document.title, url);
+            }
+        });
+
+        // Add form validation
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            const role = document.getElementById('selectedRole').value;
+
+            if (!username || !password || !role) {
+                e.preventDefault();
+                showError('Please fill in all fields');
+                return;
+            }
+        });
+
+        function showError(message) {
+            const errorDiv = document.getElementById('error-message');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+        }
+    </script>
+
+    <style>
+        .error-message {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid #f5c6cb;
+            border-radius: 0.25rem;
+            font-size: 0.9rem;
+        }
+
+        .role-note {
+            color: #6c757d;
+            font-size: 0.8rem;
+            margin-top: 0.25rem;
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .login-btn:hover {
+            background: linear-gradient(135deg, #5a6fd8 0%, #6b59a2 100%);
+            transform: translateY(-1px);
+        }
+    </style>
 </body>
 </html>

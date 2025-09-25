@@ -53,7 +53,6 @@
                     <div class="user-management">
                         <div class="section-header">
                             <h3>System Users</h3>
-                            <button class="btn btn-primary">Add User</button>
                         </div>
                         <table>
                             <thead>
@@ -81,6 +80,150 @@
                             </tbody>
                         </table>
                     </div>
+
+                    <!-- Employees Without User Accounts -->
+                    <div class="user-management" style="margin-top: 2rem;">
+                        <div class="section-header">
+                            <h3>Employees Without User Accounts</h3>
+                        </div>
+                        <table id="noUserEmployeesTable">
+                            <thead>
+                                <tr>
+                                    <th>Employee ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Start Date</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Create User Modal -->
+                    <div id="createUserModal" class="modal" style="display:none;">
+                        <div class="modal-content">
+                            <span class="close" id="closeCreateUserModal">&times;</span>
+                            <h3>Create User Account</h3>
+                            <form id="createUserForm">
+                                <input type="hidden" id="modalEmployeeId">
+                                <div class="form-group">
+                                    <label>Username</label>
+                                    <input type="text" id="modalUsername" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Password</label>
+                                    <input type="password" id="modalPassword" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Role</label>
+                                    <select id="modalRole" required></select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Status</label>
+                                    <select id="modalStatus" required>
+                                        <option value="Active">Active</option>
+                                        <option value="Inactive">Inactive</option>
+                                        <option value="Locked">Locked</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Create User</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <style>
+                    .modal { display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100vw; height: 100vh; overflow: auto; background: rgba(0,0,0,0.3); }
+                    .modal-content { background: #fff; margin: 5% auto; padding: 2rem; border-radius: 8px; width: 100%; max-width: 400px; position: relative; }
+                    .close { position: absolute; right: 1rem; top: 1rem; font-size: 1.5rem; cursor: pointer; }
+                    </style>
+
+                    <script>
+                    async function fetchNoUserEmployees() {
+                        const res = await fetch('/api/users/employees-without-user');
+                        const employees = await res.json();
+                        const tbody = document.querySelector('#noUserEmployeesTable tbody');
+                        tbody.innerHTML = '';
+                        if (employees.length === 0) {
+                            tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">All employees have user accounts</td></tr>';
+                            return;
+                        }
+                        employees.forEach(emp => {
+                            const tr = document.createElement('tr');
+                            tr.innerHTML = `
+                                <td>${emp.employeeId}</td>
+                                <td>${emp.firstName} ${emp.lastName}</td>
+                                <td>${emp.email}</td>
+                                <td>${emp.startDate || ''}</td>
+                                <td><button class="btn btn-success btn-sm" onclick="openCreateUserModal('${emp.employeeId}','${emp.firstName}','${emp.lastName}','${emp.email}')">Create User</button></td>
+                            `;
+                            tbody.appendChild(tr);
+                        });
+                    }
+
+                    async function fetchRolesForModal() {
+                        const res = await fetch('/api/roles');
+                        const roles = await res.json();
+                        const select = document.getElementById('modalRole');
+                        select.innerHTML = '';
+                        roles.forEach(role => {
+                            const opt = document.createElement('option');
+                            opt.value = role.id;
+                            opt.textContent = role.name;
+                            select.appendChild(opt);
+                        });
+                    }
+
+                    function openCreateUserModal(employeeId, firstName, lastName, email) {
+                        document.getElementById('modalEmployeeId').value = employeeId;
+                        document.getElementById('modalUsername').value = (firstName+lastName).toLowerCase();
+                        document.getElementById('modalPassword').value = '';
+                        document.getElementById('modalStatus').value = 'Active';
+                        fetchRolesForModal();
+                        document.getElementById('createUserModal').style.display = 'block';
+                    }
+                    document.getElementById('closeCreateUserModal').onclick = function() {
+                        document.getElementById('createUserModal').style.display = 'none';
+                    };
+                    window.onclick = function(event) {
+                        if (event.target === document.getElementById('createUserModal')) {
+                            document.getElementById('createUserModal').style.display = 'none';
+                        }
+                    };
+                    document.getElementById('createUserForm').onsubmit = async function(e) {
+                        e.preventDefault();
+                        const employeeId = document.getElementById('modalEmployeeId').value;
+                        const username = document.getElementById('modalUsername').value.trim();
+                        const password = document.getElementById('modalPassword').value;
+                        const roleId = document.getElementById('modalRole').value;
+                        const status = document.getElementById('modalStatus').value;
+                        if (!username || !password || !roleId) {
+                            alert('All fields are required');
+                            return;
+                        }
+                        try {
+                            const res = await fetch('/api/users/create-for-employee', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ employeeId, username, password, roleId, status })
+                            });
+                            if (!res.ok) {
+                                const err = await res.text();
+                                alert('Failed to create user: ' + err);
+                                return;
+                            }
+                            document.getElementById('createUserModal').style.display = 'none';
+                            fetchNoUserEmployees();
+                            alert('User account created successfully!');
+                        } catch (err) {
+                            alert('Failed to create user: ' + err);
+                        }
+                    };
+                    // Initial load
+                    fetchNoUserEmployees();
+                    </script>
                 </div>
 
                 <div id="roles" class="tab-content">
