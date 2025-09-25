@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Analytics - Employee Management System</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-users"></i>
+                    <h1>EMS Pro</h1>
+                </div>
+                <div class="user-info">
+                    <span>Welcome, Admin</span>
+                    <a class="logout-btn" href="../index.html" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="sidebar">
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="../dashboard/it_dashboard.html"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+                <li class="nav-item"><a href="system.html"><i class="fas fa-cog"></i><span>System</span></a></li>
+                <li class="nav-item"><a href="user-management.html"><i class="fas fa-users-cog"></i><span>User Management</span></a></li>
+                <li class="nav-item"><a href="data-backup.html"><i class="fas fa-database"></i><span>Data Backup</span></a></li>
+                <li class="nav-item"><a href="system-analytics.html"><i class="fas fa-chart-pie"></i><span>Analytics</span></a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="module active">
+                <div class="module-header">
+                    <h2><i class="fas fa-chart-bar"></i> System Analytics</h2>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button class="btn btn-primary">
+                            <i class="fas fa-file-alt"></i> Generate Report
+                        </button>
+                        <button class="btn btn-success">
+                            <i class="fas fa-download"></i> Export Data
+                        </button>
+                        <button class="btn btn-warning">
+                            <i class="fas fa-calendar"></i> Schedule Report
+                        </button>
+                    </div>
+                </div>
+
+                <div class="analytics-tabs">
+                    <button class="tab-btn active" onclick="showAnalyticsTab('overview')">System Overview</button>
+                    <button class="tab-btn" onclick="showAnalyticsTab('performance')">Performance Metrics</button>
+                    <button class="tab-btn" onclick="showAnalyticsTab('usage')">Usage Analytics</button>
+                    <button class="tab-btn" onclick="showAnalyticsTab('trends')">Trends & Insights</button>
+                </div>
+
+                <div class="tab-content" id="overview">
+                    <div class="system-overview">
+                        <div class="overview-stats">
+                            <div class="stat-card primary">
+                                <div class="stat-icon">
+                                    <i class="fas fa-server"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>99.8%</h3>
+                                    <p>System Uptime</p>
+                                    <span class="stat-trend positive">
+                                        <i class="fas fa-arrow-up"></i> +0.2%
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="stat-card success">
+                                <div class="stat-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>1,247</h3>
+                                    <p>Active Sessions</p>
+                                    <span class="stat-trend positive">
+                                        <i class="fas fa-arrow-up"></i> +12%
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="stat-card warning">
+                                <div class="stat-icon">
+                                    <i class="fas fa-database"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>2.4TB</h3>
+                                    <p>Data Storage</p>
+                                    <span class="stat-trend neutral">
+                                        <i class="fas fa-minus"></i> 0%
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="stat-card info">
+                                <div class="stat-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>1.2s</h3>
+                                    <p>Avg Response Time</p>
+                                    <span class="stat-trend negative">
+                                        <i class="fas fa-arrow-down"></i> +0.1s
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="system-health">
+                            <h3>System Health Dashboard</h3>
+                            <div class="health-grid">
+                                <div class="health-card healthy">
+                                    <div class="health-header">
+                                        <h4>Database</h4>
+                                        <span class="health-status">Healthy</span>
+                                    </div>
+                                    <div class="health-metrics">
+                                        <div class="metric">
+                                            <span>CPU Usage:</span>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill green" style="width: 45%"></div>
+                                            </div>
+                                            <span>45%</span>
+                                        </div>
+                                        <div class="metric">
+                                            <span>Memory:</span>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill green" style="width: 62%"></div>
+                                            </div>
+                                            <span>62%</span>
+                                        </div>
+                                        <div class="metric">
+                                            <span>Connections:</span>
+                                            <span>125/500</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="health-card healthy">
+                                    <div class="health-header">
+                                        <h4>Web Server</h4>
+                                        <span class="health-status">Healthy</span>
+                                    </div>
+                                    <div class="health-metrics">
+                                        <div class="metric">
+                                            <span>CPU Usage:</span>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill green" style="width: 32%"></div>
+                                            </div>
+                                            <span>32%</span>
+                                        </div>
+                                        <div class="metric">
+                                            <span>Memory:</span>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill yellow" style="width: 78%"></div>
+                                            </div>
+                                            <span>78%</span>
+                                        </div>
+                                        <div class="metric">
+                                            <span>Requests/min:</span>
+                                            <span>1,245</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="health-card warning">
+                                    <div class="health-header">
+                                        <h4>File Storage</h4>
+                                        <span class="health-status">Warning</span>
+                                    </div>
+                                    <div class="health-metrics">
+                                        <div class="metric">
+                                            <span>Disk Usage:</span>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill orange" style="width: 85%"></div>
+                                            </div>
+                                            <span>85%</span>
+                                        </div>
+                                        <div class="metric">
+                                            <span>Available:</span>
+                                            <span>450 GB</span>
+                                        </div>
+                                        <div class="metric">
+                                            <span>IOPS:</span>
+                                            <span>2,340</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="health-card healthy">
+                                    <div class="health-header">
+                                        <h4>Background Jobs</h4>
+                                        <span class="health-status">Healthy</span>
+                                    </div>
+                                    <div class="health-metrics">
+                                        <div class="metric">
+                                            <span>Queue Size:</span>
+                                            <span>12</span>
+                                        </div>
+                                        <div class="metric">
+                                            <span>Processed/hour:</span>
+                                            <span>1,450</span>
+                                        </div>
+                                        <div class="metric">
+                                            <span>Failed Jobs:</span>
+                                            <span>2</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="recent-alerts">
+                            <h3>Recent System Alerts</h3>
+                            <div class="alert-list">
+                                <div class="alert-item warning">
+                                    <div class="alert-icon">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                    </div>
+                                    <div class="alert-content">
+                                        <h4>Storage Space Warning</h4>
+                                        <p>File storage is approaching capacity (85% used)</p>
+                                        <span class="alert-time">2 hours ago</span>
+                                    </div>
+                                    <div class="alert-actions">
+                                        <button class="btn btn-outline" onclick="viewAlert('ALT001')">
+                                            <i class="fas fa-eye"></i> View
+                                        </button>
+                                        <button class="btn btn-primary" onclick="resolveAlert('ALT001')">
+                                            <i class="fas fa-check"></i> Resolve
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="alert-item info">
+                                    <div class="alert-icon">
+                                        <i class="fas fa-info-circle"></i>
+                                    </div>
+                                    <div class="alert-content">
+                                        <h4>Backup Completed</h4>
+                                        <p>Daily backup completed successfully (2.4 GB)</p>
+                                        <span class="alert-time">3 hours ago</span>
+                                    </div>
+                                    <div class="alert-actions">
+                                        <button class="btn btn-outline" onclick="viewAlert('ALT002')">
+                                            <i class="fas fa-eye"></i> View
+                                        </button>
+                                        <button class="btn btn-success" onclick="acknowledgeAlert('ALT002')">
+                                            <i class="fas fa-check"></i> Acknowledge
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="alert-item success">
+                                    <div class="alert-icon">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <div class="alert-content">
+                                        <h4>System Update Applied</h4>
+                                        <p>Security patch v2.1.4 applied successfully</p>
+                                        <span class="alert-time">1 day ago</span>
+                                    </div>
+                                    <div class="alert-actions">
+                                        <button class="btn btn-outline" onclick="viewAlert('ALT003')">
+                                            <i class="fas fa-eye"></i> View
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="performance" style="display: none;">
+                    <div class="performance-metrics">
+                        <div class="metrics-header">
+                            <div class="time-range-selector">
+                                <button class="time-btn active" onclick="setTimeRange('1h')">1H</button>
+                                <button class="time-btn" onclick="setTimeRange('6h')">6H</button>
+                                <button class="time-btn" onclick="setTimeRange('24h')">24H</button>
+                                <button class="time-btn" onclick="setTimeRange('7d')">7D</button>
+                                <button class="time-btn" onclick="setTimeRange('30d')">30D</button>
+                            </div>
+                        </div>
+
+                        <div class="performance-charts">
+                            <div class="chart-container">
+                                <h4>Response Time Trends</h4>
+                                <div class="chart-placeholder">
+                                    <div class="chart-line">
+                                        <div class="data-point" style="left: 10%; height: 40%"></div>
+                                        <div class="data-point" style="left: 20%; height: 45%"></div>
+                                        <div class="data-point" style="left: 30%; height: 35%"></div>
+                                        <div class="data-point" style="left: 40%; height: 60%"></div>
+                                        <div class="data-point" style="left: 50%; height: 55%"></div>
+                                        <div class="data-point" style="left: 60%; height: 30%"></div>
+                                        <div class="data-point" style="left: 70%; height: 40%"></div>
+                                        <div class="data-point" style="left: 80%; height: 50%"></div>
+                                        <div class="data-point" style="left: 90%; height: 45%"></div>
+                                    </div>
+                                    <div class="chart-labels">
+                                        <span>00:00</span>
+                                        <span>06:00</span>
+                                        <span>12:00</span>
+                                        <span>18:00</span>
+                                        <span>24:00</span>
+                                    </div>
+                                </div>
+                                <div class="chart-stats">
+                                    <div class="stat-item">
+                                        <span>Avg:</span>
+                                        <span>1.2s</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span>Min:</span>
+                                        <span>0.8s</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span>Max:</span>
+                                        <span>2.1s</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="chart-container">
+                                <h4>Server Load</h4>
+                                <div class="chart-placeholder">
+                                    <div class="chart-bars">
+                                        <div class="bar" style="height: 60%"></div>
+                                        <div class="bar" style="height: 45%"></div>
+                                        <div class="bar" style="height: 70%"></div>
+                                        <div class="bar" style="height: 85%"></div>
+                                        <div class="bar" style="height: 55%"></div>
+                                        <div class="bar" style="height: 40%"></div>
+                                        <div class="bar" style="height: 65%"></div>
+                                        <div class="bar" style="height: 50%"></div>
+                                    </div>
+                                    <div class="chart-labels">
+                                        <span>CPU</span>
+                                        <span>Memory</span>
+                                        <span>Disk I/O</span>
+                                        <span>Network</span>
+                                    </div>
+                                </div>
+                                <div class="chart-stats">
+                                    <div class="stat-item">
+                                        <span>CPU:</span>
+                                        <span>45%</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span>RAM:</span>
+                                        <span>62%</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span>Disk:</span>
+                                        <span>78%</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="chart-container">
+                                <h4>Database Performance</h4>
+                                <div class="db-metrics">
+                                    <div class="metric-card">
+                                        <h5>Query Performance</h5>
+                                        <div class="metric-value">
+                                            <span>125ms</span>
+                                            <small>avg query time</small>
+                                        </div>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill green" style="width: 75%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="metric-card">
+                                        <h5>Connection Pool</h5>
+                                        <div class="metric-value">
+                                            <span>125/500</span>
+                                            <small>active connections</small>
+                                        </div>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill green" style="width: 25%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="metric-card">
+                                        <h5>Cache Hit Rate</h5>
+                                        <div class="metric-value">
+                                            <span>94.2%</span>
+                                            <small>cache efficiency</small>
+                                        </div>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill green" style="width: 94%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="chart-container">
+                                <h4>Error Rates</h4>
+                                <div class="error-metrics">
+                                    <div class="error-item low">
+                                        <div class="error-type">
+                                            <i class="fas fa-exclamation-circle"></i>
+                                            <span>4xx Errors</span>
+                                        </div>
+                                        <div class="error-stats">
+                                            <span class="error-count">23</span>
+                                            <span class="error-rate">0.02%</span>
+                                        </div>
+                                    </div>
+                                    <div class="error-item medium">
+                                        <div class="error-type">
+                                            <i class="fas fa-times-circle"></i>
+                                            <span>5xx Errors</span>
+                                        </div>
+                                        <div class="error-stats">
+                                            <span class="error-count">5</span>
+                                            <span class="error-rate">0.005%</span>
+                                        </div>
+                                    </div>
+                                    <div class="error-item low">
+                                        <div class="error-type">
+                                            <i class="fas fa-database"></i>
+                                            <span>DB Errors</span>
+                                        </div>
+                                        <div class="error-stats">
+                                            <span class="error-count">2</span>
+                                            <span class="error-rate">0.002%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="performance-recommendations">
+                            <h3>Performance Recommendations</h3>
+                            <div class="recommendation-list">
+                                <div class="recommendation-item high">
+                                    <div class="recommendation-priority">High</div>
+                                    <div class="recommendation-content">
+                                        <h4>Optimize Database Queries</h4>
+                                        <p>Several slow queries detected. Consider adding indexes on frequently queried columns.</p>
+                                        <div class="recommendation-actions">
+                                            <button class="btn btn-primary" onclick="optimizeQueries()">
+                                                <i class="fas fa-tools"></i> Optimize
+                                            </button>
+                                            <button class="btn btn-outline" onclick="viewSlowQueries()">
+                                                <i class="fas fa-eye"></i> View Queries
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="recommendation-item medium">
+                                    <div class="recommendation-priority">Medium</div>
+                                    <div class="recommendation-content">
+                                        <h4>Increase Cache Size</h4>
+                                        <p>Cache hit rate could be improved by increasing the cache allocation.</p>
+                                        <div class="recommendation-actions">
+                                            <button class="btn btn-primary" onclick="increaseCacheSize()">
+                                                <i class="fas fa-expand"></i> Increase Cache
+                                            </button>
+                                            <button class="btn btn-outline" onclick="analyzeCacheUsage()">
+                                                <i class="fas fa-chart-pie"></i> Analyze Usage
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="recommendation-item low">
+                                    <div class="recommendation-priority">Low</div>
+                                    <div class="recommendation-content">
+                                        <h4>Clean Up Log Files</h4>
+                                        <p>Log files are consuming storage space. Consider archiving old logs.</p>
+                                        <div class="recommendation-actions">
+                                            <button class="btn btn-primary" onclick="cleanupLogs()">
+                                                <i class="fas fa-broom"></i> Cleanup
+                                            </button>
+                                            <button class="btn btn-outline" onclick="configureLogRotation()">
+                                                <i class="fas fa-cog"></i> Configure Rotation
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="usage" style="display: none;">
+                    <div class="usage-analytics">
+                        <div class="usage-summary">
+                            <div class="summary-card">
+                                <h4>Daily Active Users</h4>
+                                <div class="summary-value">
+                                    <span class="value">847</span>
+                                    <span class="change positive">+5.2%</span>
+                                </div>
+                                <div class="summary-trend">
+                                    <div class="trend-line positive"></div>
+                                </div>
+                            </div>
+
+                            <div class="summary-card">
+                                <h4>Page Views</h4>
+                                <div class="summary-value">
+                                    <span class="value">12,456</span>
+                                    <span class="change positive">+8.1%</span>
+                                </div>
+                                <div class="summary-trend">
+                                    <div class="trend-line positive"></div>
+                                </div>
+                            </div>
+
+                            <div class="summary-card">
+                                <h4>Session Duration</h4>
+                                <div class="summary-value">
+                                    <span class="value">24m</span>
+                                    <span class="change negative">-2.3%</span>
+                                </div>
+                                <div class="summary-trend">
+                                    <div class="trend-line negative"></div>
+                                </div>
+                            </div>
+
+                            <div class="summary-card">
+                                <h4>Feature Usage</h4>
+                                <div class="summary-value">
+                                    <span class="value">85%</span>
+                                    <span class="change positive">+1.8%</span>
+                                </div>
+                                <div class="summary-trend">
+                                    <div class="trend-line positive"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="module-usage">
+                            <h3>Module Usage Statistics</h3>
+                            <div class="usage-chart">
+                                <div class="usage-item">
+                                    <div class="usage-label">
+                                        <i class="fas fa-users"></i>
+                                        <span>Employee Management</span>
+                                    </div>
+                                    <div class="usage-bar">
+                                        <div class="usage-fill" style="width: 92%"></div>
+                                    </div>
+                                    <span class="usage-percent">92%</span>
+                                </div>
+
+                                <div class="usage-item">
+                                    <div class="usage-label">
+                                        <i class="fas fa-clock"></i>
+                                        <span>Attendance & Leave</span>
+                                    </div>
+                                    <div class="usage-bar">
+                                        <div class="usage-fill" style="width: 88%"></div>
+                                    </div>
+                                    <span class="usage-percent">88%</span>
+                                </div>
+
+                                <div class="usage-item">
+                                    <div class="usage-label">
+                                        <i class="fas fa-money-bill-wave"></i>
+                                        <span>Payroll & Finance</span>
+                                    </div>
+                                    <div class="usage-bar">
+                                        <div class="usage-fill" style="width: 75%"></div>
+                                    </div>
+                                    <span class="usage-percent">75%</span>
+                                </div>
+
+                                <div class="usage-item">
+                                    <div class="usage-label">
+                                        <i class="fas fa-chart-line"></i>
+                                        <span>Performance</span>
+                                    </div>
+                                    <div class="usage-bar">
+                                        <div class="usage-fill" style="width: 68%"></div>
+                                    </div>
+                                    <span class="usage-percent">68%</span>
+                                </div>
+
+                                <div class="usage-item">
+                                    <div class="usage-label">
+                                        <i class="fas fa-user-plus"></i>
+                                        <span>Recruitment</span>
+                                    </div>
+                                    <div class="usage-bar">
+                                        <div class="usage-fill" style="width: 45%"></div>
+                                    </div>
+                                    <span class="usage-percent">45%</span>
+                                </div>
+
+                                <div class="usage-item">
+                                    <div class="usage-label">
+                                        <i class="fas fa-cog"></i>
+                                        <span>System Management</span>
+                                    </div>
+                                    <div class="usage-bar">
+                                        <div class="usage-fill" style="width: 25%"></div>
+                                    </div>
+                                    <span class="usage-percent">25%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="user-activity">
+                            <h3>User Activity Patterns</h3>
+                            <div class="activity-heatmap">
+                                <div class="heatmap-header">
+                                    <div class="hour">00</div>
+                                    <div class="hour">06</div>
+                                    <div class="hour">12</div>
+                                    <div class="hour">18</div>
+                                    <div class="hour">24</div>
+                                </div>
+                                <div class="heatmap-body">
+                                    <div class="day">
+                                        <span class="day-label">Mon</span>
+                                        <div class="activity-cell low"></div>
+                                        <div class="activity-cell low"></div>
+                                        <div class="activity-cell high"></div>
+                                        <div class="activity-cell high"></div>
+                                        <div class="activity-cell medium"></div>
+                                    </div>
+                                    <div class="day">
+                                        <span class="day-label">Tue</span>
+                                        <div class="activity-cell low"></div>
+                                        <div class="activity-cell low"></div>
+                                        <div class="activity-cell high"></div>
+                                        <div class="activity-cell very-high"></div>
+                                        <div class="activity-cell medium"></div>
+                                    </div>
+                                    <div class="day">
+                                        <span class="day-label">Wed</span>
+                                        <div class="activity-cell low"></div>
+                                        <div class="activity-cell medium"></div>
+                                        <div class="activity-cell very-high"></div>
+                                        <div class="activity-cell high"></div>
+                                        <div class="activity-cell low"></div>
+                                    </div>
+                                    <div class="day">
+                                        <span class="day-label">Thu</span>
+                                        <div class="activity-cell low"></div>
+                                        <div class="activity-cell low"></div>
+                                        <div class="activity-cell high"></div>
+                                        <div class="activity-cell high"></div>
+                                        <div class="activity-cell medium"></div>
+                                    </div>
+                                    <div class="day">
+                                        <span class="day-label">Fri</span>
+                                        <div class="activity-cell low"></div>
+                                        <div class="activity-cell medium"></div>
+                                        <div class="activity-cell high"></div>
+                                        <div class="activity-cell medium"></div>
+                                        <div class="activity-cell low"></div>
+                                    </div>
+                                    <div class="day">
+                                        <span class="day-label">Sat</span>
+                                        <div class="activity-cell very-low"></div>
+                                        <div class="activity-cell very-low"></div>
+                                        <div class="activity-cell low"></div>
+                                        <div class="activity-cell low"></div>
+                                        <div class="activity-cell very-low"></div>
+                                    </div>
+                                    <div class="day">
+                                        <span class="day-label">Sun</span>
+                                        <div class="activity-cell very-low"></div>
+                                        <div class="activity-cell very-low"></div>
+                                        <div class="activity-cell very-low"></div>
+                                        <div class="activity-cell low"></div>
+                                        <div class="activity-cell very-low"></div>
+                                    </div>
+                                </div>
+                                <div class="heatmap-legend">
+                                    <span>Less</span>
+                                    <div class="legend-scale">
+                                        <div class="legend-cell very-low"></div>
+                                        <div class="legend-cell low"></div>
+                                        <div class="legend-cell medium"></div>
+                                        <div class="legend-cell high"></div>
+                                        <div class="legend-cell very-high"></div>
+                                    </div>
+                                    <span>More</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="top-features">
+                            <h3>Most Used Features</h3>
+                            <div class="feature-list">
+                                <div class="feature-item">
+                                    <div class="feature-info">
+                                        <i class="fas fa-user-edit"></i>
+                                        <div>
+                                            <h4>Employee Profile Updates</h4>
+                                            <p>Users updating personal and professional information</p>
+                                        </div>
+                                    </div>
+                                    <div class="feature-usage">
+                                        <span class="usage-count">2,345</span>
+                                        <span class="usage-label">uses this month</span>
+                                    </div>
+                                </div>
+
+                                <div class="feature-item">
+                                    <div class="feature-info">
+                                        <i class="fas fa-calendar-check"></i>
+                                        <div>
+                                            <h4>Leave Requests</h4>
+                                            <p>Submitting and managing time-off requests</p>
+                                        </div>
+                                    </div>
+                                    <div class="feature-usage">
+                                        <span class="usage-count">1,897</span>
+                                        <span class="usage-label">uses this month</span>
+                                    </div>
+                                </div>
+
+                                <div class="feature-item">
+                                    <div class="feature-info">
+                                        <i class="fas fa-file-alt"></i>
+                                        <div>
+                                            <h4>Payslip Downloads</h4>
+                                            <p>Accessing and downloading monthly payslips</p>
+                                        </div>
+                                    </div>
+                                    <div class="feature-usage">
+                                        <span class="usage-count">1,456</span>
+                                        <span class="usage-label">uses this month</span>
+                                    </div>
+                                </div>
+
+                                <div class="feature-item">
+                                    <div class="feature-info">
+                                        <i class="fas fa-clock"></i>
+                                        <div>
+                                            <h4>Time Tracking</h4>
+                                            <p>Logging work hours and attendance</p>
+                                        </div>
+                                    </div>
+                                    <div class="feature-usage">
+                                        <span class="usage-count">1,234</span>
+                                        <span class="usage-label">uses this month</span>
+                                    </div>
+                                </div>
+
+                                <div class="feature-item">
+                                    <div class="feature-info">
+                                        <i class="fas fa-star"></i>
+                                        <div>
+                                            <h4>Performance Reviews</h4>
+                                            <p>Completing and viewing performance evaluations</p>
+                                        </div>
+                                    </div>
+                                    <div class="feature-usage">
+                                        <span class="usage-count">892</span>
+                                        <span class="usage-label">uses this month</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="trends" style="display: none;">
+                    <div class="trends-insights">
+                        <div class="trends-header">
+                            <h3>Trends & Insights</h3>
+                            <div class="trend-period">
+                                <select id="trendPeriod">
+                                    <option value="7d">Last 7 days</option>
+                                    <option value="30d" selected>Last 30 days</option>
+                                    <option value="90d">Last 90 days</option>
+                                    <option value="1y">Last year</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="insight-cards">
+                            <div class="insight-card positive">
+                                <div class="insight-icon">
+                                    <i class="fas fa-arrow-up"></i>
+                                </div>
+                                <div class="insight-content">
+                                    <h4>User Engagement Up</h4>
+                                    <p>Daily active users increased by 15% compared to last month</p>
+                                    <div class="insight-details">
+                                        <span>Peak usage: Tuesday 2-4 PM</span>
+                                        <span>Most popular module: Employee Management</span>
+                                    </div>
+                                </div>
+                                <div class="insight-trend">
+                                    <span class="trend-value">+15%</span>
+                                </div>
+                            </div>
+
+                            <div class="insight-card neutral">
+                                <div class="insight-icon">
+                                    <i class="fas fa-equals"></i>
+                                </div>
+                                <div class="insight-content">
+                                    <h4>Performance Stable</h4>
+                                    <p>System response times remain consistent with minimal variance</p>
+                                    <div class="insight-details">
+                                        <span>Average response: 1.2s</span>
+                                        <span>99.8% uptime maintained</span>
+                                    </div>
+                                </div>
+                                <div class="insight-trend">
+                                    <span class="trend-value">±0%</span>
+                                </div>
+                            </div>
+
+                            <div class="insight-card warning">
+                                <div class="insight-icon">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                <div class="insight-content">
+                                    <h4>Storage Growth</h4>
+                                    <p>Data storage usage growing faster than expected</p>
+                                    <div class="insight-details">
+                                        <span>Current usage: 2.4TB (85%)</span>
+                                        <span>Projected full: 45 days</span>
+                                    </div>
+                                </div>
+                                <div class="insight-trend">
+                                    <span class="trend-value">+8.5%</span>
+                                </div>
+                            </div>
+
+                            <div class="insight-card negative">
+                                <div class="insight-icon">
+                                    <i class="fas fa-arrow-down"></i>
+                                </div>
+                                <div class="insight-content">
+                                    <h4>Feature Adoption Slow</h4>
+                                    <p>New performance review features have low adoption rates</p>
+                                    <div class="insight-details">
+                                        <span>Usage rate: 23%</span>
+                                        <span>Training sessions needed</span>
+                                    </div>
+                                </div>
+                                <div class="insight-trend">
+                                    <span class="trend-value">-12%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="predictive-analytics">
+                            <h3>Predictive Analytics</h3>
+                            <div class="prediction-grid">
+                                <div class="prediction-card">
+                                    <h4>System Load Forecast</h4>
+                                    <div class="prediction-chart">
+                                        <div class="prediction-line">
+                                            <div class="prediction-point current" style="left: 0%; top: 60%"></div>
+                                            <div class="prediction-point" style="left: 20%; top: 55%"></div>
+                                            <div class="prediction-point" style="left: 40%; top: 50%"></div>
+                                            <div class="prediction-point" style="left: 60%; top: 45%"></div>
+                                            <div class="prediction-point forecast" style="left: 80%; top: 40%"></div>
+                                            <div class="prediction-point forecast" style="left: 100%; top: 35%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="prediction-summary">
+                                        <p>System load expected to decrease by 15% over next 30 days</p>
+                                        <span class="confidence">Confidence: 78%</span>
+                                    </div>
+                                </div>
+
+                                <div class="prediction-card">
+                                    <h4>Storage Requirements</h4>
+                                    <div class="prediction-chart">
+                                        <div class="prediction-bars">
+                                            <div class="prediction-bar current" style="height: 85%"></div>
+                                            <div class="prediction-bar" style="height: 88%"></div>
+                                            <div class="prediction-bar" style="height: 92%"></div>
+                                            <div class="prediction-bar forecast" style="height: 95%"></div>
+                                            <div class="prediction-bar forecast" style="height: 98%"></div>
+                                            <div class="prediction-bar forecast critical" style="height: 100%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="prediction-summary">
+                                        <p>Storage capacity will reach 100% in approximately 45 days</p>
+                                        <span class="confidence">Confidence: 92%</span>
+                                    </div>
+                                </div>
+
+                                <div class="prediction-card">
+                                    <h4>User Growth</h4>
+                                    <div class="prediction-chart">
+                                        <div class="prediction-line">
+                                            <div class="prediction-point current" style="left: 0%; top: 80%"></div>
+                                            <div class="prediction-point" style="left: 20%; top: 75%"></div>
+                                            <div class="prediction-point" style="left: 40%; top: 70%"></div>
+                                            <div class="prediction-point" style="left: 60%; top: 65%"></div>
+                                            <div class="prediction-point forecast" style="left: 80%; top: 60%"></div>
+                                            <div class="prediction-point forecast" style="left: 100%; top: 55%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="prediction-summary">
+                                        <p>Daily active users projected to grow by 25% over next quarter</p>
+                                        <span class="confidence">Confidence: 85%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="actionable-insights">
+                            <h3>Actionable Insights</h3>
+                            <div class="insights-list">
+                                <div class="insight-action high-priority">
+                                    <div class="action-priority">High Priority</div>
+                                    <div class="action-content">
+                                        <h4>Expand Storage Capacity</h4>
+                                        <p>Based on current growth trends, additional storage will be needed within 45 days to prevent service disruption.</p>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-primary" onclick="planStorageExpansion()">
+                                                <i class="fas fa-plus"></i> Plan Expansion
+                                            </button>
+                                            <button class="btn btn-outline" onclick="analyzeStorageUsage()">
+                                                <i class="fas fa-chart-pie"></i> Analyze Usage
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="insight-action medium-priority">
+                                    <div class="action-priority">Medium Priority</div>
+                                    <div class="action-content">
+                                        <h4>Feature Training Initiative</h4>
+                                        <p>Low adoption rates for new features suggest need for user training and better onboarding.</p>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-primary" onclick="scheduleTraining()">
+                                                <i class="fas fa-chalkboard-teacher"></i> Schedule Training
+                                            </button>
+                                            <button class="btn btn-outline" onclick="createTutorials()">
+                                                <i class="fas fa-video"></i> Create Tutorials
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="insight-action low-priority">
+                                    <div class="action-priority">Low Priority</div>
+                                    <div class="action-content">
+                                        <h4>Optimize Peak Hours</h4>
+                                        <p>Consider implementing load balancing during peak usage times (Tuesday 2-4 PM) for better performance.</p>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-primary" onclick="implementLoadBalancing()">
+                                                <i class="fas fa-balance-scale"></i> Implement
+                                            </button>
+                                            <button class="btn btn-outline" onclick="monitorPeakUsage()">
+                                                <i class="fas fa-chart-line"></i> Monitor Usage
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

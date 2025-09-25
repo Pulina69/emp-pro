@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recruitment & Onboarding - Employee Management System</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-users"></i>
+                    <h1>EMS Pro</h1>
+                </div>
+                <div class="user-info">
+                    <span>Welcome, Admin</span>
+                    <a class="logout-btn" href="../index.html" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="sidebar"> 
+            <ul class="nav-menu">
+                <li class="nav-item active"><a href="../dashboard/hr_dashboard.html"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+                <li class="nav-item"><a href="../employee/employee.html"><i class="fas fa-users"></i><span>Employees</span></a></li>
+                <li class="nav-item"><a href="../attendance/attendance.html"><i class="fas fa-clock"></i><span>Attendance</span></a></li>
+                <li class="nav-item"><a href="../recruitment/recruitment.html"><i class="fas fa-user-plus"></i><span>Recruitment</span></a></li>
+                <li class="nav-item"><a href="../attendance/daily-attendance.html"><i class="fas fa-calendar-alt"></i><span>Daily Attendance</span></a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Recruitment & Onboarding Module -->
+            <div class="module active">
+                <div class="module-header">
+                    <h2><i class="fas fa-user-plus"></i> Recruitment & Onboarding</h2>
+                
+                </div>
+
+                <div class="recruitment-tabs">
+                    <button class="tab-btn active">Job Postings</button>
+                    <button class="tab-btn">Applications</button>
+                    <button class="tab-btn">Interviews</button>
+                    <button class="tab-btn">Onboarding</button>
+                </div>
+
+                <div id="jobs" class="tab-content active">
+                    <div class="job-postings" id="jobPostings">
+                        <!-- Jobs will be loaded here by JS -->
+                    </div>
+                </div>
+
+                <div id="applications" class="tab-content">
+                    <div class="application-tracking">
+                        <h3>Application Tracking</h3>
+                        <div id="applicationList">
+                            <!-- Applications will be loaded here by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <div id="interviews" class="tab-content">
+                    <div class="interview-schedule">
+                        <h3>Interview Schedule</h3>
+                        <div id="interviewList">
+                            <!-- Interviews will be loaded here by JS -->
+                        </div>
+                    </div>
+                </div>
+                        <!-- Toast / message container -->
+                        <div id="toast" style="position:fixed;bottom:20px;right:20px;min-width:220px;padding:12px 18px;background:#222;color:#fff;border-radius:6px;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,.25);opacity:0;pointer-events:none;transform:translateY(10px);transition:all .3s ease;z-index:1000"></div>
+        <script>
+// Tab switching
+document.querySelectorAll('.recruitment-tabs .tab-btn').forEach((btn, idx) => {
+    btn.addEventListener('click', function() {
+        document.querySelectorAll('.recruitment-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.tab-content').forEach((tab, i) => {
+            tab.classList.toggle('active', i === idx);
+        });
+    });
+});
+
+// Fetch and render jobs
+async function loadJobs() {
+    const container = document.getElementById('jobPostings');
+    container.innerHTML = '<div>Loading...</div>';
+    try {
+        const res = await fetch('/api/jobs');
+        if (!res.ok) throw new Error('Failed to load jobs');
+        const jobs = await res.json();
+        if (!Array.isArray(jobs) || jobs.length === 0) {
+            container.innerHTML = '<div>No jobs found.</div>';
+            return;
+        }
+        container.innerHTML = jobs.map(job => `
+            <div class="job-card">
+                <div class="job-info">
+                    <h3>${job.title}</h3>
+                    <p>Department: ${job.department ? job.department.name : ''}</p>
+                    <p>Description: ${job.description || ''}</p>
+                </div>
+            </div>
+        `).join('');
+    } catch (e) {
+        container.innerHTML = '<div style="color:red">Error loading jobs</div>';
+        console.error(e);
+    }
+}
+
+// Fetch and render applications
+async function loadApplications() {
+    const container = document.getElementById('applicationList');
+    container.innerHTML = '<div>Loading...</div>';
+    try {
+        const res = await fetch('/api/applications');
+        if (!res.ok) throw new Error('Failed to load applications');
+        const apps = await res.json();
+        if (!Array.isArray(apps) || apps.length === 0) {
+            container.innerHTML = '<div>No applications found.</div>';
+            return;
+        }
+        container.innerHTML = apps.map(app => `
+            <div class="application-item">
+                <div class="applicant-info">
+                    <h4>${app.candidateName}</h4>
+                    <p>Applied for: ${app.job ? app.job.title : ''}</p>
+                    <p>Email: ${app.candidateEmail}</p>
+                    <p>Status: ${app.status || ''}</p>
+                </div>
+                <div class="application-actions">
+                    <button class="btn btn-primary" onclick="viewResume('${app.id}')">View Resume</button>
+                    <button class="btn btn-secondary" onclick="scheduleInterview('${app.id}')">Schedule Interview</button>
+                    <button class="btn btn-success" onclick="shortlistApplication('${app.id}')">Shortlist</button>
+                    <button class="btn btn-danger" onclick="rejectApplication('${app.id}')">Reject</button>
+                </div>
+            </div>
+        `).join('');
+    } catch (e) {
+        container.innerHTML = '<div style="color:red">Error loading applications</div>';
+        console.error(e);
+    }
+}
+
+// Fetch and render interviews
+async function loadInterviews() {
+    const container = document.getElementById('interviewList');
+    container.innerHTML = '<div>Loading...</div>';
+    try {
+        const res = await fetch('/api/interviews');
+        if (!res.ok) throw new Error('Failed to load interviews');
+        const interviews = await res.json();
+        if (!Array.isArray(interviews) || interviews.length === 0) {
+            container.innerHTML = '<div>No interviews found.</div>';
+            return;
+        }
+        container.innerHTML = interviews.map(inv => {
+            const app = inv.application || {};
+            const interviewer = inv.interviewer || {};
+            const date = inv.interviewDate ? new Date(inv.interviewDate).toLocaleDateString() : '-';
+            const time = inv.interviewDate ? new Date(inv.interviewDate).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) : '-';
+            return `
+                <div class="interview-item">
+                    <div class="interview-info">
+                        <h4>${app.candidateName || ''}</h4>
+                        <p>Position: ${app.job ? app.job.title : ''}</p>
+                        <p>Date: ${date}</p>
+                        <p>Time: ${time}</p>
+                        <p>Interviewer: ${interviewer.firstName || ''} ${interviewer.lastName || ''}</p>
+                        ${inv.feedback ? `<p><strong>Result:</strong> ${inv.feedback}</p>` : ''}
+                    </div>
+                    <div class="interview-actions">
+                        <button class="btn btn-primary" onclick="updateResult('${inv.id}')">Update Result</button>
+                        <button class="btn btn-secondary" onclick="rescheduleInterview('${inv.id}')">Reschedule</button>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    } catch (e) {
+        container.innerHTML = '<div style="color:red">Error loading interviews</div>';
+        console.error(e);
+    }
+}
+
+
+// Action button handlers (real backend functions)
+
+async function shortlistApplication(appId) {
+    try {
+        const res = await fetch(`/api/applications/${appId}/shortlist`, { method: 'POST' });
+        if (!res.ok) throw new Error('Failed to shortlist');
+    showToast('Application shortlisted');
+        loadApplications();
+    } catch (e) {
+        alert('Error shortlisting application');
+    }
+}
+
+async function rejectApplication(appId) {
+    if (!confirm('Reject this application?')) return;
+    try {
+        const res = await fetch(`/api/applications/${appId}/reject`, { method: 'POST' });
+        if (!res.ok) throw new Error('Failed to reject');
+    showToast('Application rejected');
+        loadApplications();
+    } catch (e) {
+        alert('Error rejecting application');
+    }
+}
+
+async function scheduleInterview(appId) {
+    const date = prompt('Enter interview date (YYYY-MM-DD):');
+    const time = prompt('Enter interview time (HH:MM, 24h):');
+    if (!date || !time) return;
+    try {
+        const res = await fetch(`/api/interviews/schedule`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ applicationId: appId, interviewDate: `${date}T${time}:00` })
+        });
+        if (!res.ok) throw new Error('Failed to schedule interview');
+    showToast('Interview scheduled');
+        loadInterviews();
+    } catch (e) {
+        alert('Error scheduling interview');
+    }
+}
+
+async function rescheduleInterview(invId) {
+    const date = prompt('Enter new interview date (YYYY-MM-DD):');
+    const time = prompt('Enter new interview time (HH:MM, 24h):');
+    if (!date || !time) return;
+    try {
+        const res = await fetch(`/api/interviews/${invId}/reschedule`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ interviewDate: `${date}T${time}:00` })
+        });
+        if (!res.ok) throw new Error('Failed to reschedule');
+    showToast('Interview rescheduled');
+        loadInterviews();
+    } catch (e) {
+        alert('Error rescheduling interview');
+    }
+}
+
+async function updateResult(invId) {
+    const result = prompt('Enter interview result (e.g., Passed/Failed):');
+    if (!result) return;
+    try {
+        const res = await fetch(`/api/interviews/${invId}/result`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ result })
+        });
+        if (!res.ok) throw new Error('Failed to update result');
+        showToast('Interview result updated');
+        // Optimistic UI update: only reload that interview row
+        refreshSingleInterview(invId);
+    } catch (e) {
+        alert('Error updating result');
+    }
+}
+
+function viewResume(appId) {
+    showToast('View resume not implemented');
+}
+
+// Toast helper
+let toastTimer;
+function showToast(msg, type='info') {
+    const el = document.getElementById('toast');
+    el.style.background = type === 'error' ? '#c0392b' : (type === 'success' ? '#2d8659' : '#222');
+    el.textContent = msg;
+    el.style.opacity = '1';
+    el.style.transform = 'translateY(0)';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.style.opacity='0'; el.style.transform='translateY(10px)'; }, 2500);
+}
+
+// Refresh a single interview row after updating result without reloading all
+async function refreshSingleInterview(id) {
+    try {
+        const res = await fetch('/api/interviews');
+        if(!res.ok) throw new Error();
+        const list = await res.json();
+        const match = list.find(i => String(i.id) === String(id));
+        if(!match) { loadInterviews(); return; }
+        const container = document.getElementById('interviewList');
+        const nodes = container.querySelectorAll('.interview-item');
+        // Fallback: reload all if counts mismatch
+        if(nodes.length !== list.length) { loadInterviews(); return; }
+        // Just rebuild everything (still lighter than alerts) to keep order consistent
+        loadInterviews();
+    } catch(e){
+        loadInterviews();
+    }
+}
+
+// Initial load
+document.addEventListener('DOMContentLoaded', function() {
+    loadJobs();
+    loadApplications();
+    loadInterviews();
+});
+</script>
+
+                <div id="onboarding" class="tab-content">
+                    <div class="onboarding-checklist">
+                        <h3>Onboarding Checklist</h3>
+                        <div class="checklist-item">
+                            <h4>New Hire: disanayaka</h4>
+                            <div class="checklist">
+                                <label><input type="checkbox" checked> Send welcome email</label>
+                                <label><input type="checkbox" checked> Prepare workspace</label>
+                                <label><input type="checkbox"> IT setup (laptop, accounts)</label>
+                                <label><input type="checkbox"> HR orientation</label>
+                                <label><input type="checkbox"> Department introduction</label>
+                                <label><input type="checkbox"> Assign mentor</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

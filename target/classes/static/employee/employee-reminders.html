@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Reminders - Employee Management System</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-users"></i>
+                    <h1>EMS Pro</h1>
+                </div>
+                <div class="user-info">
+                    <span>Welcome, Admin</span>
+                    <a class="logout-btn" href="../index.html" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
+                </div>
+            </div>
+        </header>
+
+          <nav class="sidebar">
+            <ul class="nav-menu">
+                <li class="nav-item active"><a href="../dashboard/employee_dashboard.html"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+                <li class="nav-item"><a href="../employee/employee-profile.html"><i class="fas fa-user"></i><span>My Profile</span></a></li>
+                <li class="nav-item"><a href="../employee/employee-reminders.html"><i class="fas fa-bell"></i><span>My Reminders</span></a></li>
+                <li class="nav-item"><a href="../attendance/leave-management.html"><i class="fas fa-calendar-alt"></i><span>My Leave</span></a></li>
+                <li class="nav-item"><a href="../performance/performance.html"><i class="fas fa-chart-line"></i><span>My Performance</span></a></li>
+            </ul>
+        </nav>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="module active">
+                <div class="module-header">
+                    <h2><i class="fas fa-bell"></i> Employee Reminders</h2>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Add Reminder
+                        </button>
+                    </div>
+                </div>
+
+                <div class="reminders-tabs">
+                    <button class="tab-btn active">Upcoming</button>
+                    <button class="tab-btn">Birthdays</button>
+                    <button class="tab-btn">Contracts</button>
+                    <button class="tab-btn">Probation</button>
+                </div>
+
+                <div class="tab-content" id="upcoming">
+                    <div class="reminders-list">
+                        <div class="reminder-card urgent">
+                            <div class="reminder-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="reminder-info">
+                                <h4>Contract Expiring Soon</h4>
+                                <p>Michael Johnson's contract expires in 3 days</p>
+                                <span class="reminder-date">Due: Aug 4, 2025</span>
+                            </div>
+                            <div class="reminder-actions">
+                                <button class="btn btn-sm btn-primary">View Employee</button>
+                                <button class="btn btn-sm btn-outline">Snooze</button>
+                            </div>
+                        </div>
+
+                        <div class="reminder-card warning">
+                            <div class="reminder-icon">
+                                <i class="fas fa-birthday-cake"></i>
+                            </div>
+                            <div class="reminder-info">
+                                <h4>Birthday Today</h4>
+                                <p>Sarah Wilson is celebrating her birthday today</p>
+                                <span class="reminder-date">Today</span>
+                            </div>
+                            <div class="reminder-actions">
+                                <button class="btn btn-sm btn-primary">Send Wishes</button>
+                                <button class="btn btn-sm btn-outline">Mark Done</button>
+                            </div>
+                        </div>
+
+                        <div class="reminder-card info">
+                            <div class="reminder-icon">
+                                <i class="fas fa-user-clock"></i>
+                            </div>
+                            <div class="reminder-info">
+                                <h4>Probation Review Due</h4>
+                                <p>Alex Chen's probation review is due next week</p>
+                                <span class="reminder-date">Due: Aug 8, 2025</span>
+                            </div>
+                            <div class="reminder-actions">
+                                <button class="btn btn-sm btn-primary">Schedule Review</button>
+                                <button class="btn btn-sm btn-outline">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="birthdays" style="display: none;">
+                    <div class="calendar-view">
+                        <div class="calendar-header">
+                            <button class="btn btn-sm">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <h3>August 2025</h3>
+                            <button class="btn btn-sm">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                        <div class="birthday-list">
+                            <div class="birthday-item today">
+                                <div class="birthday-date">Aug 1</div>
+                                <div class="birthday-info">
+                                    <strong>Sarah Wilson</strong>
+                                    <span>Marketing Manager</span>
+                                </div>
+                                <button class="btn btn-sm btn-primary">Send Wishes</button>
+                            </div>
+                            <div class="birthday-item">
+                                <div class="birthday-date">Aug 5</div>
+                                <div class="birthday-info">
+                                    <strong>David Brown</strong>
+                                    <span>HR Specialist</span>
+                                </div>
+                                <button class="btn btn-sm btn-outline">Set Reminder</button>
+                            </div>
+                            <div class="birthday-item">
+                                <div class="birthday-date">Aug 12</div>
+                                <div class="birthday-info">
+                                    <strong>Emma Davis</strong>
+                                    <span>Software Developer</span>
+                                </div>
+                                <button class="btn btn-sm btn-outline">Set Reminder</button>
+                            </div>
+                            <div class="birthday-item">
+                                <div class="birthday-date">Aug 20</div>
+                                <div class="birthday-info">
+                                    <strong>Robert Taylor</strong>
+                                    <span>Finance Manager</span>
+                                </div>
+                                <button class="btn btn-sm btn-outline">Set Reminder</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="contracts" style="display: none;">
+                    <div class="contracts-list">
+                        <div class="contract-item critical">
+                            <div class="contract-info">
+                                <h4>Michael Johnson</h4>
+                                <p>Senior Developer</p>
+                                <span class="contract-type">Fixed Term Contract</span>
+                            </div>
+                            <div class="contract-dates">
+                                <div class="date-item">
+                                    <label>Start Date</label>
+                                    <span>Aug 4, 2023</span>
+                                </div>
+                                <div class="date-item">
+                                    <label>End Date</label>
+                                    <span class="critical">Aug 4, 2025</span>
+                                </div>
+                                <div class="date-item">
+                                    <label>Days Left</label>
+                                    <span class="critical">3 days</span>
+                                </div>
+                            </div>
+                            <div class="contract-actions">
+                                <button class="btn btn-sm btn-danger">Renew Contract</button>
+                                <button class="btn btn-sm btn-outline">View Details</button>
+                            </div>
+                        </div>
+
+                        <div class="contract-item warning">
+                            <div class="contract-info">
+                                <h4>Lisa Anderson</h4>
+                                <p>Project Manager</p>
+                                <span class="contract-type">Temporary Contract</span>
+                            </div>
+                            <div class="contract-dates">
+                                <div class="date-item">
+                                    <label>Start Date</label>
+                                    <span>Feb 1, 2025</span>
+                                </div>
+                                <div class="date-item">
+                                    <label>End Date</label>
+                                    <span class="warning">Sep 15, 2025</span>
+                                </div>
+                                <div class="date-item">
+                                    <label>Days Left</label>
+                                    <span>45 days</span>
+                                </div>
+                            </div>
+                            <div class="contract-actions">
+                                <button class="btn btn-sm btn-primary">Extend Contract</button>
+                                <button class="btn btn-sm btn-outline">Contact Employee</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="probation" style="display: none;">
+                    <div class="probation-list">
+                        <div class="probation-item">
+                            <div class="probation-info">
+                                <h4>Alex Chen</h4>
+                                <p>Junior Developer</p>
+                                <div class="probation-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 80%"></div>
+                                    </div>
+                                    <span>80% Complete</span>
+                                </div>
+                            </div>
+                            <div class="probation-dates">
+                                <div class="date-item">
+                                    <label>Start Date</label>
+                                    <span>May 1, 2025</span>
+                                </div>
+                                <div class="date-item">
+                                    <label>Review Date</label>
+                                    <span class="warning">Aug 8, 2025</span>
+                                </div>
+                                <div class="date-item">
+                                    <label>End Date</label>
+                                    <span>Nov 1, 2025</span>
+                                </div>
+                            </div>
+                            <div class="probation-actions">
+                                <button class="btn btn-sm btn-primary">Schedule Review</button>
+                                <button class="btn btn-sm btn-outline">View Progress</button>
+                            </div>
+                        </div>
+
+                        <div class="probation-item">
+                            <div class="probation-info">
+                                <h4>Maria Garcia</h4>
+                                <p>Marketing Assistant</p>
+                                <div class="probation-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 60%"></div>
+                                    </div>
+                                    <span>60% Complete</span>
+                                </div>
+                            </div>
+                            <div class="probation-dates">
+                                <div class="date-item">
+                                    <label>Start Date</label>
+                                    <span>Jun 15, 2025</span>
+                                </div>
+                                <div class="date-item">
+                                    <label>Review Date</label>
+                                    <span>Sep 15, 2025</span>
+                                </div>
+                                <div class="date-item">
+                                    <label>End Date</label>
+                                    <span>Dec 15, 2025</span>
+                                </div>
+                            </div>
+                            <div class="probation-actions">
+                                <button class="btn btn-sm btn-outline">Monitor Progress</button>
+                                <button class="btn btn-sm btn-outline">Send Feedback</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Dashboard - Employee Management System</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-users"></i>
+                    <h1>EMS Pro</h1>
+                </div>
+                <div class="user-info">
+                    <span>Welcome, Finance Team</span>
+                    <a class="logout-btn" href="../index.html" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
+                </div>
+            </div>
+        </header>
+
+        <nav class="sidebar">
+            <ul class="nav-menu">
+                <li class="nav-item active"><a href="finance_dashboard.html"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+                <li class="nav-item"><a href="../payroll/payroll.html"><i class="fas fa-money-bill-wave"></i><span>Payroll</span></a></li>
+                <li class="nav-item"><a href="../payroll/salary-calculation.html"><i class="fas fa-calculator"></i><span>Salary Calculation</span></a></li>
+                <li class="nav-item"><a href="../payroll/payslip-generation.html"><i class="fas fa-receipt"></i><span>Payslip Generation</span></a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <div class="module active">
+                <div class="module-header">
+                    <h2><i class="fas fa-tachometer-alt"></i> Finance Dashboard</h2>
+                    <p>Overview of payroll and financial data</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-money-check-alt"></i></div>
+                        <div class="stat-info"><h3>Total Payroll (Month)</h3><p class="stat-number">$150,000</p></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+                        <div class="stat-info"><h3>Payslips Generated</h3><p class="stat-number">247</p></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-calculator"></i></div>
+                        <div class="stat-info"><h3>Pending Calculations</h3><p class="stat-number">15</p></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-chart-pie"></i></div>
+                        <div class="stat-info"><h3>Department Costs (IT)</h3><p class="stat-number">$45,000</p></div>
+                    </div>
+                </div>
+                <div class="dashboard-widgets">
+                    <div class="widget">
+                        <h3>Payroll Status</h3>
+                        <ul class="activity-list">
+                            <li><i class="fas fa-check-circle text-success"></i> July payroll processed.</li>
+                            <li><i class="fas fa-spinner text-warning"></i> August payroll pending.</li>
+                        </ul>
+                    </div>
+                    <div class="widget">
+                        <h3>Salary Component Overview</h3>
+                        <ul class="reminder-list">
+                            <li><i class="fas fa-hand-holding-usd"></i> Basic Salary: 60%</li>
+                            <li><i class="fas fa-home"></i> HRA: 20%</li>
+                            <li><i class="fas fa-car"></i> Allowances: 10%</li>
+                            <li><i class="fas fa-file-medical"></i> Deductions: 10%</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

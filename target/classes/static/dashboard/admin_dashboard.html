@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="../styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="admin-dashboard">
+    <header class="dashboard-header">
+        <h1>Admin Dashboard</h1>
+        <a href="../index.html" class="logout-btn">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+    </header>
+
+    <div class="main-content admin-dashboard">
+        <div class="chart-container">
+            <div class="chart-widget">
+                <h3>Employee Distribution</h3>
+                <canvas id="employeeDistributionChart" height="180"></canvas>
+                <ul id="employeeDistributionLegend" class="chart-legend"></ul>
+            </div>
+            <div class="chart-widget">
+                <h3>Recruitment Pipeline</h3>
+                <canvas id="recruitmentPipelineChart" height="180"></canvas>
+                <ul id="recruitmentPipelineLegend" class="chart-legend"></ul>
+            </div>
+            <div class="chart-widget">
+                <h3>Leave Overview</h3>
+                <canvas id="leaveOverviewChart" height="180"></canvas>
+                <ul id="leaveOverviewLegend" class="chart-legend"></ul>
+            </div>
+            <div class="chart-widget">
+                <h3>Performance Ratings</h3>
+                <canvas id="performanceRatingsChart" height="180"></canvas>
+                <ul id="performanceRatingsLegend" class="chart-legend"></ul>
+            </div>
+        </div>
+    </div>
+<script>
+(async function(){
+    try {
+        const res = await fetch('/api/dashboard/admin-chart-data');
+        if(!res.ok) throw new Error('Failed to load chart data');
+        const data = await res.json();
+
+        const palette = ['#1f77b4','#d62728','#2ca02c','#ffbf00','#9467bd','#ff7f0e','#17becf','#8c564b'];
+
+        function buildChart(canvasId, legendId, map, type='doughnut') {
+            const labels = Object.keys(map);
+            const values = Object.values(map);
+            const colors = palette.slice(0, labels.length);
+            const ctx = document.getElementById(canvasId).getContext('2d');
+            new Chart(ctx, { type, data: { labels, datasets:[{ data: values, backgroundColor: colors }]}, options:{ responsive:true, plugins:{ legend:{ display:false }}}});
+            const ul = document.getElementById(legendId);
+            ul.innerHTML = labels.map((l,i)=>`<li><span class="legend-color" style="background-color: ${colors[i]}"></span>${l} (${values[i]})</li>`).join('');
+        }
+
+        buildChart('employeeDistributionChart','employeeDistributionLegend', data.employeeDistribution);
+        buildChart('recruitmentPipelineChart','recruitmentPipelineLegend', data.recruitmentPipeline, 'doughnut');
+        buildChart('leaveOverviewChart','leaveOverviewLegend', data.leaveOverview, 'pie');
+        buildChart('performanceRatingsChart','performanceRatingsLegend', data.performanceRatings, 'doughnut');
+    } catch(e){
+        console.error(e);
+    }
+})();
+</script>
+</body>
+</html>

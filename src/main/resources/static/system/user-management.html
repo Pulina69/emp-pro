@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management - Employee Management System</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-users"></i>
+                    <h1>EMS Pro</h1>
+                </div>
+                <div class="user-info">
+                    <span>Welcome, Admin</span>
+                    <a class="logout-btn" href="../index.html" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="sidebar">
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="../dashboard/it_dashboard.html"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+                <li class="nav-item"><a href="system.html"><i class="fas fa-cog"></i><span>System</span></a></li>
+                <li class="nav-item"><a href="user-management.html"><i class="fas fa-users-cog"></i><span>User Management</span></a></li>
+                <li class="nav-item"><a href="data-backup.html"><i class="fas fa-database"></i><span>Data Backup</span></a></li>
+                <li class="nav-item"><a href="system-analytics.html"><i class="fas fa-chart-pie"></i><span>Analytics</span></a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="module active">
+                <div class="module-header">
+                    <h2><i class="fas fa-users-cog"></i> User Management</h2>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button class="btn btn-primary">
+                            <i class="fas fa-user-plus"></i> Add User
+                        </button>
+                        <button class="btn btn-success">
+                            <i class="fas fa-download"></i> Export Users
+                        </button>
+                        <button class="btn btn-warning">
+                            <i class="fas fa-upload"></i> Import Users
+                        </button>
+                    </div>
+                </div>
+
+                <div class="user-tabs">
+                    <button class="tab-btn active" onclick="showUserTab('active-users')">Active Users</button>
+                    <button class="tab-btn" onclick="showUserTab('roles')">Roles & Permissions</button>
+                    <button class="tab-btn" onclick="showUserTab('audit-log')">Audit Log</button>
+                    <button class="tab-btn" onclick="showUserTab('security')">Security Settings</button>
+                </div>
+
+                <div class="tab-content" id="active-users">
+                    <div class="user-controls">
+                        <div class="search-filter">
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" placeholder="Search users..." id="userSearch">
+                            </div>
+                            <div class="filter-dropdown">
+                                <select id="roleFilter">
+                                    <option value="">All Roles</option>
+                                    <option value="admin">Administrator</option>
+                                    <option value="hr">HR Manager</option>
+                                    <option value="manager">Department Manager</option>
+                                    <option value="employee">Employee</option>
+                                    <option value="viewer">Viewer</option>
+                                </select>
+                            </div>
+                            <div class="filter-dropdown">
+                                <select id="statusFilter">
+                                    <option value="">All Statuses</option>
+                                    <option value="active">Active</option>
+                                    <option value="inactive">Inactive</option>
+                                    <option value="locked">Locked</option>
+                                    <option value="pending">Pending</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="bulk-actions">
+                            <button class="btn btn-outline" onclick="selectAll()">
+                                <i class="fas fa-check-square"></i> Select All
+                            </button>
+                            <button class="btn btn-warning" onclick="bulkDeactivate()">
+                                <i class="fas fa-user-times"></i> Deactivate Selected
+                            </button>
+                            <button class="btn btn-danger" onclick="bulkDelete()">
+                                <i class="fas fa-trash"></i> Delete Selected
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="users-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th><input type="checkbox" id="selectAll"></th>
+                                    <th>User</th>
+                                    <th>Role</th>
+                                    <th>Department</th>
+                                    <th>Status</th>
+                                    <th>Last Login</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><input type="checkbox" class="user-checkbox" data-id="USR001"></td>
+                                    <td>
+                                        <div class="user-info">
+                                            <img src="https://via.placeholder.com/40" alt="Avatar">
+                                            <div>
+                                                <strong>John Smith</strong>
+                                                <span>john.smith@company.com</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><span class="role-badge admin">Administrator</span></td>
+                                    <td>IT Department</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td>Aug 1, 2025 2:30 PM</td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn-icon" onclick="editUser('USR001')" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn-icon" onclick="resetPassword('USR001')" title="Reset Password">
+                                                <i class="fas fa-key"></i>
+                                            </button>
+                                            <button class="btn-icon" onclick="viewActivity('USR001')" title="View Activity">
+                                                <i class="fas fa-history"></i>
+                                            </button>
+                                            <button class="btn-icon danger" onclick="deactivateUser('USR001')" title="Deactivate">
+                                                <i class="fas fa-user-times"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><input type="checkbox" class="user-checkbox" data-id="USR002"></td>
+                                    <td>
+                                        <div class="user-info">
+                                            <img src="https://via.placeholder.com/40" alt="Avatar">
+                                            <div>
+                                                <strong>Sarah Johnson</strong>
+                                                <span>sarah.johnson@company.com</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><span class="role-badge hr">HR Manager</span></td>
+                                    <td>Human Resources</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td>Aug 1, 2025 1:15 PM</td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn-icon" onclick="editUser('USR002')" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn-icon" onclick="resetPassword('USR002')" title="Reset Password">
+                                                <i class="fas fa-key"></i>
+                                            </button>
+                                            <button class="btn-icon" onclick="viewActivity('USR002')" title="View Activity">
+                                                <i class="fas fa-history"></i>
+                                            </button>
+                                            <button class="btn-icon danger" onclick="deactivateUser('USR002')" title="Deactivate">
+                                                <i class="fas fa-user-times"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><input type="checkbox" class="user-checkbox" data-id="USR003"></td>
+                                    <td>
+                                        <div class="user-info">
+                                            <img src="https://via.placeholder.com/40" alt="Avatar">
+                                            <div>
+                                                <strong>Robert Taylor</strong>
+                                                <span>robert.taylor@company.com</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><span class="role-badge manager">Manager</span></td>
+                                    <td>Finance</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td>Jul 31, 2025 5:45 PM</td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn-icon" onclick="editUser('USR003')" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn-icon" onclick="resetPassword('USR003')" title="Reset Password">
+                                                <i class="fas fa-key"></i>
+                                            </button>
+                                            <button class="btn-icon" onclick="viewActivity('USR003')" title="View Activity">
+                                                <i class="fas fa-history"></i>
+                                            </button>
+                                            <button class="btn-icon danger" onclick="deactivateUser('USR003')" title="Deactivate">
+                                                <i class="fas fa-user-times"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><input type="checkbox" class="user-checkbox" data-id="USR004"></td>
+                                    <td>
+                                        <div class="user-info">
+                                            <img src="https://via.placeholder.com/40" alt="Avatar">
+                                            <div>
+                                                <strong>Emily Davis</strong>
+                                                <span>emily.davis@company.com</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><span class="role-badge employee">Employee</span></td>
+                                    <td>Marketing</td>
+                                    <td><span class="status-badge inactive">Inactive</span></td>
+                                    <td>Jul 28, 2025 3:20 PM</td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn-icon" onclick="editUser('USR004')" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn-icon" onclick="resetPassword('USR004')" title="Reset Password">
+                                                <i class="fas fa-key"></i>
+                                            </button>
+                                            <button class="btn-icon success" onclick="activateUser('USR004')" title="Activate">
+                                                <i class="fas fa-user-check"></i>
+                                            </button>
+                                            <button class="btn-icon danger" onclick="deleteUser('USR004')" title="Delete">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><input type="checkbox" class="user-checkbox" data-id="USR005"></td>
+                                    <td>
+                                        <div class="user-info">
+                                            <img src="https://via.placeholder.com/40" alt="Avatar">
+                                            <div>
+                                                <strong>Michael Brown</strong>
+                                                <span>michael.brown@company.com</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><span class="role-badge viewer">Viewer</span></td>
+                                    <td>Operations</td>
+                                    <td><span class="status-badge locked">Locked</span></td>
+                                    <td>Jul 25, 2025 11:30 AM</td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn-icon" onclick="editUser('USR005')" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn-icon" onclick="unlockUser('USR005')" title="Unlock">
+                                                <i class="fas fa-unlock"></i>
+                                            </button>
+                                            <button class="btn-icon" onclick="resetPassword('USR005')" title="Reset Password">
+                                                <i class="fas fa-key"></i>
+                                            </button>
+                                            <button class="btn-icon danger" onclick="deleteUser('USR005')" title="Delete">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="pagination">
+                        <button class="btn btn-outline" onclick="previousPage()">
+                            <i class="fas fa-chevron-left"></i> Previous
+                        </button>
+                        <span class="page-info">Page 1 of 3 (25 users)</span>
+                        <button class="btn btn-outline" onclick="nextPage()">
+                            Next <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="roles" style="display: none;">
+                    <div class="roles-management">
+                        <div class="roles-header">
+                            <h3>Role Management</h3>
+                            <button class="btn btn-primary" onclick="createRole()">
+                                <i class="fas fa-plus"></i> Create Role
+                            </button>
+                        </div>
+
+                        <div class="roles-grid">
+                            <div class="role-card">
+                                <div class="role-header">
+                                    <h4>Administrator</h4>
+                                    <span class="user-count">3 users</span>
+                                </div>
+                                <div class="role-description">
+                                    <p>Full system access with all administrative privileges</p>
+                                </div>
+                                <div class="permissions-preview">
+                                    <div class="permission-item">
+                                        <i class="fas fa-check text-success"></i>
+                                        <span>User Management</span>
+                                    </div>
+                                    <div class="permission-item">
+                                        <i class="fas fa-check text-success"></i>
+                                        <span>System Configuration</span>
+                                    </div>
+                                    <div class="permission-item">
+                                        <i class="fas fa-check text-success"></i>
+                                        <span>All Employee Data</span>
+                                    </div>
+                                    <div class="permission-item">
+                                        <i class="fas fa-check text-success"></i>
+                                        <span>Reports & Analytics</span>
+                                    </div>
+                                </div>
+                                <div class="role-actions">
+                                    <button class="btn btn-outline" onclick="editRole('admin')">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                    <button class="btn btn-primary" onclick="viewUsers('admin')">
+                                        <i class="fas fa-users"></i> View Users
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="role-card">
+                                <div class="role-header">
+                                    <h4>HR Manager</h4>
+                                    <span class="user-count">5 users</span>
+                                </div>
+                                <div class="role-description">
+                                    <p>Human resources management with employee data access</p>
+                                </div>
+                                <div class="permissions-preview">
+                                    <div class="permission-item">
+                                        <i class="fas fa-check text-success"></i>
+                                        <span>Employee Management</span>
+                                    </div>
+                                    <div class="permission-item">
+                                        <i class="fas fa-check text-success"></i>
+                                        <span>Recruitment</span>
+                                    </div>
+                                    <div class="permission-item">
+                                        <i class="fas fa-check text-success"></i>
+                                        <span>Performance Reviews</span>
+                                    </div>
+                                    <div class="permission-item">
+                                        <i class="fas fa-times text-danger"></i>
+                                        <span>System Configuration</span>
+                                    </div>
+                                </div>
+                                <div class="role-actions">
+                                    <button class="btn btn-outline" onclick="editRole('hr')">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                    <button class="btn btn-primary" onclick="viewUsers('hr')">
+                                        <i class="fas fa-users"></i> View Users
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="role-card">
+                                <div class="role-header">
+                                    <h4>Department Manager</h4>
+                                    <span class="user-count">12 users</span>
+                                </div>
+                                <div class="role-description">
+                                    <p>Manage team members and departmental operations</p>
+                                </div>
+                                <div class="permissions-preview">
+                                    <div class="permission-item">
+                                        <i class="fas fa-check text-success"></i>
+                                        <span>Team Management</span>
+                                    </div>
+                                    <div class="permission-item">
+                                        <i class="fas fa-check text-success"></i>
+                                        <span>Attendance Approval</span>
+                                    </div>
+                                    <div class="permission-item">
+                                        <i class="fas fa-check text-success"></i>
+                                        <span>Performance Evaluation</span>
+                                    </div>
+                                    <div class="permission-item">
+                                        <i class="fas fa-times text-danger"></i>
+                                        <span>Payroll Management</span>
+                                    </div>
+                                </div>
+                                <div class="role-actions">
+                                    <button class="btn btn-outline" onclick="editRole('manager')">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                    <button class="btn btn-primary" onclick="viewUsers('manager')">
+                                        <i class="fas fa-users"></i> View Users
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="role-card">
+                                <div class="role-header">
+                                    <h4>Employee</h4>
+                                    <span class="user-count">45 users</span>
+                                </div>
+                                <div class="role-description">
+                                    <p>Standard employee access to personal data and basic features</p>
+                                </div>
+                                <div class="permissions-preview">
+                                    <div class="permission-item">
+                                        <i class="fas fa-check text-success"></i>
+                                        <span>Personal Profile</span>
+                                    </div>
+                                    <div class="permission-item">
+                                        <i class="fas fa-check text-success"></i>
+                                        <span>Leave Requests</span>
+                                    </div>
+                                    <div class="permission-item">
+                                        <i class="fas fa-check text-success"></i>
+                                        <span>Payslip View</span>
+                                    </div>
+                                    <div class="permission-item">
+                                        <i class="fas fa-times text-danger"></i>
+                                        <span>Other Employee Data</span>
+                                    </div>
+                                </div>
+                                <div class="role-actions">
+                                    <button class="btn btn-outline" onclick="editRole('employee')">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                    <button class="btn btn-primary" onclick="viewUsers('employee')">
+                                        <i class="fas fa-users"></i> View Users
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="audit-log" style="display: none;">
+                    <div class="audit-log">
+                        <div class="log-filters">
+                            <div class="filter-row">
+                                <div class="filter-group">
+                                    <label>Date Range:</label>
+                                    <input type="date" id="startDate" value="2025-07-01">
+                                    <input type="date" id="endDate" value="2025-08-01">
+                                </div>
+                                <div class="filter-group">
+                                    <label>Action Type:</label>
+                                    <select id="actionFilter">
+                                        <option value="">All Actions</option>
+                                        <option value="login">Login</option>
+                                        <option value="logout">Logout</option>
+                                        <option value="create">Create</option>
+                                        <option value="update">Update</option>
+                                        <option value="delete">Delete</option>
+                                        <option value="permission">Permission Change</option>
+                                    </select>
+                                </div>
+                                <div class="filter-group">
+                                    <label>User:</label>
+                                    <input type="text" placeholder="Search user..." id="userFilter">
+                                </div>
+                                <button class="btn btn-primary" onclick="filterLogs()">
+                                    <i class="fas fa-filter"></i> Filter
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="log-entries">
+                            <div class="log-entry">
+                                <div class="log-icon login">
+                                    <i class="fas fa-sign-in-alt"></i>
+                                </div>
+                                <div class="log-details">
+                                    <div class="log-action">User Login</div>
+                                    <div class="log-description">John Smith logged into the system</div>
+                                    <div class="log-meta">
+                                        <span>IP: 192.168.1.100</span>
+                                        <span>Browser: Chrome 125.0</span>
+                                        <span>Aug 1, 2025 2:30 PM</span>
+                                    </div>
+                                </div>
+                                <div class="log-status success">Success</div>
+                            </div>
+
+                            <div class="log-entry">
+                                <div class="log-icon update">
+                                    <i class="fas fa-edit"></i>
+                                </div>
+                                <div class="log-details">
+                                    <div class="log-action">User Profile Updated</div>
+                                    <div class="log-description">Sarah Johnson updated employee profile for Maria Garcia</div>
+                                    <div class="log-meta">
+                                        <span>Module: Employee Management</span>
+                                        <span>Record ID: EMP015</span>
+                                        <span>Aug 1, 2025 1:45 PM</span>
+                                    </div>
+                                </div>
+                                <div class="log-status success">Success</div>
+                            </div>
+
+                            <div class="log-entry">
+                                <div class="log-icon permission">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <div class="log-details">
+                                    <div class="log-action">Permission Changed</div>
+                                    <div class="log-description">John Smith granted HR Manager role to Jennifer Liu</div>
+                                    <div class="log-meta">
+                                        <span>Previous Role: Employee</span>
+                                        <span>New Role: HR Manager</span>
+                                        <span>Aug 1, 2025 11:20 AM</span>
+                                    </div>
+                                </div>
+                                <div class="log-status success">Success</div>
+                            </div>
+
+                            <div class="log-entry">
+                                <div class="log-icon failed">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                <div class="log-details">
+                                    <div class="log-action">Failed Login Attempt</div>
+                                    <div class="log-description">Multiple failed login attempts for michael.brown@company.com</div>
+                                    <div class="log-meta">
+                                        <span>IP: 203.0.113.45</span>
+                                        <span>Attempts: 5</span>
+                                        <span>Aug 1, 2025 9:15 AM</span>
+                                    </div>
+                                </div>
+                                <div class="log-status failed">Failed</div>
+                            </div>
+
+                            <div class="log-entry">
+                                <div class="log-icon delete">
+                                    <i class="fas fa-trash"></i>
+                                </div>
+                                <div class="log-details">
+                                    <div class="log-action">User Account Deleted</div>
+                                    <div class="log-description">John Smith deleted user account for Former Employee</div>
+                                    <div class="log-meta">
+                                        <span>User ID: EMP013</span>
+                                        <span>Reason: Employment terminated</span>
+                                        <span>Jul 31, 2025 4:30 PM</span>
+                                    </div>
+                                </div>
+                                <div class="log-status success">Success</div>
+                            </div>
+
+                            <div class="log-entry">
+                                <div class="log-icon create">
+                                    <i class="fas fa-plus"></i>
+                                </div>
+                                <div class="log-details">
+                                    <div class="log-action">New User Created</div>
+                                    <div class="log-description">Sarah Johnson created new user account for Alex Rodriguez</div>
+                                    <div class="log-meta">
+                                        <span>Role: Employee</span>
+                                        <span>Department: IT</span>
+                                        <span>Jul 31, 2025 2:15 PM</span>
+                                    </div>
+                                </div>
+                                <div class="log-status success">Success</div>
+                            </div>
+                        </div>
+
+                        <div class="log-pagination">
+                            <button class="btn btn-outline" onclick="previousLogPage()">
+                                <i class="fas fa-chevron-left"></i> Previous
+                            </button>
+                            <span class="page-info">Page 1 of 15 (148 entries)</span>
+                            <button class="btn btn-outline" onclick="nextLogPage()">
+                                Next <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="security" style="display: none;">
+                    <div class="security-settings">
+                        <div class="security-section">
+                            <h3>Password Policy</h3>
+                            <div class="setting-card">
+                                <div class="setting-item">
+                                    <label>Minimum Password Length:</label>
+                                    <input type="number" value="8" min="6" max="20">
+                                </div>
+                                <div class="setting-item">
+                                    <label>Require Uppercase Letters:</label>
+                                    <input type="checkbox" checked>
+                                </div>
+                                <div class="setting-item">
+                                    <label>Require Lowercase Letters:</label>
+                                    <input type="checkbox" checked>
+                                </div>
+                                <div class="setting-item">
+                                    <label>Require Numbers:</label>
+                                    <input type="checkbox" checked>
+                                </div>
+                                <div class="setting-item">
+                                    <label>Require Special Characters:</label>
+                                    <input type="checkbox" checked>
+                                </div>
+                                <div class="setting-item">
+                                    <label>Password Expiry (days):</label>
+                                    <input type="number" value="90" min="30" max="365">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="security-section">
+                            <h3>Account Security</h3>
+                            <div class="setting-card">
+                                <div class="setting-item">
+                                    <label>Maximum Login Attempts:</label>
+                                    <input type="number" value="5" min="3" max="10">
+                                </div>
+                                <div class="setting-item">
+                                    <label>Account Lockout Duration (minutes):</label>
+                                    <input type="number" value="30" min="15" max="120">
+                                </div>
+                                <div class="setting-item">
+                                    <label>Enable Two-Factor Authentication:</label>
+                                    <input type="checkbox">
+                                </div>
+                                <div class="setting-item">
+                                    <label>Session Timeout (minutes):</label>
+                                    <input type="number" value="60" min="15" max="480">
+                                </div>
+                                <div class="setting-item">
+                                    <label>Force Password Change on First Login:</label>
+                                    <input type="checkbox" checked>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="security-section">
+                            <h3>System Security</h3>
+                            <div class="setting-card">
+                                <div class="setting-item">
+                                    <label>Enable IP Whitelisting:</label>
+                                    <input type="checkbox">
+                                </div>
+                                <div class="setting-item">
+                                    <label>Log Security Events:</label>
+                                    <input type="checkbox" checked>
+                                </div>
+                                <div class="setting-item">
+                                    <label>Enable HTTPS Only:</label>
+                                    <input type="checkbox" checked>
+                                </div>
+                                <div class="setting-item">
+                                    <label>Auto-logout Inactive Users:</label>
+                                    <input type="checkbox" checked>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="security-actions">
+                            <button class="btn btn-success" onclick="saveSecuritySettings()">
+                                <i class="fas fa-save"></i> Save Settings
+                            </button>
+                            <button class="btn btn-warning" onclick="testSecurity()">
+                                <i class="fas fa-shield-alt"></i> Run Security Test
+                            </button>
+                            <button class="btn btn-secondary" onclick="resetToDefaults()">
+                                <i class="fas fa-undo"></i> Reset to Defaults
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

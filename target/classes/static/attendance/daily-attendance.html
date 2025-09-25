@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Attendance - Employee Management System</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-users"></i>
+                    <h1>EMS Pro</h1>
+                </div>
+                <div class="user-info">
+                    <span>Welcome, Admin</span>
+                    <a class="logout-btn" href="../index.html" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+         <nav class="sidebar">
+          <ul class="nav-menu">
+                <li class="nav-item active"><a href="../dashboard/hr_dashboard.html"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+                <li class="nav-item"><a href="../employee/employee.html"><i class="fas fa-users"></i><span>Employees</span></a></li>
+                <li class="nav-item"><a href="../attendance/attendance.html"><i class="fas fa-clock"></i><span>Attendance</span></a></li>
+                <li class="nav-item"><a href="../recruitment/recruitment.html"><i class="fas fa-user-plus"></i><span>Recruitment</span></a></li>
+                <li class="nav-item"><a href="../attendance/daily-attendance.html"><i class="fas fa-calendar-alt"></i><span>Daily Attendance</span></a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="module active">
+                <div class="module-header">
+                    <h2><i class="fas fa-clock"></i> Daily Attendance Tracking</h2>
+                    </div>
+                </div>
+
+                <div class="attendance-summary">
+                    <div class="date-selector">
+                        <button id="prevDayBtn" title="Previous Day">&lt;</button>
+                        <span id="currentDate"></span>
+                        <button id="nextDayBtn" title="Next Day">&gt;</button>
+                        <input type="date" id="datePicker" style="margin-left:12px;">
+                    </div>
+                    <div class="summary-stats" id="summaryStats">
+                        <div class="stat-card present">
+                            <i class="fas fa-user-check"></i>
+                            <div>
+                                <span class="stat-number" id="presentCount">0</span>
+                                <span class="stat-label">Present</span>
+                            </div>
+                        </div>
+                        <div class="stat-card absent">
+                            <i class="fas fa-user-times"></i>
+                            <div>
+                                <span class="stat-number" id="absentCount">0</span>
+                                <span class="stat-label">Absent</span>
+                            </div>
+                        </div>
+                        <div class="stat-card late">
+                            <i class="fas fa-user-clock"></i>
+                            <div>
+                                <span class="stat-number" id="lateCount">0</span>
+                                <span class="stat-label">Late</span>
+                            </div>
+                        </div>
+                        <div class="stat-card leave">
+                            <i class="fas fa-user-minus"></i>
+                            <div>
+                                <span class="stat-number" id="leaveCount">0</span>
+                                <span class="stat-label">On Leave</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="attendance-filters">
+                    <input type="text" placeholder="Search employee..." id="searchEmployee">
+                    <select id="departmentFilter">
+                        <option value="">All Departments</option>
+                        <option value="IT">IT</option>
+                        <option value="HR">HR</option>
+                        <option value="Finance">Finance</option>
+                        <option value="Marketing">Marketing</option>
+                    </select>
+                    <select id="statusFilter">
+                        <option value="">All Status</option>
+                        <option value="present">Present</option>
+                        <option value="absent">Absent</option>
+                        <option value="late">Late</option>
+                        <option value="leave">On Leave</option>
+                    </select>
+                </div>
+
+                <div class="attendance-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Department</th>
+                                <th>Check In</th>
+                                <th>Check Out</th>
+                                <th>Working Hours</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendanceBody">
+                            <tr><td colspan="6" style="text-align:center;">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+<script>
+// Daily attendance dynamic script
+const API_URL = '/api/attendance';
+let allAttendance = [];
+let currentDate = new Date();
+// Use local date components to avoid timezone shifting (toISOString() converts to UTC)
+function localDateStr(d){
+    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+
+function renderDateHeader(){
+    const span = document.getElementById('currentDate');
+    const picker = document.getElementById('datePicker');
+    picker.value = localDateStr(currentDate);
+    span.textContent = currentDate.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'});
+}
+
+async function loadAttendance(){
+    const tbody = document.getElementById('attendanceBody');
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">Loading...</td></tr>';
+    try {
+         const res = await fetch(API_URL);
+         if(!res.ok) throw new Error('Failed');
+         allAttendance = await res.json();
+         filterAndRender();
+    } catch(e){
+         tbody.innerHTML = '<tr><td colspan="6" style="color:red;text-align:center;">Error loading attendance</td></tr>';
+         console.error(e);
+    }
+}
+
+function filterAndRender(){
+    const tbody = document.getElementById('attendanceBody');
+    const search = document.getElementById('searchEmployee').value.toLowerCase();
+    const dept = document.getElementById('departmentFilter').value;
+    const statusFilter = document.getElementById('statusFilter').value;
+    const targetDate = localDateStr(currentDate);
+
+    const dayRecords = allAttendance.filter(a => a.date === targetDate);
+
+    // Compute stats
+    let present=0, absent=0, late=0, leave=0;
+    const rows = dayRecords.filter(a => {
+         const name = (a.employee?.firstName + ' ' + (a.employee?.lastName||'')).trim().toLowerCase();
+         const deptName = a.employee?.department?.name || '';
+         // status mapping
+         let stat = (a.status||'').toLowerCase();
+         if(stat === 'present') present++; else if(stat === 'on leave' || stat === 'leave') leave++; else if(stat === 'absent') absent++;
+         // late detection if present and checkInTime after 09:10
+         if(stat === 'present' && a.checkInTime){
+                if(a.checkInTime > '09:10:00') late++;
+         }
+         if(search && !name.includes(search) && !deptName.toLowerCase().includes(search)) return false;
+         if(dept && deptName !== dept) return false;
+         if(statusFilter){
+             if(statusFilter==='late'){ // derived status
+                    if(!(stat==='present' && a.checkInTime && a.checkInTime > '09:10:00')) return false;
+             } else if(statusFilter==='present'){ if(stat!=='present') return false; }
+             else if(statusFilter==='absent'){ if(stat!=='absent') return false; }
+             else if(statusFilter==='leave'){ if(!(stat==='on leave'||stat==='leave')) return false; }
+         }
+         return true;
+    }).map(a => buildRow(a));
+
+    document.getElementById('presentCount').textContent = present;
+    document.getElementById('absentCount').textContent = absent;
+    document.getElementById('lateCount').textContent = late;
+    document.getElementById('leaveCount').textContent = leave;
+
+    if(rows.length===0){
+         tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">No records</td></tr>';
+    } else {
+         tbody.innerHTML = rows.join('');
+    }
+}
+
+function buildRow(a){
+    const emp = a.employee||{};
+    const deptName = emp.department?.name || '';
+    const name = [emp.firstName, emp.lastName].filter(Boolean).join(' ');
+    const id = emp.id || '';
+    const checkIn = a.checkInTime ? formatTime(a.checkInTime) : '-';
+    const checkOut = a.checkOutTime ? formatTime(a.checkOutTime) : '-';
+    const working = (a.checkInTime && a.checkOutTime) ? diffTime(a.checkInTime,a.checkOutTime) : '-';
+    let statLabel = a.status || '';
+    let statClass = 'present';
+    if(!statLabel) statLabel = 'Unknown';
+    const lower = statLabel.toLowerCase();
+    if(lower.includes('leave')) { statClass='leave'; statLabel='On Leave'; }
+    else if(lower==='absent') statClass='absent';
+    else if(lower==='present') {
+            if(a.checkInTime && a.checkInTime > '09:10:00') { statClass='late'; statLabel='Late'; }
+            else statClass='present';
+    }
+    return `<tr>
+        <td><div class="employee-info"><img src="https://via.placeholder.com/40" alt="Avatar"><div><strong>${name||'N/A'}</strong><span>${id}</span></div></div></td>
+        <td>${deptName}</td>
+        <td>${checkIn}</td>
+        <td>${checkOut}</td>
+        <td>${working}</td>
+        <td><span class="status ${statClass}">${statLabel}</span></td>
+    </tr>`;
+}
+
+function formatTime(t){ // expects HH:MM:SS
+    const [h,m] = t.split(':');
+    const hour = ((+h + 11) % 12)+1; // 0=>12
+    return `${hour}:${m} ${+h>=12?'PM':'AM'}`;
+}
+function diffTime(start,end){
+    const [sh,sm] = start.split(':').map(Number); const [eh,em] = end.split(':').map(Number);
+    let minutes = (eh*60+em)-(sh*60+sm);
+    if(minutes<0) return '-';
+    const h = Math.floor(minutes/60); const m = minutes%60;
+    return `${h}h ${m}m`;
+}
+
+// Event wiring
+document.getElementById('searchEmployee').addEventListener('input', filterAndRender);
+document.getElementById('departmentFilter').addEventListener('change', filterAndRender);
+document.getElementById('statusFilter').addEventListener('change', filterAndRender);
+document.getElementById('prevDayBtn').addEventListener('click',()=>{ currentDate.setDate(currentDate.getDate()-1); renderDateHeader(); filterAndRender(); });
+document.getElementById('nextDayBtn').addEventListener('click',()=>{ currentDate.setDate(currentDate.getDate()+1); renderDateHeader(); filterAndRender(); });
+document.getElementById('datePicker').addEventListener('change', (e)=>{ 
+    if(e.target.value){ 
+        // Parse as local date to avoid UTC offset issues
+        const parts = e.target.value.split('-');
+        currentDate = new Date(Number(parts[0]), Number(parts[1])-1, Number(parts[2]));
+        renderDateHeader(); 
+        filterAndRender();
+    }
+});
+
+// Init
+renderDateHeader();
+loadAttendance();
+</script>
+</body>
+</html>

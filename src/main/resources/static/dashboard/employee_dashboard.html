@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Dashboard - Employee Management System</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-users"></i>
+                    <h1>EMS Pro</h1>
+                </div>
+                <div class="user-info">
+                    <span>Welcome, Employee</span>
+                    <a class="logout-btn" href="../index.html" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
+                </div>
+            </div>
+        </header>
+
+        <nav class="sidebar">
+            <ul class="nav-menu">
+                <li class="nav-item active"><a href="employee_dashboard.html"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+                <li class="nav-item"><a href="../employee/employee-profile.html"><i class="fas fa-user"></i><span>My Profile</span></a></li>
+                <li class="nav-item"><a href="../employee/employee-reminders.html"><i class="fas fa-bell"></i><span>My Reminders</span></a></li>
+                <li class="nav-item"><a href="../attendance/leave-management.html"><i class="fas fa-calendar-alt"></i><span>My Leave</span></a></li>
+                <li class="nav-item"><a href="../performance/performance.html"><i class="fas fa-chart-line"></i><span>My Performance</span></a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <div class="module active">
+                <div class="module-header">
+                    <h2><i class="fas fa-tachometer-alt"></i> Employee Dashboard</h2>
+                    <p>Your personal overview</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+                        <div class="stat-info"><h3>Annual Leave Balance</h3><p class="stat-number">8 Days</p></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-calendar-plus"></i></div>
+                        <div class="stat-info"><h3>Sick Leave Taken</h3><p class="stat-number">2 Days</p></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-money-bill-alt"></i></div>
+                        <div class="stat-info"><h3>Last Net Salary</h3><p class="stat-number">$5,250</p></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-star"></i></div>
+                        <div class="stat-info"><h3>Last Review Rating</h3><p class="stat-number">4.5/5</p></div>
+                    </div>
+                </div>
+                <div class="dashboard-widgets">
+                    <div class="widget">
+                        <h3>My Upcoming Leave</h3>
+                        <ul class="activity-list">
+                            <li><i class="fas fa-plane"></i> Annual Leave: Aug 25 - Aug 29</li>
+                        </ul>
+                    </div>
+                    <div class="widget">
+                        <h3>My Reminders</h3>
+                        <ul class="reminder-list">
+                            <li><i class="fas fa-file-signature"></i> Submit self-assessment for Mid-Year Review by Aug 10.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Posting Management - Employee Management System</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-users"></i>
+                    <h1>EMS Pro</h1>
+                </div>
+                <div class="user-info">
+                    <span>Welcome, Admin</span>
+                    <a class="logout-btn" href="../index.html" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
+                </div>
+            </div>
+        </header>
+
+    <nav class="sidebar">
+            <ul class="nav-menu">
+                <li class="nav-item active"><a href="../dashboard/manager_dashboard.html"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+                <li class="nav-item"><a href="../performance/kpi-tracking.html"><i class="fas fa-users"></i><span>KPI Tracking</span></a></li>
+                <li class="nav-item"><a href="../performance/performance-reviews.html"><i class="fas fa-clock"></i><span>Performance Reviews</span></a></li>
+                <li class="nav-item"><a href="../recruitment/application-tracking.html"><i class="fas fa-chart-line"></i><span>Application Tracking</span></a></li>
+                <li class="nav-item"><a href="../recruitment/interview-scheduling.html"><i class="fas fa-users"></i><span>Interview Scheduling</span></a></li>
+                <li class="nav-item"><a href="../recruitment/onboarding-checklist.html"><i class="fas fa-users"></i><span>Onboarding Checklist</span></a></li>
+                <li class="nav-item"><a href="../recruitment/job-posting.html"><i class="fas fa-users"></i><span>Job Posting</span></a></li>
+            </ul>
+        </nav>
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="module active">
+                <div class="module-header">
+                    <h2><i class="fas fa-briefcase"></i> Job Posting Management</h2>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Create Job Posting
+                        </button>
+                        <button class="btn btn-success">
+                            <i class="fas fa-globe"></i> Publish Selected
+                        </button>
+                    </div>
+                </div>
+
+                <div class="job-filters">
+                    <div class="filter-row">
+                        <select id="statusFilter">
+                            <option value="">All Status</option>
+                            <option value="draft">Draft</option>
+                            <option value="published">Published</option>
+                            <option value="closed">Closed</option>
+                            <option value="filled">Filled</option>
+                        </select>
+                        <select id="departmentFilter">
+                            <option value="">All Departments</option>
+                            <option value="IT">IT</option>
+                            <option value="HR">HR</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="Finance">Finance</option>
+                        </select>
+                        <input type="text" placeholder="Search job titles..." id="searchJob">
+                        <button class="btn btn-outline">Apply Filters</button>
+                    </div>
+                </div>
+
+                <div class="job-postings-grid">
+                    <div class="job-card published">
+                        <div class="job-header">
+                            <div class="job-title">
+                                <h3>Senior Full Stack Developer</h3>
+                                <span class="job-id">JOB001</span>
+                            </div>
+                            <div class="job-status">
+                                <span class="status published">Published</span>
+                            </div>
+                        </div>
+                        <div class="job-details">
+                            <div class="detail-row">
+                                <div class="detail-item">
+                                    <i class="fas fa-building"></i>
+                                    <span>IT Department</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>New York, NY</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span>Full-time</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-dollar-sign"></i>
+                                    <span>$90K - $120K</span>
+                                </div>
+                            </div>
+                            <div class="job-description">
+                                <p>We are seeking an experienced Full Stack Developer to join our dynamic IT team. The ideal candidate will have expertise in React, Node.js, and cloud technologies.</p>
+                            </div>
+                        </div>
+                        <div class="job-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">28</span>
+                                <span class="stat-label">Applications</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">5</span>
+                                <span class="stat-label">Interviews</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">15</span>
+                                <span class="stat-label">Days Active</span>
+                            </div>
+                        </div>
+                        <div class="job-actions">
+                            <button class="btn btn-outline">
+                                <i class="fas fa-users"></i> View Applications
+                            </button>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button class="btn btn-warning">
+                                <i class="fas fa-pause"></i> Close
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="job-card draft">
+                        <div class="job-header">
+                            <div class="job-title">
+                                <h3>Marketing Specialist</h3>
+                                <span class="job-id">JOB002</span>
+                            </div>
+                            <div class="job-status">
+                                <span class="status draft">Draft</span>
+                            </div>
+                        </div>
+                        <div class="job-details">
+                            <div class="detail-row">
+                                <div class="detail-item">
+                                    <i class="fas fa-building"></i>
+                                    <span>Marketing Department</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>Remote</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span>Part-time</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-dollar-sign"></i>
+                                    <span>$45K - $60K</span>
+                                </div>
+                            </div>
+                            <div class="job-description">
+                                <p>Looking for a creative Marketing Specialist to develop and execute marketing campaigns across digital channels. Experience with social media and content marketing preferred.</p>
+                            </div>
+                        </div>
+                        <div class="job-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">-</span>
+                                <span class="stat-label">Applications</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">-</span>
+                                <span class="stat-label">Interviews</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">3</span>
+                                <span class="stat-label">Days in Draft</span>
+                            </div>
+                        </div>
+                        <div class="job-actions">
+                            <button class="btn btn-primary">
+                                <i class="fas fa-edit"></i> Complete Draft
+                            </button>
+                            <button class="btn btn-success">
+                                <i class="fas fa-globe"></i> Publish
+                            </button>
+                            <button class="btn btn-outline">
+                                <i class="fas fa-eye"></i> Preview
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="job-card closed">
+                        <div class="job-header">
+                            <div class="job-title">
+                                <h3>HR Business Partner</h3>
+                                <span class="job-id">JOB003</span>
+                            </div>
+                            <div class="job-status">
+                                <span class="status filled">Filled</span>
+                            </div>
+                        </div>
+                        <div class="job-details">
+                            <div class="detail-row">
+                                <div class="detail-item">
+                                    <i class="fas fa-building"></i>
+                                    <span>HR Department</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>San Francisco, CA</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span>Full-time</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-dollar-sign"></i>
+                                    <span>$75K - $95K</span>
+                                </div>
+                            </div>
+                            <div class="job-description">
+                                <p>Strategic HR Business Partner role supporting our growing organization with talent management, employee relations, and organizational development initiatives.</p>
+                            </div>
+                        </div>
+                        <div class="job-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">42</span>
+                                <span class="stat-label">Applications</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">8</span>
+                                <span class="stat-label">Interviews</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">30</span>
+                                <span class="stat-label">Days to Fill</span>
+                            </div>
+                        </div>
+                        <div class="job-actions">
+                            <button class="btn btn-outline">
+                                <i class="fas fa-users"></i> View Applications
+                            </button>
+                            <button class="btn btn-success">
+                                <i class="fas fa-user-check"></i> View Hired
+                            </button>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-copy"></i> Clone Job
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="job-card published urgent">
+                        <div class="job-header">
+                            <div class="job-title">
+                                <h3>Financial Analyst</h3>
+                                <span class="job-id">JOB004</span>
+                            </div>
+                            <div class="job-status">
+                                <span class="status published">Published</span>
+                                <span class="urgent-badge">Urgent</span>
+                            </div>
+                        </div>
+                        <div class="job-details">
+                            <div class="detail-row">
+                                <div class="detail-item">
+                                    <i class="fas fa-building"></i>
+                                    <span>Finance Department</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>Chicago, IL</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span>Full-time</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-dollar-sign"></i>
+                                    <span>$65K - $80K</span>
+                                </div>
+                            </div>
+                            <div class="job-description">
+                                <p>Urgent opening for a Financial Analyst to support quarterly reporting, budget analysis, and financial planning. CPA preferred with 3+ years experience.</p>
+                            </div>
+                        </div>
+                        <div class="job-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">15</span>
+                                <span class="stat-label">Applications</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">2</span>
+                                <span class="stat-label">Interviews</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">7</span>
+                                <span class="stat-label">Days Active</span>
+                            </div>
+                        </div>
+                        <div class="job-actions">
+                            <button class="btn btn-outline">
+                                <i class="fas fa-users"></i> View Applications
+                            </button>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button class="btn btn-success">
+                                <i class="fas fa-bullhorn"></i> Promote
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="posting-analytics">
+                    <h3>Job Posting Analytics</h3>
+                    <div class="analytics-grid">
+                        <div class="analytics-card">
+                            <div class="analytics-header">
+                                <h4>Applications Overview</h4>
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="analytics-stats">
+                                <div class="stat-large">
+                                    <span class="number">85</span>
+                                    <span class="label">Total Applications</span>
+                                </div>
+                                <div class="stat-small">
+                                    <span class="number">+23%</span>
+                                    <span class="label">vs Last Month</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="analytics-card">
+                            <div class="analytics-header">
+                                <h4>Time to Fill</h4>
+                                <i class="fas fa-stopwatch"></i>
+                            </div>
+                            <div class="analytics-stats">
+                                <div class="stat-large">
+                                    <span class="number">24</span>
+                                    <span class="label">Average Days</span>
+                                </div>
+                                <div class="stat-small">
+                                    <span class="number">-3 days</span>
+                                    <span class="label">vs Target</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="analytics-card">
+                            <div class="analytics-header">
+                                <h4>Success Rate</h4>
+                                <i class="fas fa-target"></i>
+                            </div>
+                            <div class="analytics-stats">
+                                <div class="stat-large">
+                                    <span class="number">78%</span>
+                                    <span class="label">Hire Rate</span>
+                                </div>
+                                <div class="stat-small">
+                                    <span class="number">+5%</span>
+                                    <span class="label">Improvement</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="analytics-card">
+                            <div class="analytics-header">
+                                <h4>Cost per Hire</h4>
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <div class="analytics-stats">
+                                <div class="stat-large">
+                                    <span class="number">$2,450</span>
+                                    <span class="label">Average Cost</span>
+                                </div>
+                                <div class="stat-small">
+                                    <span class="number">-$200</span>
+                                    <span class="label">vs Budget</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    </div>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance & Leave - Employee Management System</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-users"></i>
+                    <h1>EMS Pro</h1>
+                </div>
+                <div class="user-info">
+                    <span>Welcome, Admin</span>
+                    <a class="logout-btn" href="../index.html" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+          <nav class="sidebar">
+            <ul class="nav-menu">
+                <li class="nav-item active"><a href="../dashboard/hr_dashboard.html"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+                <li class="nav-item"><a href="../employee/employee.html"><i class="fas fa-users"></i><span>Employees</span></a></li>
+                <li class="nav-item"><a href="../attendance/attendance.html"><i class="fas fa-clock"></i><span>Attendance</span></a></li>
+                <li class="nav-item"><a href="../recruitment/recruitment.html"><i class="fas fa-user-plus"></i><span>Recruitment</span></a></li>
+                <li class="nav-item"><a href="../attendance/daily-attendance.html"><i class="fas fa-calendar-alt"></i><span>Daily Attendance</span></a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Attendance & Leave Module -->
+            <div class="module active">
+                <div class="module-header">
+                    <h2><i class="fas fa-clock"></i> Attendance & Leave Management</h2>
+                </div>
+
+                <!-- Removed tabs: only Daily Attendance remains -->
+
+                <div id="daily" class="tab-content active">
+                    <div class="attendance-summary">
+                        <div class="summary-card">
+                            <h3>Today's Attendance</h3>
+                            <div class="attendance-stats">
+                                <canvas id="attendancePie" width="180" height="180"></canvas>
+                                <div class="stat">
+                                    <span class="label">Present:</span>
+                                    <span class="value present" id="presentCount">-</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="label">Absent:</span>
+                                    <span class="value absent" id="absentCount">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                        </div>
+                    </div>
+        <!-- Scripts -->
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Attendance summary and pie chart
+            fetch('/api/attendance/summary/today')
+                .then(res => res.json())
+                .then(data => {
+                    const present = data.present ?? 0;
+                    const absent = data.absent ?? 0;
+                    document.getElementById('presentCount').textContent = present;
+                    document.getElementById('absentCount').textContent = absent;
+                    // Pie chart
+                    const ctx = document.getElementById('attendancePie').getContext('2d');
+                    new Chart(ctx, {
+                        type: 'pie',
+                        data: {
+                            labels: ['Present', 'Absent'],
+                            datasets: [{
+                                data: [present, absent],
+                                backgroundColor: ['#28a745', '#dc3545'],
+                            }]
+                        },
+                        options: {
+                            responsive: false,
+                            plugins: {
+                                legend: { position: 'bottom' }
+                            }
+                        }
+                    });
+                })
+                .catch(() => {
+                    document.getElementById('presentCount').textContent = '-';
+                    document.getElementById('absentCount').textContent = '-';
+                });
+
+            // Attendance table
+            (async function() {
+                const tbody = document.querySelector('.attendance-table tbody');
+                tbody.innerHTML = '<tr><td colspan="6">Loading...</td></tr>';
+                try {
+                    const res = await fetch('/api/attendance');
+                    if (!res.ok) throw new Error('Failed to load attendance');
+                    const data = await res.json();
+                    if (!Array.isArray(data) || data.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="6">No attendance records found.</td></tr>';
+                        return;
+                    }
+                    tbody.innerHTML = data.map(att => {
+                        const empName = att.employee ? (att.employee.firstName || '') + ' ' + (att.employee.lastName || '') : '';
+                        const checkIn = att.checkInTime ? att.checkInTime : '-';
+                        const checkOut = att.checkOutTime ? att.checkOutTime : '-';
+                        const hours = att.hoursWorked != null ? att.hoursWorked : '-';
+                        const status = att.status ? att.status : '-';
+                        return `<tr>
+                            <td>${empName}</td>
+                            <td>${checkIn}</td>
+                            <td>${checkOut}</td>
+                            <td>${hours}</td>
+                            <td><span class="status ${status.toLowerCase()}">${status}</span></td>
+                        </tr>`;
+                    }).join('');
+                } catch (e) {
+                    tbody.innerHTML = '<tr><td colspan="6" style="color:red">Error loading attendance</td></tr>';
+                    console.error(e);
+                }
+            })();
+        });
+        </script>
+
+                    <div class="attendance-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Employee</th>
+                                    <th>Check In</th>
+                                    <th>Check Out</th>
+                                    <th>Hours</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Attendance rows will be inserted here by JS -->
+                            </tbody>
+        <!-- Scripts -->
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Attendance summary and pie chart
+            fetch('/api/attendance/summary/today')
+                .then(res => res.json())
+                .then(data => {
+                    const present = data.present ?? 0;
+                    const absent = data.absent ?? 0;
+                    document.getElementById('presentCount').textContent = present;
+                    document.getElementById('absentCount').textContent = absent;
+                    // Pie chart
+                    const ctx = document.getElementById('attendancePie').getContext('2d');
+                    new Chart(ctx, {
+                        type: 'pie',
+                        data: {
+                            labels: ['Present', 'Absent'],
+                            datasets: [{
+                                data: [present, absent],
+                                backgroundColor: ['#28a745', '#dc3545'],
+                            }]
+                        },
+                        options: {
+                            responsive: false,
+                            plugins: {
+                                legend: { position: 'bottom' }
+                            }
+                        }
+                    });
+                })
+                .catch(() => {
+                    document.getElementById('presentCount').textContent = '-';
+                    document.getElementById('absentCount').textContent = '-';
+                });
+
+            // Attendance table
+            (async function() {
+                const tbody = document.querySelector('.attendance-table tbody');
+                tbody.innerHTML = '<tr><td colspan="6">Loading...</td></tr>';
+                try {
+                    const res = await fetch('/api/attendance');
+                    if (!res.ok) throw new Error('Failed to load attendance');
+                    const data = await res.json();
+                    if (!Array.isArray(data) || data.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="6">No attendance records found.</td></tr>';
+                        return;
+                    }
+                    tbody.innerHTML = data.map(att => {
+                        const empName = att.employee ? (att.employee.firstName || '') + ' ' + (att.employee.lastName || '') : '';
+                        const checkIn = att.checkInTime ? att.checkInTime : '-';
+                        const checkOut = att.checkOutTime ? att.checkOutTime : '-';
+                        const hours = att.hoursWorked != null ? att.hoursWorked : '-';
+                        const status = att.status ? att.status : '-';
+                        return `<tr>
+                            <td>${empName}</td>
+                            <td>${checkIn}</td>
+                            <td>${checkOut}</td>
+                            <td>${hours}</td>
+                            <td><span class="status ${status.toLowerCase()}">${status}</span></td>
+                        </tr>`;
+                    }).join('');
+                } catch (e) {
+                    tbody.innerHTML = '<tr><td colspan="6" style="color:red">Error loading attendance</td></tr>';
+                    console.error(e);
+                }
+            })();
+        });
+        </script>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div> 
+    </div>
+</body>
+</html>

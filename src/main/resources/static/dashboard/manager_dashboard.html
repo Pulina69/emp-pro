@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manager Dashboard - Employee Management System</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-users"></i>
+                    <h1>EMS Pro</h1>
+                </div>
+                <div class="user-info">
+                    <span>Welcome, Manager</span>
+                       <a class="logout-btn" href="../index.html" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
+                </div>
+            </div>
+        </header>
+
+        <nav class="sidebar">
+            <ul class="nav-menu">
+                <li class="nav-item active"><a href="../dashboard/manager_dashboard.html"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+                <li class="nav-item"><a href="../performance/kpi-tracking.html"><i class="fas fa-users"></i><span>KPI Tracking</span></a></li>
+                <li class="nav-item"><a href="../performance/performance-reviews.html"><i class="fas fa-clock"></i><span>Performance Reviews</span></a></li>
+                <li class="nav-item"><a href="../recruitment/application-tracking.html"><i class="fas fa-chart-line"></i><span>Application Tracking</span></a></li>
+                <li class="nav-item"><a href="../recruitment/interview-scheduling.html"><i class="fas fa-users"></i><span>Interview Scheduling</span></a></li>
+                <li class="nav-item"><a href="../recruitment/onboarding-checklist.html"><i class="fas fa-users"></i><span>Onboarding Checklist</span></a></li>
+                <li class="nav-item"><a href="../recruitment/job-posting.html"><i class="fas fa-users"></i><span>Job Posting</span></a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <div class="module active">
+                <div class="module-header">
+                    <h2><i class="fas fa-tachometer-alt"></i> Manager Dashboard</h2>
+                    <p>Overview of your team's activities</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-users"></i></div>
+                        <div class="stat-info"><h3>Team Size</h3><p class="stat-number">12</p></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-user-clock"></i></div>
+                        <div class="stat-info"><h3>Present Today</h3><p class="stat-number">10</p></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-calendar-alt"></i></div>
+                        <div class="stat-info"><h3>Pending Leave Approvals</h3><p class="stat-number">2</p></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-clipboard-list"></i></div>
+                        <div class="stat-info"><h3>Pending Reviews</h3><p class="stat-number">3</p></div>
+                    </div>
+                </div>
+                <div class="dashboard-widgets">
+                    <div class="widget">
+                        <h3>Team Attendance</h3>
+                        <ul class="activity-list">
+                            <li><i class="fas fa-sign-out-alt text-danger"></i> Alex Chen is on Sick Leave.</li>
+                            <li><i class="fas fa-sign-out-alt text-danger"></i> Sarah Wilson is on Annual Leave.</li>
+                        </ul>
+                    </div>
+                    <div class="widget">
+                        <h3>Upcoming Performance Reviews</h3>
+                        <ul class="reminder-list">
+                            <li><i class="fas fa-user-tie"></i> John Smith - Mid-Year Review - Aug 15</li>
+                            <li><i class="fas fa-user-tie"></i> Emma Davis - Probation Review - Aug 20</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

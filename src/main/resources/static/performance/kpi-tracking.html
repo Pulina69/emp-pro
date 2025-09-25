@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KPI Tracking - Employee Management System</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-users"></i>
+                    <h1>EMS Pro</h1>
+                </div>
+                <div class="user-info">
+                    <span>Welcome, Admin</span>
+                    <a class="logout-btn" href="../index.html" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+       <nav class="sidebar">
+            <ul class="nav-menu">
+                <li class="nav-item active"><a href="../dashboard/manager_dashboard.html"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+                <li class="nav-item"><a href="../performance/kpi-tracking.html"><i class="fas fa-users"></i><span>KPI Tracking</span></a></li>
+                <li class="nav-item"><a href="../performance/performance-reviews.html"><i class="fas fa-clock"></i><span>Performance Reviews</span></a></li>
+                <li class="nav-item"><a href="../recruitment/application-tracking.html"><i class="fas fa-chart-line"></i><span>Application Tracking</span></a></li>
+                <li class="nav-item"><a href="../recruitment/interview-scheduling.html"><i class="fas fa-users"></i><span>Interview Scheduling</span></a></li>
+                <li class="nav-item"><a href="../recruitment/onboarding-checklist.html"><i class="fas fa-users"></i><span>Onboarding Checklist</span></a></li>
+                <li class="nav-item"><a href="../recruitment/job-posting.html"><i class="fas fa-users"></i><span>Job Posting</span></a></li>
+            </ul>
+        </nav>
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="module active">
+                <div class="module-header">
+                    <h2><i class="fas fa-chart-line"></i> KPI Tracking & Goal Management</h2>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Add KPI
+                        </button>
+                        <button class="btn btn-success">
+                            <i class="fas fa-chart-bar"></i> Generate Report
+                        </button>
+                    </div>
+                </div>
+
+                <div class="kpi-filters">
+                    <div class="filter-row">
+                        <select id="employeeFilter">
+                            <option value="">All Employees</option>
+                            <option value="EMP001">John Smith</option>
+                            <option value="EMP002">Sarah Wilson</option>
+                            <option value="EMP003">Michael Johnson</option>
+                        </select>
+                        <select id="departmentFilter">
+                            <option value="">All Departments</option>
+                            <option value="IT">IT</option>
+                            <option value="HR">HR</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="Finance">Finance</option>
+                        </select>
+                        <select id="periodFilter">
+                            <option value="2025-Q3">Q3 2025</option>
+                            <option value="2025-Q2">Q2 2025</option>
+                            <option value="2025-Q1">Q1 2025</option>
+                        </select>
+                        <button class="btn btn-outline">Apply Filters</button>
+                    </div>
+                </div>
+
+                <div class="kpi-dashboard">
+                    <div class="employee-kpi-card">
+                        <div class="employee-header">
+                            <div class="employee-info">
+                                <img src="https://via.placeholder.com/60" alt="Avatar">
+                                <div>
+                                    <h3>John Smith</h3>
+                                    <span>Senior Developer - IT Department</span>
+                                </div>
+                            </div>
+                            <div class="overall-score">
+                                <div class="score-circle">
+                                    <span class="score">87%</span>
+                                </div>
+                                <span class="score-label">Overall Performance</span>
+                            </div>
+                        </div>
+
+                        <div class="kpi-list">
+                            <div class="kpi-item">
+                                <div class="kpi-info">
+                                    <h4>Code Quality Score</h4>
+                                    <span class="kpi-description">Measured by code review scores and bug count</span>
+                                </div>
+                                <div class="kpi-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill excellent" style="width: 92%"></div>
+                                    </div>
+                                    <span class="progress-text">92% (Target: 85%)</span>
+                                </div>
+                                <div class="kpi-actions">
+                                    <button class="btn-icon">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-icon">
+                                        <i class="fas fa-chart-line"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="kpi-item">
+                                <div class="kpi-info">
+                                    <h4>Project Delivery</h4>
+                                    <span class="kpi-description">On-time delivery of assigned projects</span>
+                                </div>
+                                <div class="kpi-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill good" style="width: 85%"></div>
+                                    </div>
+                                    <span class="progress-text">85% (Target: 90%)</span>
+                                </div>
+                                <div class="kpi-actions">
+                                    <button class="btn-icon">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-icon">
+                                        <i class="fas fa-chart-line"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="kpi-item">
+                                <div class="kpi-info">
+                                    <h4>Team Collaboration</h4>
+                                    <span class="kpi-description">Peer feedback and team contribution</span>
+                                </div>
+                                <div class="kpi-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill excellent" style="width: 90%"></div>
+                                    </div>
+                                    <span class="progress-text">90% (Target: 80%)</span>
+                                </div>
+                                <div class="kpi-actions">
+                                    <button class="btn-icon">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-icon">
+                                        <i class="fas fa-chart-line"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="kpi-item">
+                                <div class="kpi-info">
+                                    <h4>Learning & Development</h4>
+                                    <span class="kpi-description">Training completion and skill development</span>
+                                </div>
+                                <div class="kpi-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill average" style="width: 75%"></div>
+                                    </div>
+                                    <span class="progress-text">75% (Target: 80%)</span>
+                                </div>
+                                <div class="kpi-actions">
+                                    <button class="btn-icon">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-icon">
+                                        <i class="fas fa-chart-line"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="employee-kpi-card">
+                        <div class="employee-header">
+                            <div class="employee-info">
+                                <img src="https://via.placeholder.com/60" alt="Avatar">
+                                <div>
+                                    <h3>Sarah Wilson</h3>
+                                    <span>Marketing Manager - Marketing Department</span>
+                                </div>
+                            </div>
+                            <div class="overall-score">
+                                <div class="score-circle">
+                                    <span class="score">91%</span>
+                                </div>
+                                <span class="score-label">Overall Performance</span>
+                            </div>
+                        </div>
+
+                        <div class="kpi-list">
+                            <div class="kpi-item">
+                                <div class="kpi-info">
+                                    <h4>Campaign ROI</h4>
+                                    <span class="kpi-description">Return on investment for marketing campaigns</span>
+                                </div>
+                                <div class="kpi-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill excellent" style="width: 95%"></div>
+                                    </div>
+                                    <span class="progress-text">95% (Target: 85%)</span>
+                                </div>
+                                <div class="kpi-actions">
+                                    <button class="btn-icon">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-icon">
+                                        <i class="fas fa-chart-line"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="kpi-item">
+                                <div class="kpi-info">
+                                    <h4>Lead Generation</h4>
+                                    <span class="kpi-description">Number of qualified leads generated monthly</span>
+                                </div>
+                                <div class="kpi-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill good" style="width: 88%"></div>
+                                    </div>
+                                    <span class="progress-text">88% (Target: 80%)</span>
+                                </div>
+                                <div class="kpi-actions">
+                                    <button class="btn-icon">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-icon">
+                                        <i class="fas fa-chart-line"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="kpi-item">
+                                <div class="kpi-info">
+                                    <h4>Brand Engagement</h4>
+                                    <span class="kpi-description">Social media engagement and brand awareness</span>
+                                </div>
+                                <div class="kpi-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill excellent" style="width: 93%"></div>
+                                    </div>
+                                    <span class="progress-text">93% (Target: 85%)</span>
+                                </div>
+                                <div class="kpi-actions">
+                                    <button class="btn-icon">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-icon">
+                                        <i class="fas fa-chart-line"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="team-performance-summary">
+                    <h3>Team Performance Summary</h3>
+                    <div class="summary-grid">
+                        <div class="summary-card">
+                            <div class="summary-header">
+                                <h4>IT Department</h4>
+                                <span class="team-score excellent">89%</span>
+                            </div>
+                            <div class="summary-stats">
+                                <div class="stat-item">
+                                    <span class="stat-label">Top Performer:</span>
+                                    <span>John Smith (92%)</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Needs Attention:</span>
+                                    <span>Alex Chen (68%)</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Team Average:</span>
+                                    <span>89%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="summary-card">
+                            <div class="summary-header">
+                                <h4>Marketing Department</h4>
+                                <span class="team-score excellent">91%</span>
+                            </div>
+                            <div class="summary-stats">
+                                <div class="stat-item">
+                                    <span class="stat-label">Top Performer:</span>
+                                    <span>Sarah Wilson (95%)</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Consistent:</span>
+                                    <span>All members above 85%</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Team Average:</span>
+                                    <span>91%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="summary-card">
+                            <div class="summary-header">
+                                <h4>HR Department</h4>
+                                <span class="team-score good">82%</span>
+                            </div>
+                            <div class="summary-stats">
+                                <div class="stat-item">
+                                    <span class="stat-label">Top Performer:</span>
+                                    <span>Lisa Anderson (88%)</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Growth Area:</span>
+                                    <span>Recruitment Metrics</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Team Average:</span>
+                                    <span>82%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="goal-tracking">
+                    <h3>Quarterly Goals Progress</h3>
+                    <div class="goals-list">
+                        <div class="goal-item">
+                            <div class="goal-info">
+                                <h4>Complete React Migration Project</h4>
+                                <span class="goal-owner">John Smith</span>
+                                <span class="goal-deadline">Due: Sep 30, 2025</span>
+                            </div>
+                            <div class="goal-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 78%"></div>
+                                </div>
+                                <span>78% Complete</span>
+                            </div>
+                            <div class="goal-status">
+                                <span class="status on-track">On Track</span>
+                            </div>
+                        </div>
+
+                        <div class="goal-item">
+                            <div class="goal-info">
+                                <h4>Increase Lead Conversion by 25%</h4>
+                                <span class="goal-owner">Sarah Wilson</span>
+                                <span class="goal-deadline">Due: Sep 30, 2025</span>
+                            </div>
+                            <div class="goal-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 92%"></div>
+                                </div>
+                                <span>92% Complete</span>
+                            </div>
+                            <div class="goal-status">
+                                <span class="status ahead">Ahead</span>
+                            </div>
+                        </div>
+
+                        <div class="goal-item">
+                            <div class="goal-info">
+                                <h4>Implement New Performance Review System</h4>
+                                <span class="goal-owner">Lisa Anderson</span>
+                                <span class="goal-deadline">Due: Oct 15, 2025</span>
+                            </div>
+                            <div class="goal-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 45%"></div>
+                                </div>
+                                <span>45% Complete</span>
+                            </div>
+                            <div class="goal-status">
+                                <span class="status at-risk">At Risk</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
