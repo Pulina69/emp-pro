@@ -208,14 +208,15 @@
                         const users = await res.json();
                         const tbody = document.getElementById('systemUsersTableBody');
                         tbody.innerHTML = '';
-                        // Only show admin user (username === 'admin')
-                        const admin = users.find(u => u.username === 'admin');
+                        // Show ONLY the primary admin account (role name contains 'admin')
+                        const admin = users.find(u => u.role && u.role.name && u.role.name.toLowerCase().includes('admin'));
                         if (!admin) {
-                            tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">No admin user found</td></tr>';
+                            tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">No admin account (role: Admin) found</td></tr>';
                             return;
                         }
-                        const email = admin.employeeName ? '' : 'admin@company.com'; // fallback if not linked
-                        const role = admin.role && admin.role.name ? admin.role.name : 'User';
+                        // Prefer employee-linked email if present, else fallback
+                        const email = admin.email || 'admin@company.com';
+                        const role = admin.role && admin.role.name ? admin.role.name : 'Admin';
                         const lastLogin = admin.lastLogin ? new Date(admin.lastLogin).toLocaleDateString() : '';
                         const statusClass = (admin.status === 'Active') ? 'status active' : 'status';
                         tbody.innerHTML = `

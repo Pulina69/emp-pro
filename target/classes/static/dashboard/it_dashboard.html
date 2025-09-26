@@ -45,15 +45,31 @@
                         <div class="stat-info"><h3>System Status</h3><p class="stat-number text-success" id="systemStatus">Checking...</p></div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-icon"><i class="fas fa-users-cog"></i></div>
-                        <div class="stat-info"><h3>Active Users</h3><p class="stat-number" id="activeUsers">-</p></div>
+                        <div class="stat-icon"><i class="fa-solid fa-user-group" title="Employees"></i></div>
+                        <div class="stat-info"><h3>Total Employees</h3><p class="stat-number" id="totalEmployees">-</p></div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-icon"><i class="fas fa-sign-in-alt"></i></div>
+                        <div class="stat-icon"><i class="fa-solid fa-id-badge" title="User Accounts"></i></div>
+                        <div class="stat-info"><h3>Total User Accounts</h3><p class="stat-number" id="totalUsers">-</p></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-circle-check" title="Active"></i></div>
+                        <div class="stat-info"><h3>Active Accounts</h3><p class="stat-number text-success" id="activeAccounts">-</p></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-user-xmark" title="Inactive"></i></div>
+                        <div class="stat-info"><h3>Inactive Accounts</h3><p class="stat-number" id="inactiveAccounts">-</p></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-lock" title="Locked"></i></div>
+                        <div class="stat-info"><h3>Locked Accounts</h3><p class="stat-number" id="lockedAccounts">-</p></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-right-to-bracket" title="Logins"></i></div>
                         <div class="stat-info"><h3>Login Events</h3><p class="stat-number" id="loginEvents">-</p></div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-icon"><i class="fas fa-user-check"></i></div>
+                        <div class="stat-icon"><i class="fa-solid fa-user-check" title="Leave Approvals"></i></div>
                         <div class="stat-info"><h3>Leave Approvals</h3><p class="stat-number" id="leaveApprovals">-</p></div>
                     </div>
                 </div>
@@ -82,7 +98,11 @@ async function loadSummary(){
     if(!res.ok) throw new Error('summary failed');
     const data = await res.json();
     document.getElementById('systemStatus').textContent = 'Online';
-    document.getElementById('activeUsers').textContent = data.activeUsers;
+    document.getElementById('totalEmployees').textContent = data.totalEmployees;
+    document.getElementById('totalUsers').textContent = data.totalUsers;
+    document.getElementById('activeAccounts').textContent = data.activeAccounts;
+    document.getElementById('inactiveAccounts').textContent = data.inactiveAccounts;
+    document.getElementById('lockedAccounts').textContent = data.lockedAccounts;
     document.getElementById('loginEvents').textContent = data.loginEvents;
     document.getElementById('leaveApprovals').textContent = data.leaveApprovals;
   } catch(e){
