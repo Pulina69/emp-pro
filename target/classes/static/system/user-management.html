@@ -658,15 +658,15 @@ function populateRoleSelects() {
 // Select a user and show details
 function selectUser(user) {
     selectedUser = user;
-    
+
     // Update UI
     document.querySelectorAll('.user-row').forEach(row => row.classList.remove('selected'));
     document.querySelector(`[data-username="${user.username}"]`).classList.add('selected');
-    
+
     // Show detail form
     document.getElementById('noUserSelected').style.display = 'none';
     document.getElementById('userDetailForm').style.display = 'block';
-    
+
     // Populate form
     document.getElementById('currentUsername').value = user.username;
     document.getElementById('newPassword').value = '';
@@ -674,11 +674,22 @@ function selectUser(user) {
     document.getElementById('currentEmployee').textContent = user.employeeName || 'Not linked';
     document.getElementById('currentLastLogin').textContent = user.lastLogin ? 
         new Date(user.lastLogin).toLocaleString() : 'Never';
-    
+
     // Set current role in dropdown
     if (user.role) {
         document.getElementById('newRole').value = user.role.id;
     }
+
+    // If admin, disable all controls for role, status, password, and delete
+    const isAdmin = user.username === 'admin' || (user.role && user.role.name && user.role.name.toLowerCase().includes('admin'));
+    document.getElementById('newPassword').disabled = isAdmin;
+    document.getElementById('updatePasswordBtn').disabled = isAdmin;
+    document.getElementById('newRole').disabled = isAdmin;
+    document.getElementById('updateRoleBtn').disabled = isAdmin;
+    document.getElementById('activateBtn').disabled = isAdmin;
+    document.getElementById('deactivateBtn').disabled = isAdmin;
+    document.getElementById('lockBtn').disabled = isAdmin;
+    document.getElementById('deleteUserBtn').disabled = isAdmin;
 }
 
 // API call helper

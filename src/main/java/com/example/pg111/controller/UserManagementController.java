@@ -10,6 +10,7 @@ import com.example.pg111.repository.AttendanceRepository;
 import com.example.pg111.repository.PayrollRepository;
 import com.example.pg111.repository.PerformanceReviewRepository;
 import com.example.pg111.repository.LeaveRequestRepository;
+import com.example.pg111.repository.SystemLogRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -29,6 +30,7 @@ public class UserManagementController {
     private final PayrollRepository payrollRepository;
     private final PerformanceReviewRepository performanceReviewRepository;
     private final LeaveRequestRepository leaveRequestRepository;
+    private final SystemLogRepository systemLogRepository;
 
     public UserManagementController(UserRepository userRepository,
                                    RoleRepository roleRepository,
@@ -36,7 +38,8 @@ public class UserManagementController {
                                    AttendanceRepository attendanceRepository,
                                    PayrollRepository payrollRepository,
                                    PerformanceReviewRepository performanceReviewRepository,
-                                   LeaveRequestRepository leaveRequestRepository) {
+                                   LeaveRequestRepository leaveRequestRepository,
+                                   SystemLogRepository systemLogRepository) {
         this.userRepository = userRepository;
         this.roleRepository = roleRepository;
         this.employeeRepository = employeeRepository;
@@ -44,6 +47,7 @@ public class UserManagementController {
         this.payrollRepository = payrollRepository;
         this.performanceReviewRepository = performanceReviewRepository;
         this.leaveRequestRepository = leaveRequestRepository;
+        this.systemLogRepository = systemLogRepository;
     }
 
     @GetMapping
@@ -69,8 +73,12 @@ public class UserManagementController {
         Object roleIdObj = body.get("roleId");
         if(username==null || roleIdObj==null) return ResponseEntity.badRequest().body("username and roleId required");
         if(userRepository.existsById(username)) return ResponseEntity.status(409).body("User exists");
-        
-        Long roleId = roleIdObj instanceof Integer ? ((Integer)roleIdObj).longValue() : (Long)roleIdObj;
+        Long roleId;
+        try {
+            roleId = Long.parseLong(roleIdObj.toString());
+        } catch (NumberFormatException ex) {
+            return ResponseEntity.badRequest().body("Invalid roleId format");
+        }
         Role role = roleRepository.findById(roleId).orElse(null);
         
         User u = new User();
@@ -97,10 +105,14 @@ public class UserManagementController {
         return userRepository.findById(username).map(u->{
             Object roleIdObj = body.get("roleId");
             if(roleIdObj != null){
-                Long roleId = roleIdObj instanceof Integer ? ((Integer)roleIdObj).longValue() : (Long)roleIdObj;
-                Role role = roleRepository.findById(roleId).orElse(null);
-                u.setRole(role);
-                userRepository.save(u);
+                try {
+                    Long roleId = Long.parseLong(roleIdObj.toString());
+                    Role role = roleRepository.findById(roleId).orElse(null);
+                    u.setRole(role);
+                    userRepository.save(u);
+                } catch (NumberFormatException ex) {
+                    return ResponseEntity.badRequest().body("Invalid roleId format");
+                }
             }
             return ResponseEntity.ok(userToDto(u));
         }).orElseGet(()->ResponseEntity.notFound().build());
@@ -117,7 +129,7 @@ public class UserManagementController {
 
     @DeleteMapping("/{username}")
     @Transactional
-    public ResponseEntity<?> delete(@PathVariable String username){
+    public ResponseEntity<?> delete(@PathVariable String username, @RequestParam(name = "cascade", defaultValue = "false") boolean cascade){
         if(!userRepository.existsById(username)) {
             return ResponseEntity.notFound().build();
         }
@@ -127,42 +139,44 @@ public class UserManagementController {
         if (user == null) {
             return ResponseEntity.notFound().build();
         }
-        
-        // If user has an associated employee, cascade delete all employee-related data
-        if (user.getEmployee() != null) {
-            Employee employee = user.getEmployee();
-            
-            try {
-                // Delete all related data in proper order to avoid foreign key constraints
-                
-                // 1. Delete attendance records
-                attendanceRepository.deleteByEmployee(employee);
-                
-                // 2. Delete leave requests
-                leaveRequestRepository.deleteByEmployee(employee);
-                
-                // 3. Delete payroll records
-                payrollRepository.deleteByEmployee(employee);
-                
-                // 4. Delete performance reviews (both as employee and as reviewer)
-                performanceReviewRepository.deleteByEmployee(employee);
-                performanceReviewRepository.deleteByReviewer(employee);
-                
-                // 5. Finally delete the employee record
-                employeeRepository.delete(employee);
-                
-            } catch (Exception e) {
-                // Log the error and continue with user deletion
-                System.err.println("Error deleting employee data: " + e.getMessage());
-            }
+
+        // Hard protection: do not allow deletion of admin (role contains 'admin')
+        if (user.getRole() != null && user.getRole().getName() != null && user.getRole().getName().toLowerCase().contains("admin")) {
+            return ResponseEntity.status(403).body(Map.of(
+                "error", "Cannot delete the primary admin account"
+            ));
         }
         
+        // If cascade requested and employee present: remove related employee domain data first.
+        if (cascade && user.getEmployee() != null) {
+            Employee employee = user.getEmployee();
+            try {
+                attendanceRepository.deleteByEmployee(employee);
+                leaveRequestRepository.deleteByEmployee(employee);
+                payrollRepository.deleteByEmployee(employee);
+                performanceReviewRepository.deleteByEmployee(employee);
+                performanceReviewRepository.deleteByReviewer(employee);
+                employeeRepository.delete(employee); // finally remove employee
+            } catch (Exception ex) {
+                System.err.println("Cascade deletion encountered an issue: " + ex.getMessage());
+            }
+        }
+
+        // Delete system logs referencing this username first (FK constraint safety, otherwise FK blocks deletion)
+        try {
+            systemLogRepository.deleteByUsername(username);
+        } catch (Exception ex) {
+            System.err.println("Warning: failed deleting system logs for user " + username + ": " + ex.getMessage());
+        }
+
         // Delete the user record
         userRepository.deleteById(username);
         
+        String message = cascade ? "User and associated employee data deleted" : "User account deleted (employee data retained)";
         return ResponseEntity.ok(Map.of(
-            "message", "User and all associated data deleted successfully",
-            "username", username
+            "message", message,
+            "username", username,
+            "cascade", cascade
         ));
     }
 
@@ -210,7 +224,16 @@ public class UserManagementController {
         if (employee == null) {
             return ResponseEntity.badRequest().body("Employee not found");
         }
-        Long roleId = roleIdObj instanceof Integer ? ((Integer) roleIdObj).longValue() : (Long) roleIdObj;
+        // Check if employee already has a user (prevents unique constraint violation on users.employee_id)
+        if (userRepository.findByEmployee(employee).isPresent()) {
+            return ResponseEntity.status(409).body("Employee already has a user account");
+        }
+        Long roleId;
+        try {
+            roleId = Long.parseLong(roleIdObj.toString());
+        } catch (NumberFormatException ex) {
+            return ResponseEntity.badRequest().body("Invalid roleId format");
+        }
         Role role = roleRepository.findById(roleId).orElse(null);
         if (role == null) {
             return ResponseEntity.badRequest().body("Role not found");
@@ -238,6 +261,10 @@ public class UserManagementController {
         dto.put("employeeId", u.getEmployee()!=null? u.getEmployee().getId(): null);
         dto.put("employeeName", u.getEmployee()!=null? 
             (u.getEmployee().getFirstName() + " " + u.getEmployee().getLastName()).trim() : null);
+        if (u.getEmployee()!=null) {
+            dto.put("email", u.getEmployee().getEmail());
+            dto.put("startDate", u.getEmployee().getStartDate());
+        }
         
         if(u.getRole() != null) {
             Map<String,Object> roleDto = new HashMap<>();
