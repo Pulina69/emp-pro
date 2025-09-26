@@ -145,10 +145,7 @@ public class BackupService {
     }
 
     public Map<String, Object> restoreBackup(String fileName) throws Exception {
-        Path file = backupDir.resolve(fileName).normalize();
-        if (!file.getParent().equals(backupDir) || !Files.exists(file)) {
-            throw new IllegalArgumentException("Invalid backup file");
-        }
+        Path file = resolveBackupPath(fileName);
 
         String lower = fileName.toLowerCase(Locale.ROOT);
         if (lower.endsWith(".bak")) {
@@ -158,6 +155,14 @@ public class BackupService {
         } else {
             throw new IllegalArgumentException("Unsupported backup type");
         }
+    }
+
+    public Path resolveBackupPath(String fileName) throws IOException {
+        Path file = backupDir.resolve(fileName).normalize();
+        if (!file.getParent().equals(backupDir) || !Files.exists(file)) {
+            throw new IllegalArgumentException("Invalid backup file");
+        }
+        return file;
     }
 
     private String getCurrentDatabaseName() throws SQLException {

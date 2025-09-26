@@ -3,6 +3,10 @@ package com.example.pg111.controller;
 import com.example.pg111.service.BackupService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.HttpStatus;
+import org.springframework.core.io.FileSystemResource;
 
 import java.util.HashMap;
 import java.util.List;
@@ -10,6 +14,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import java.nio.file.Path;
 
 @RestController
 @RequestMapping("/api/backup")
@@ -64,6 +69,29 @@ public class BackupController {
             return ResponseEntity.ok(backupService.restoreBackup(file));
         } catch (Exception e) {
             return ResponseEntity.status(500).body(Map.of("error", "Restore failed: " + e.getMessage()));
+        }
+    }
+
+    @GetMapping("/download")
+    public ResponseEntity<?> download(@RequestParam("file") String file) {
+        Logger log = LoggerFactory.getLogger(BackupController.class);
+        try {
+            Path p = backupService.resolveBackupPath(file);
+            FileSystemResource resource = new FileSystemResource(p.toFile());
+            if (!resource.exists()) {
+                return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                        .body(Map.of("error", "File not found"));
+            }
+            String filename = p.getFileName().toString();
+            ContentDisposition cd = ContentDisposition.attachment().filename(filename).build();
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDisposition(cd);
+            String contentType = filename.endsWith(".zip") ? "application/zip" : "application/octet-stream";
+            headers.add(HttpHeaders.CONTENT_TYPE, contentType);
+            return new ResponseEntity<>(resource, headers, HttpStatus.OK);
+        } catch (Exception e) {
+            log.error("BackupController: Error downloading backup {}: {}", file, e.getMessage(), e);
+            return ResponseEntity.status(500).body(Map.of("error", e.getMessage()));
         }
     }
 }
