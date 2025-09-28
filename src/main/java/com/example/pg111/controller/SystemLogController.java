@@ -19,6 +19,11 @@ public class SystemLogController {
         return systemLogService.getAllLogs();
     }
 
+    @GetMapping("/recent")
+    public List<SystemLog> getRecentLogs() {
+        return systemLogService.getRecentLogs();
+    }
+
     @PostMapping
     public SystemLog addLog(@RequestBody SystemLog log) {
         return systemLogService.addLog(log);

@@ -16,6 +16,7 @@ import jakarta.servlet.http.HttpSession;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -45,7 +46,12 @@ public class RemindersController {
     }
 
     @GetMapping("/me")
-    public List<ReminderItem> myReminders(HttpSession session, HttpServletRequest request) {
+    public List<ReminderItem> myReminders(
+            HttpSession session,
+            HttpServletRequest request,
+            @RequestParam(name = "days", required = false) Integer days,
+            @RequestParam(name = "includeOverdue", required = false) Boolean includeOverdue
+    ) {
         String employeeId = resolveEmployeeId(session, request);
         if (employeeId == null) return List.of();
         Optional<Employee> empOpt = employeeRepository.findById(employeeId);
@@ -54,7 +60,9 @@ public class RemindersController {
 
         List<ReminderItem> out = new ArrayList<>();
     LocalDate today = LocalDate.now();
-    LocalDate end = today.plusDays(30);
+        int window = days != null ? Math.max(0, Math.min(days, 365)) : 30;
+        boolean incOverdue = includeOverdue == null || includeOverdue;
+        LocalDate end = today.plusDays(window);
 
         // Leave reminders: upcoming approved leaves within next 30 days
         for (LeaveRequest lr : leaveRequestRepository.findByEmployee(emp)) {
@@ -91,19 +99,46 @@ public class RemindersController {
             }
         }
 
-        // Persisted reminders: include upcoming (due date within next 30 days) and Pending status
-        List<Reminder> persisted = reminderRepository.findByEmployeeAndDueDateBetween(emp, today, end);
-        for (Reminder r : persisted) {
+        // Persisted reminders: include Pending reminders for this employee.
+        // - If includeOverdue=true (default), show overdue items too.
+        // - If due date is null, include as informational.
+        for (Reminder r : reminderRepository.findByEmployee(emp)) {
             String status = r.getStatus();
-            if (status == null || status.equalsIgnoreCase("Pending")) {
+            if (status != null && !status.equalsIgnoreCase("Pending")) continue;
+            LocalDate due = r.getDueDate();
+            if (due == null) {
                 out.add(new ReminderItem(
                         "custom",
                         r.getTitle(),
                         r.getDescription(),
-                        r.getDueDate(),
+                        null,
                         r.getSeverity() == null || r.getSeverity().isBlank() ? "info" : r.getSeverity().toLowerCase()
                 ));
+                continue;
             }
+            if (due.isBefore(today)) {
+                if (!incOverdue) continue;
+                out.add(new ReminderItem(
+                        "custom",
+                        r.getTitle(),
+                        r.getDescription(),
+                        due,
+                        "urgent"
+                ));
+            } else if (!due.isAfter(end)) {
+                String sev;
+                if (due.isBefore(today.plusDays(3))) sev = "urgent";
+                else if (due.isBefore(today.plusDays(10))) sev = "warning";
+                else sev = (r.getSeverity() == null || r.getSeverity().isBlank()) ? "info" : r.getSeverity().toLowerCase();
+                out.add(new ReminderItem(
+                        "custom",
+                        r.getTitle(),
+                        r.getDescription(),
+                        due,
+                        sev
+                ));
+            }
+            // else: due after window -> skip
         }
 
         out.sort(Comparator.comparing(ReminderItem::getDueDate, Comparator.nullsLast(Comparator.naturalOrder())));

@@ -17,6 +17,10 @@ public class SystemLogService {
         return systemLogRepository.findAll();
     }
 
+    public List<SystemLog> getRecentLogs() {
+        return systemLogRepository.findTop10ByOrderByTimestampDesc();
+    }
+
     public SystemLog addLog(SystemLog log) {
         return systemLogRepository.save(log);
     }

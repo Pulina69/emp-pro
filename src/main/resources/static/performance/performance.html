@@ -6,6 +6,7 @@
     <title>Performance Management - Employee Management System</title>
     <link rel="stylesheet" href="../styles.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- toolbar iframe -->
 </head>
 <body>
     <div class="container">
@@ -40,86 +41,104 @@
             <div class="module active">
                 <div class="module-header">
                     <h2><i class="fas fa-chart-line"></i> Performance Management</h2>
-                    <button class="btn btn-primary">New Review</button>
                 </div>
 
-                <div class="performance-tabs">
-                    <button class="tab-btn active" onclick="showTab('kpi')">KPI Tracking</button>
-                    <button class="tab-btn" onclick="showTab('reviews')">Performance Reviews</button>
-                    <button class="tab-btn" onclick="showTab('feedback')">Feedback</button>
-                </div>
-
-                <div id="kpi" class="tab-content active">
+                <div id="kpi">
                     <div class="kpi-dashboard">
-                        <div class="kpi-cards">
-                            <div class="kpi-card">
-                                <h3>pulina</h3>
-                                <div class="kpi-progress">
-                                    <div class="progress-item">
-                                        <span>Sales Target</span>
-                                        <div class="progress-bar">
-                                            <div class="progress" style="width: 85%"></div>
-                                        </div>
-                                        <span>85%</span>
-                                    </div>
-                                    <div class="progress-item">
-                                        <span>Project Completion</span>
-                                        <div class="progress-bar">
-                                            <div class="progress" style="width: 92%"></div>
-                                        </div>
-                                        <span>92%</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        <div id="kpi-cards" class="kpi-cards"></div>
+                        <div id="kpi-empty" class="empty-state" style="display:none;">No KPIs found.</div>
                     </div>
                 </div>
 
-                <div id="reviews" class="tab-content">
+                <div id="reviews">
                     <div class="review-schedule">
-                        <h3>Upcoming Reviews</h3>
-                        <div class="review-item">
-                            <div class="review-info">
-                                <h4>pulina - Annual Review</h4>
-                                <p>Due: January 15, 2025</p>
-                                <p>Reviewer: pethvan</p>
-                            </div>
-                            <div class="review-actions">
-                                <button class="btn btn-primary">Start Review</button>
-                                <button class="btn btn-secondary">Schedule</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="feedback" class="tab-content">
-                    <div class="feedback-system">
-                        <h3>Employee Feedback</h3>
-                        <button class="btn btn-primary">Give Feedback</button>
-                        
-                        <div class="feedback-list">
-                            <div class="feedback-item">
-                                <div class="feedback-header">
-                                    <h4>Feedback for pulina</h4>
-                                    <span class="feedback-date">Dec 15, 2024</span>
-                                </div>
-                                <p>Excellent work on the recent project. Great leadership skills demonstrated.</p>
-                                <div class="feedback-rating">
-                                    <span>Rating: </span>
-                                    <div class="stars">
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        <h3>My Reviews</h3>
+                        <div id="review-list"></div>
+                        <div id="review-empty" class="empty-state" style="display:none;">No reviews yet.</div>
                     </div>
                 </div>
             </div>
         </main>
     </div>
+            <script>
+            async function fetchJson(url) {
+                const res = await fetch(url, { credentials: 'include' });
+                if (!res.ok) throw new Error(await res.text().catch(() => res.statusText));
+                return res.json();
+            }
+
+            function pct(actual, target) {
+                const a = parseFloat(actual); const t = parseFloat(target);
+                if (isNaN(a) || isNaN(t) || t === 0) return null;
+                return Math.max(0, Math.min(100, Math.round((a / t) * 100)));
+            }
+
+            function renderKpis(kpis) {
+                const wrap = document.getElementById('kpi-cards');
+                const empty = document.getElementById('kpi-empty');
+                wrap.innerHTML = '';
+                if (!kpis || kpis.length === 0) { empty.style.display = 'block'; return; }
+                empty.style.display = 'none';
+                kpis.forEach(k => {
+                    const p = pct(k.actual, k.target);
+                    const card = document.createElement('div');
+                    card.className = 'kpi-card';
+                    card.innerHTML = `
+                        <h3>${k.name ?? 'KPI'}</h3>
+                        <div class="kpi-progress">
+                            <div class="progress-item">
+                                <span>${k.reviewPeriod ?? ''}</span>
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: ${p ?? 0}%"></div>
+                                </div>
+                                <span>${p ?? '-'}%</span>
+                            </div>
+                            <div class="progress-item"><span>Target</span><span>${k.target ?? '-'}</span></div>
+                            <div class="progress-item"><span>Actual</span><span>${k.actual ?? '-'}</span></div>
+                        </div>`;
+                    wrap.appendChild(card);
+                });
+            }
+
+                    function renderReviews(reviews) {
+                const list = document.getElementById('review-list');
+                const empty = document.getElementById('review-empty');
+                list.innerHTML = '';
+                if (!reviews || reviews.length === 0) { empty.style.display = 'block'; return; }
+                empty.style.display = 'none';
+                reviews.forEach(r => {
+                    const item = document.createElement('div');
+                    item.className = 'review-item';
+                    const date = r.reviewDate ?? '';
+                    item.innerHTML = `
+                        <div class="review-info">
+                            <h4>${r.goals ? r.goals : 'Performance Review'}</h4>
+                            <p>Date: ${date}</p>
+                            <p>Rating: ${r.rating ?? '-'}</p>
+                            <p>Comments: ${r.comments ?? ''}</p>
+                        </div>
+                            `;
+                    list.appendChild(item);
+                });
+            }
+
+            async function loadData() {
+                try {
+                    const [kpis, reviews] = await Promise.all([
+                        fetchJson('/api/kpis/me'),
+                        fetchJson('/api/performance-reviews/me')
+                    ]);
+                    renderKpis(kpis);
+                    renderReviews(reviews);
+                } catch (e) {
+                    console.error('Failed to load performance data', e);
+                    // Show empties
+                    renderKpis([]);
+                    renderReviews([]);
+                }
+            }
+
+            document.addEventListener('DOMContentLoaded', loadData);
+        </script>
 </body>
 </html>

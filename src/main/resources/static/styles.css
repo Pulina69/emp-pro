@@ -1643,16 +1643,58 @@ body.login-page {
 }
 
 /* Admin Dashboard Styles */
-body.admin-dashboard {
+/* Base theme variables (Classic) apply to all pages */
+body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-    background-color: #f5f7fa;
+    --bg: #f5f7fa;
+    --header-bg: #ffffff;
+    --header-text: #2c3e50;
+    --card-bg: #ffffff;
+    --card-border: #e9ecef;
+    --text: #2c3e50;
+    --muted: #6c757d;
+    --accent: #3498db;
+    --shadow: 0 4px 20px rgba(0,0,0,0.05);
+    background: var(--bg);
     margin: 0;
+}
+
+/* Page layout defaults for pages that use centered content */
+body.admin-dashboard {
     display: flex;
     flex-direction: column;
     align-items: center;
     min-height: 100vh;
     padding: 20px;
     box-sizing: border-box;
+}
+
+/* Slate (dark) theme */
+body.theme-slate,
+body.admin-dashboard.theme-slate {
+    --bg: #0f172a; /* slate-900 */
+    --header-bg: #0b1220;
+    --header-text: #e5e7eb; /* gray-200 */
+    --card-bg: #111827; /* gray-900 */
+    --card-border: #1f2937; /* gray-800 */
+    --text: #e5e7eb;
+    --muted: #9ca3af;
+    --accent: #60a5fa;
+    --shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+/* Aurora (gradient + glass) theme */
+body.theme-aurora,
+body.admin-dashboard.theme-aurora {
+    --bg: linear-gradient(135deg, #0f172a 0%, #0e7490 50%, #3730a3 100%);
+    --header-bg: rgba(17, 24, 39, 0.6);
+    --header-text: #e5e7eb;
+    --card-bg: rgba(255,255,255,0.08);
+    --card-border: rgba(255,255,255,0.12);
+    --text: #f3f4f6;
+    --muted: #d1d5db;
+    --accent: #a78bfa;
+    --shadow: 0 20px 50px rgba(0,0,0,0.35);
 }
 
 .dashboard-header {
@@ -1662,16 +1704,17 @@ body.admin-dashboard {
     justify-content: space-between;
     align-items: center;
     padding: 1.2rem 2rem;
-    background: white;
+    background: var(--header-bg);
     border-radius: 12px;
-    color: #2c3e50;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-    border: 1px solid #e9ecef;
+    color: var(--header-text);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--card-border);
 }
 
+.dashboard-header .header-btn,
 .dashboard-header .logout-btn {
-    background-color: #2c3e50;
-    color: white;
+    background-color: var(--text);
+    color: var(--header-bg);
     padding: 0.6rem 1.2rem;
     border-radius: 6px;
     text-decoration: none;
@@ -1681,9 +1724,26 @@ body.admin-dashboard {
     transition: background-color 0.3s ease;
 }
 
+.dashboard-header .header-btn:hover,
 .dashboard-header .logout-btn:hover {
-    background-color: #46637f;
+    background-color: var(--accent);
 }
+
+/* Generic header button usable outside dashboard header */
+.header-btn {
+    background-color: var(--text);
+    color: var(--header-bg);
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background-color 0.3s ease;
+}
+.header-btn:hover { background-color: var(--accent); }
+
+/* (Removed) Fallback floating toolbar styles were deleted since toolbar is no longer used */
 
 .dashboard-header h1 {
     margin: 0;
@@ -1707,21 +1767,23 @@ body.admin-dashboard {
 }
 
 .chart-widget {
-    background: white;
-    border: 1px solid #e9ecef;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
     border-radius: 12px;
     padding: 20px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    box-shadow: var(--shadow);
     display: flex;
     flex-direction: column;
     align-items: center;
-    color: #2c3e50;
+    color: var(--text);
+    backdrop-filter: saturate(120%) blur(6px);
 }
 
 .chart-widget h3 {
     margin-top: 0;
     text-align: center;
     font-weight: 500;
+    color: var(--text);
 }
 
 .static-pie-chart {
@@ -1793,7 +1855,28 @@ body.admin-dashboard {
     display: flex;
     align-items: center;
     font-size: 13px;
+    color: var(--muted);
 }
+
+/* Recent activity list */
+.log-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.log-list li {
+    display: grid;
+    grid-template-columns: 160px 1fr 160px;
+    gap: 10px;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--card-border);
+    color: var(--text);
+}
+.log-list li:last-child { border-bottom: none; }
+.log-time { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 12px; color: var(--muted); }
+.log-action { font-size: 14px; }
+.log-user { text-align: right; font-size: 12px; color: var(--muted); }
 
 .legend-color {
     width: 12px;
@@ -1855,9 +1938,25 @@ body.admin-dashboard {
 .form-control:focus {
     color: #495057;
     background-color: #fff;
-    border-color: #80bdff;
+    border-color: var(--accent);
     outline: 0;
-    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+}
+
+/* KPI strips and cards (admin dashboard) */
+.kpi-strip .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    color: var(--text);
+    box-shadow: var(--shadow);
+}
+
+/* Glass effect intensifier for aurora theme */
+body.admin-dashboard.theme-aurora .chart-widget,
+body.admin-dashboard.theme-aurora .kpi-strip .card,
+body.admin-dashboard.theme-aurora .dashboard-header {
+    backdrop-filter: blur(10px) saturate(140%);
 }
 
 /* Table Responsive */

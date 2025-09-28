@@ -1,6 +1,7 @@
 package com.example.pg111.service;
 
 import com.example.pg111.model.Kpi;
+import com.example.pg111.model.Employee;
 import com.example.pg111.repository.KpiRepository;
 import org.springframework.stereotype.Service;
 import java.util.List;
@@ -19,5 +20,9 @@ public class KpiService {
 
     public Kpi addKpi(Kpi kpi) {
         return kpiRepository.save(kpi);
+    }
+
+    public List<Kpi> getKpisByEmployee(Employee employee) {
+        return kpiRepository.findByEmployee(employee);
     }
 }

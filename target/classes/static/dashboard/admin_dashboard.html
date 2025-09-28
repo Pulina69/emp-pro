@@ -7,16 +7,38 @@
     <link rel="stylesheet" href="../styles.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- toolbar iframe: no JS, no theme override -->
 </head>
 <body class="admin-dashboard">
     <header class="dashboard-header">
-        <h1>Admin Dashboard</h1>
-        <a href="../index.html" class="logout-btn">
-            <i class="fas fa-sign-out-alt"></i> Logout
-        </a>
+        <div class="brand" style="display:flex; flex-direction:column; gap:4px;">
+            <h1 style="margin:0;">Admin Dashboard</h1>
+            <small id="sessionUser" style="opacity:0.8;"></small>
+        </div>
+        <nav class="actions" style="display:flex; align-items:center; gap:12px;">
+            <label for="themeSelect" style="font-size:12px; opacity:0.8;">Theme</label>
+            <select id="themeSelect" class="form-control" style="min-width: 130px; padding: 6px 10px;">
+                <option value="classic">Classic</option>
+                <option value="slate">Slate</option>
+                <option value="aurora">Aurora</option>
+            </select>
+            <a href="/logout" class="logout-btn" title="Logout">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </nav>
     </header>
 
     <div class="main-content admin-dashboard">
+        <!-- KPI strip -->
+        <div id="kpiStrip" class="kpi-strip" style="display:grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 16px;"></div>
+
+        <!-- Pending approvals -->
+        <div class="chart-container" style="margin-bottom: 16px;">
+            <div class="chart-widget">
+                <h3>Pending Approvals</h3>
+                <div id="pendingApprovals" class="kpi-strip" style="display:grid; grid-template-columns: repeat(3, 1fr); gap: 12px;"></div>
+            </div>
+        </div>
         <div class="chart-container">
             <div class="chart-widget">
                 <h3>Employee Distribution</h3>
@@ -39,32 +61,190 @@
                 <ul id="performanceRatingsLegend" class="chart-legend"></ul>
             </div>
         </div>
+
+        <!-- Admin-only Account Settings -->
+        <div class="chart-container" style="margin-top: 24px;">
+            <div class="chart-widget" style="max-width: 520px;">
+                <h3>My Admin Account</h3>
+                <div id="adminAccountInfo" class="message info" style="margin-bottom: 10px;">Loading account…</div>
+
+                <div class="card" style="padding: 12px;">
+                    <h4 style="margin: 0 0 8px 0;">Change Password</h4>
+                    <form id="adminPasswordForm">
+                        <div class="form-group">
+                            <label for="adminNewPassword">New Password</label>
+                            <input type="password" id="adminNewPassword" class="form-control" placeholder="Enter new password" required />
+                        </div>
+                        <button type="submit" class="btn btn-primary">Update Password</button>
+                        <span id="adminPwMsg" class="message" style="display:none; margin-left: 8px;"></span>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="chart-container" style="margin-top: 24px;">
+            <div class="chart-widget" style="width:100%; max-width: 900px;">
+                <h3>Recent Activity</h3>
+                <ul id="recentLogs" class="log-list"></ul>
+            </div>
+        </div>
     </div>
 <script>
 (async function(){
+    // Theme init and persistence
+    const root = document.body;
+    function applyTheme(theme) {
+        root.classList.remove('theme-slate', 'theme-aurora');
+        if (theme === 'slate') root.classList.add('theme-slate');
+        if (theme === 'aurora') root.classList.add('theme-aurora');
+    }
+    const savedTheme = localStorage.getItem('ems.admin.theme') || 'classic';
+    applyTheme(savedTheme);
+    const themeSelect = document.getElementById('themeSelect');
+    if (themeSelect) {
+        themeSelect.value = savedTheme;
+        themeSelect.addEventListener('change', (e) => {
+            const val = e.target.value;
+            applyTheme(val);
+            localStorage.setItem('ems.admin.theme', val);
+        });
+    }
+
+    // Chart palette uses CSS accent color first
+    const cssAccent = getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#1f77b4';
+    const palette = [cssAccent,'#d62728','#2ca02c','#ffbf00','#9467bd','#ff7f0e','#17becf','#8c564b'];
+    function buildChart(canvasId, legendId, map, type='doughnut') {
+        const labels = Object.keys(map||{});
+        const values = Object.values(map||{});
+        const colors = palette.slice(0, labels.length);
+        const ctx = document.getElementById(canvasId).getContext('2d');
+        new Chart(ctx, { type, data: { labels, datasets:[{ data: values, backgroundColor: colors }]}, options:{ responsive:true, plugins:{ legend:{ display:false }}}});
+        const ul = document.getElementById(legendId);
+        ul.innerHTML = labels.map((l,i)=>`<li><span class="legend-color" style="background-color: ${colors[i]}"></span>${l} (${values[i]})</li>`).join('');
+    }
+
     try {
-        const res = await fetch('/api/dashboard/admin-chart-data');
-        if(!res.ok) throw new Error('Failed to load chart data');
-        const data = await res.json();
-
-        const palette = ['#1f77b4','#d62728','#2ca02c','#ffbf00','#9467bd','#ff7f0e','#17becf','#8c564b'];
-
-        function buildChart(canvasId, legendId, map, type='doughnut') {
-            const labels = Object.keys(map);
-            const values = Object.values(map);
-            const colors = palette.slice(0, labels.length);
-            const ctx = document.getElementById(canvasId).getContext('2d');
-            new Chart(ctx, { type, data: { labels, datasets:[{ data: values, backgroundColor: colors }]}, options:{ responsive:true, plugins:{ legend:{ display:false }}}});
-            const ul = document.getElementById(legendId);
-            ul.innerHTML = labels.map((l,i)=>`<li><span class="legend-color" style="background-color: ${colors[i]}"></span>${l} (${values[i]})</li>`).join('');
+        // KPIs
+        const totalsRes = await fetch('/api/analytics/system-totals');
+        if (totalsRes.ok) {
+            const totals = await totalsRes.json();
+            const kpi = document.getElementById('kpiStrip');
+            kpi.innerHTML = Object.entries(totals).map(([k,v])=>`
+                <div class="card" style="padding:12px; text-align:center;">
+                    <div style="font-size:12px; color:#666;">${k}</div>
+                    <div style="font-size:22px; font-weight:700;">${v}</div>
+                </div>
+            `).join('');
         }
 
-        buildChart('employeeDistributionChart','employeeDistributionLegend', data.employeeDistribution);
-        buildChart('recruitmentPipelineChart','recruitmentPipelineLegend', data.recruitmentPipeline, 'doughnut');
-        buildChart('leaveOverviewChart','leaveOverviewLegend', data.leaveOverview, 'pie');
-        buildChart('performanceRatingsChart','performanceRatingsLegend', data.performanceRatings, 'doughnut');
-    } catch(e){
+        // Pending approvals snapshot
+        const pendingRes = await fetch('/api/analytics/pending-approvals');
+        if (pendingRes.ok) {
+            const snap = await pendingRes.json();
+            const cont = document.getElementById('pendingApprovals');
+            cont.innerHTML = Object.entries(snap).map(([k,v])=>`
+                <div class="card" style="padding:12px; text-align:center;">
+                    <div style="font-size:12px; color:#666;">${k}</div>
+                    <div style="font-size:20px; font-weight:700;">${v}</div>
+                </div>
+            `).join('');
+        }
+
+        const [empDistRes, recrRes, perfRes, leaveRes] = await Promise.all([
+            fetch('/api/analytics/employee-distribution'),
+            fetch('/api/analytics/recruitment-pipeline'),
+            fetch('/api/analytics/performance-ratings'),
+            fetch('/api/analytics/leave-overview')
+        ]);
+        if (!empDistRes.ok || !recrRes.ok || !perfRes.ok || !leaveRes.ok) throw new Error('Failed to load analytics data');
+        const [empDist, recr, perf, leave] = await Promise.all([
+            empDistRes.json(), recrRes.json(), perfRes.json(), leaveRes.json()
+        ]);
+
+        buildChart('employeeDistributionChart','employeeDistributionLegend', empDist);
+        buildChart('recruitmentPipelineChart','recruitmentPipelineLegend', recr, 'doughnut');
+        buildChart('performanceRatingsChart','performanceRatingsLegend', perf, 'doughnut');
+
+    buildChart('leaveOverviewChart','leaveOverviewLegend', leave , 'pie');
+    } catch(e) {
         console.error(e);
+    }
+
+    // Admin account settings wiring
+    try {
+        const infoBox = document.getElementById('adminAccountInfo');
+        const pwForm = document.getElementById('adminPasswordForm');
+        if (!infoBox || !pwForm) return; // in case markup changes
+
+        const sessRes = await fetch('/api/session/me');
+        if (!sessRes.ok) throw new Error('Failed to load session');
+        const sess = await sessRes.json();
+        const username = sess?.session?.username;
+        const role = (sess?.session?.role || '').toLowerCase();
+        // Fill header session label if present
+        const headerUser = document.getElementById('sessionUser');
+        if (headerUser && username) headerUser.textContent = `Signed in as ${username} (${role})`;
+        if (!username) {
+            infoBox.className = 'message error';
+            infoBox.textContent = 'Not signed in.';
+            return;
+        }
+        if (role !== 'admin') {
+            // Hide panel for non-admins
+            infoBox.parentElement.parentElement.style.display = 'none';
+            return;
+        }
+        infoBox.className = 'message success';
+        infoBox.textContent = `Signed in as ${username} (Admin)`;
+
+        // Change password handler
+        pwForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const msg = document.getElementById('adminPwMsg');
+            msg.style.display = 'none';
+            const newPw = document.getElementById('adminNewPassword').value;
+            if (!newPw) return;
+            try {
+                const res = await fetch(`/api/users/${encodeURIComponent(username)}/password`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ password: newPw })
+                });
+                if (!res.ok) throw new Error(await res.text());
+                msg.className = 'message success';
+                msg.textContent = 'Password updated.';
+                msg.style.display = 'inline-block';
+                pwForm.reset();
+            } catch (err) {
+                msg.className = 'message error';
+                msg.textContent = 'Failed to update password.';
+                msg.style.display = 'inline-block';
+            }
+        });
+    } catch (e) {
+        // Non-fatal, charts still render
+        console.warn('Admin account panel unavailable:', e);
+    }
+
+    // Recent logs widget
+    try {
+        const res = await fetch('/api/system-logs/recent');
+        if (res.ok) {
+            const logs = await res.json();
+            const ul = document.getElementById('recentLogs');
+            if (ul) {
+                ul.innerHTML = logs.map(l => `
+                    <li>
+                        <span class="log-time">${new Date(l.timestamp || l.time || Date.now()).toLocaleString()}</span>
+                        <span class="log-action">${l.action || l.message || ''}</span>
+                        <span class="log-user">${l.username || l.user || ''}</span>
+                    </li>
+                `).join('');
+            }
+        }
+    } catch (e) {
+        console.warn('Recent logs unavailable:', e);
     }
 })();
 </script>

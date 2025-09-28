@@ -91,6 +91,33 @@ public class UserManagementController {
         return ResponseEntity.ok(userToDto(u));
     }
 
+    // Create an Admin user without linking to an employee
+    @PostMapping("/create-admin")
+    public ResponseEntity<?> createAdmin(@RequestBody Map<String, Object> body) {
+        String username = (String) body.get("username");
+        String password = (String) body.getOrDefault("password", "password");
+        String status = (String) body.getOrDefault("status", "Active");
+        if (username == null || username.isBlank()) {
+            return ResponseEntity.badRequest().body("username is required");
+        }
+        if (userRepository.existsById(username)) {
+            return ResponseEntity.status(409).body("Username already exists");
+        }
+        Role adminRole = roleRepository.findByName("Admin").orElse(null);
+        if (adminRole == null) {
+            return ResponseEntity.status(500).body("Role 'Admin' not found. Please seed roles first.");
+        }
+        User user = new User();
+        user.setUsername(username);
+        user.setPassword(password);
+        user.setRole(adminRole);
+        user.setStatus(status);
+        user.setEmployee(null); // explicitly no employee link
+        user.setLastLogin(null);
+        userRepository.save(user);
+        return ResponseEntity.ok(userToDto(user));
+    }
+
     @PatchMapping("/{username}/password")
     public ResponseEntity<?> updatePassword(@PathVariable String username, @RequestBody Map<String,String> body){
         return userRepository.findById(username).map(u->{
@@ -98,6 +125,48 @@ public class UserManagementController {
             userRepository.save(u);
             return ResponseEntity.ok("Password updated");
         }).orElseGet(()->ResponseEntity.notFound().build());
+    }
+
+    // Change username (primary key). This will:
+    // 1) Ensure new username is available
+    // 2) Update system logs to new username
+    // 3) Clone user to new username and delete old record
+    @PatchMapping("/{username}/username")
+    @Transactional
+    public ResponseEntity<?> changeUsername(@PathVariable String username, @RequestBody Map<String, String> body) {
+        String newUsername = body.get("newUsername");
+        if (newUsername == null || newUsername.isBlank()) {
+            return ResponseEntity.badRequest().body("newUsername is required");
+        }
+        if (username.equals(newUsername)) {
+            return ResponseEntity.badRequest().body("newUsername must be different");
+        }
+        if (userRepository.existsById(newUsername)) {
+            return ResponseEntity.status(409).body("Target username already exists");
+        }
+        return userRepository.findById(username).map(oldUser -> {
+            // Update system logs first to maintain referential consistency
+            try {
+                systemLogRepository.updateUsername(username, newUsername);
+            } catch (Exception ex) {
+                // Not fatal if logs table has no matching rows, proceed
+            }
+
+            // Create new user with copied fields
+            User newUser = new User();
+            newUser.setUsername(newUsername);
+            newUser.setPassword(oldUser.getPassword());
+            newUser.setRole(oldUser.getRole());
+            newUser.setEmployee(oldUser.getEmployee());
+            newUser.setStatus(oldUser.getStatus());
+            newUser.setLastLogin(oldUser.getLastLogin());
+            userRepository.save(newUser);
+
+            // Remove old user record
+            userRepository.delete(oldUser);
+
+            return ResponseEntity.ok(userToDto(newUser));
+        }).orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @PatchMapping("/{username}/role")
