@@ -41,27 +41,26 @@
                 <div class="stats-grid">
                     <div class="stat-card">
                         <div class="stat-icon"><i class="fas fa-money-check-alt"></i></div>
-                        <div class="stat-info"><h3>Total Payroll (Month)</h3><p class="stat-number">$150,000</p></div>
+                        <div class="stat-info"><h3>Total Payroll (Month)</h3><p id="total-payroll" class="stat-number">$0</p></div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-icon"><i class="fas fa-file-invoice-dollar"></i></div>
-                        <div class="stat-info"><h3>Payslips Generated</h3><p class="stat-number">247</p></div>
+                        <div class="stat-info"><h3>Payslips Generated</h3><p id="payslips-generated" class="stat-number">0</p></div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-icon"><i class="fas fa-calculator"></i></div>
-                        <div class="stat-info"><h3>Pending Calculations</h3><p class="stat-number">15</p></div>
+                        <div class="stat-info"><h3>Pending Calculations</h3><p id="pending-calculations" class="stat-number">0</p></div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-icon"><i class="fas fa-chart-pie"></i></div>
-                        <div class="stat-info"><h3>Department Costs (IT)</h3><p class="stat-number">$45,000</p></div>
+                        <div class="stat-info"><h3>Department Costs (IT)</h3><p class="stat-number">—</p></div>
                     </div>
                 </div>
-                <div class="dashboard-widgets">
+                                <div class="dashboard-widgets">
                     <div class="widget">
                         <h3>Payroll Status</h3>
                         <ul class="activity-list">
-                            <li><i class="fas fa-check-circle text-success"></i> July payroll processed.</li>
-                            <li><i class="fas fa-spinner text-warning"></i> August payroll pending.</li>
+                                                        <li><i class="fas fa-info-circle"></i> Data reflects current month.</li>
                         </ul>
                     </div>
                     <div class="widget">
@@ -77,5 +76,23 @@
             </div>
         </main>
     </div>
+        <script>
+            function fmtCurrency(n) {
+                return new Intl.NumberFormat(undefined, { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n || 0);
+            }
+            async function loadFinanceMetrics() {
+                try {
+                    const res = await fetch('/api/finance/metrics', { credentials: 'include' });
+                    if (!res.ok) throw new Error(await res.text().catch(() => res.statusText));
+                    const m = await res.json();
+                    document.getElementById('total-payroll').textContent = fmtCurrency(m.totalPayroll);
+                    document.getElementById('payslips-generated').textContent = m.payslipsGenerated ?? 0;
+                    document.getElementById('pending-calculations').textContent = m.pendingCalculations ?? 0;
+                } catch (e) {
+                    console.error('Failed to load finance metrics', e);
+                }
+            }
+            document.addEventListener('DOMContentLoaded', loadFinanceMetrics);
+        </script>
 </body>
 </html>

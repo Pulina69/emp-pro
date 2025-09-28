@@ -17,8 +17,8 @@
                     <h1>EMS Pro</h1>
                 </div>
                 <div class="user-info">
-                    <span>Welcome, Manager</span>
-                       <a class="logout-btn" href="../index.html" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
+                    <span id="welcomeLabel">Welcome, Manager</span>
+                    <a class="logout-btn" href="/logout" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
                 </div>
             </div>
         </header>
@@ -44,39 +44,125 @@
                 <div class="stats-grid">
                     <div class="stat-card">
                         <div class="stat-icon"><i class="fas fa-users"></i></div>
-                        <div class="stat-info"><h3>Team Size</h3><p class="stat-number">12</p></div>
+                        <div class="stat-info"><h3>Team Size</h3><p class="stat-number" id="teamSize">—</p></div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-icon"><i class="fas fa-user-clock"></i></div>
-                        <div class="stat-info"><h3>Present Today</h3><p class="stat-number">10</p></div>
+                        <div class="stat-info"><h3>Present Today</h3><p class="stat-number" id="presentToday">—</p></div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-icon"><i class="fas fa-calendar-alt"></i></div>
-                        <div class="stat-info"><h3>Pending Leave Approvals</h3><p class="stat-number">2</p></div>
+                        <div class="stat-info"><h3>Pending Leave Approvals</h3><p class="stat-number" id="pendingLeaves">—</p></div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-icon"><i class="fas fa-clipboard-list"></i></div>
-                        <div class="stat-info"><h3>Pending Reviews</h3><p class="stat-number">3</p></div>
+                        <div class="stat-info"><h3>Pending Reviews</h3><p class="stat-number" id="pendingReviews">—</p></div>
                     </div>
                 </div>
                 <div class="dashboard-widgets">
                     <div class="widget">
                         <h3>Team Attendance</h3>
-                        <ul class="activity-list">
-                            <li><i class="fas fa-sign-out-alt text-danger"></i> Alex Chen is on Sick Leave.</li>
-                            <li><i class="fas fa-sign-out-alt text-danger"></i> Sarah Wilson is on Annual Leave.</li>
-                        </ul>
+                        <ul class="activity-list" id="teamAttendanceList"></ul>
                     </div>
                     <div class="widget">
                         <h3>Upcoming Performance Reviews</h3>
-                        <ul class="reminder-list">
-                            <li><i class="fas fa-user-tie"></i> John Smith - Mid-Year Review - Aug 15</li>
-                            <li><i class="fas fa-user-tie"></i> Emma Davis - Probation Review - Aug 20</li>
-                        </ul>
+                        <ul class="reminder-list" id="upcomingReviewsList"></ul>
                     </div>
                 </div>
             </div>
         </main>
     </div>
+    <script>
+    (async function(){
+        // Helper
+        const $ = (id) => document.getElementById(id);
+        const todayStr = new Date().toISOString().slice(0,10);
+
+        // Welcome label from session
+        try {
+            const sres = await fetch('/api/session/me');
+            if (sres.ok) {
+                const s = await sres.json();
+                const u = s?.session?.username || s?.cookies?.username;
+                const r = s?.session?.role;
+                if (u && $('welcomeLabel')) {
+                    $('welcomeLabel').textContent = `Welcome, ${r ? r : 'Manager'}: ${u}`;
+                }
+            }
+        } catch (_) {}
+
+        // Load KPIs
+        try {
+            // Team size
+            const totalsRes = await fetch('/api/analytics/system-totals');
+            if (totalsRes.ok) {
+                const totals = await totalsRes.json();
+                if (totals && typeof totals["Employees"] !== 'undefined') $('teamSize').textContent = totals["Employees"];
+            }
+
+            // Present today
+            const attRes = await fetch(`/api/attendance/day?date=${todayStr}`);
+            if (attRes.ok) {
+                const list = await attRes.json();
+                const present = (list || []).filter(a => (a.status||'').toLowerCase()==='present').length;
+                $('presentToday').textContent = present;
+            }
+
+            // Pending leaves and reviews
+            const pendRes = await fetch('/api/analytics/pending-approvals');
+            if (pendRes.ok) {
+                const m = await pendRes.json();
+                const leaves = m['Leave Pending'] ?? m['leave pending'] ?? 0;
+                $('pendingLeaves').textContent = leaves;
+                const reviews = m['Reviews Due Soon'] ?? m['reviews due soon'] ?? 0;
+                $('pendingReviews').textContent = reviews;
+            }
+        } catch (e) { console.warn('Manager KPIs load failed', e); }
+
+        // Team attendance list (show non-present employees today)
+        try {
+            const res = await fetch(`/api/attendance/day/with-absent?date=${todayStr}`);
+            if (res.ok) {
+                const list = await res.json();
+                const items = (list||[])
+                    .filter(a => (a.status||'').toLowerCase() !== 'present')
+                    .slice(0, 8)
+                    .map(a => {
+                        const emp = a.employee || {};
+                        const name = [emp.firstName, emp.lastName].filter(Boolean).join(' ') || emp.id || 'Employee';
+                        const status = (a.status || 'Unknown');
+                        const icon = status.toLowerCase()==='absent' ? 'fa-user-times text-danger' : 'fa-sign-out-alt text-warning';
+                        return `<li><i class="fas ${icon}"></i> ${name} is ${status}.</li>`;
+                    }).join('');
+                $('teamAttendanceList').innerHTML = items || '<li>No absences today.</li>';
+            }
+        } catch (e) { console.warn('Attendance list failed', e); }
+
+        // Upcoming performance reviews (next 30 days)
+        try {
+            const res = await fetch('/api/performance-reviews');
+            if (res.ok) {
+                const list = await res.json();
+                const now = new Date();
+                const in30 = new Date(Date.now() + 30*24*3600*1000);
+                const upcoming = (list||[])
+                    .filter(r => r.reviewDate)
+                    .filter(r => {
+                        const d = new Date(r.reviewDate);
+                        return d >= now && d <= in30;
+                    })
+                    .sort((a,b)=> new Date(a.reviewDate) - new Date(b.reviewDate))
+                    .slice(0,8)
+                    .map(r => {
+                        const emp = r.employee || {};
+                        const name = [emp.firstName, emp.lastName].filter(Boolean).join(' ') || emp.id || 'Employee';
+                        const d = new Date(r.reviewDate).toLocaleDateString();
+                        return `<li><i class="fas fa-user-tie"></i> ${name} - Performance Review - ${d}</li>`;
+                    }).join('');
+                $('upcomingReviewsList').innerHTML = upcoming || '<li>No reviews in the next 30 days.</li>';
+            }
+        } catch (e) { console.warn('Upcoming reviews failed', e); }
+    })();
+    </script>
 </body>
 </html>

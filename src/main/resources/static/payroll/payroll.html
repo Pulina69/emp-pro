@@ -40,16 +40,11 @@
             <div class="module active">
                 <div class="module-header">
                     <h2><i class="fas fa-money-bill-wave"></i> Payroll & Finance</h2>
-                    <div class="header-actions">
-                        <button class="btn btn-primary">Generate Payslips</button>
-                        <button class="btn btn-secondary">Export Reports</button>
-                    </div>
+                    <div class="header-actions"></div>
                 </div>
 
                 <div class="payroll-tabs">
-                    <button class="tab-btn active">Salary Management</button>
-                    <button class="tab-btn">Payslips</button>
-                    <button class="tab-btn">Reports</button>
+                    <button class="tab-btn active" data-tab="salary">Salary Management</button>
                 </div>
 
                 <div id="salary" class="tab-content active">
@@ -57,15 +52,15 @@
                         <div class="salary-stats">
                             <div class="stat-card">
                                 <h3>Total Payroll</h3>
-                                <p class="amount">$2,45,000</p>
+                                <p id="stat-total" class="amount">$0</p>
                             </div>
                             <div class="stat-card">
                                 <h3>Average Salary</h3>
-                                <p class="amount">$4,500</p>
+                                <p id="stat-average" class="amount">$0</p>
                             </div>
                             <div class="stat-card">
                                 <h3>Bonuses Paid</h3>
-                                <p class="amount">$25,000</p>
+                                <p id="stat-bonus" class="amount">$0</p>
                             </div>
                         </div>
                     </div>
@@ -83,89 +78,121 @@
                                     <th>Actions</th>
                                 </tr>
                             </thead>
-                            <tbody>
-                                <tr>
-                                    <td>pulina</td>
-                                    <td>$4,000</td>
-                                    <td>$500</td>
-                                    <td>$200</td>
-                                    <td>$300</td>
-                                    <td>$4,400</td>
-                                    <td>
-                                        <button class="btn btn-sm">Edit</button>
-                                        <button class="btn btn-sm">Payslip</button>
-                                    </td>
-                                </tr>
+                            <tbody id="payroll-tbody">
+                                <tr><td colspan="7" style="text-align:center;color:#666;">Loading…</td></tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
 
-                <div id="payslips" class="tab-content">
-                    <div class="payslip-generator">
-                        <h3>Generate Payslips</h3>
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label>Select Month</label>
-                                <select>
-                                    <option>December 2024</option>
-                                    <option>November 2024</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label>Select Employee</label>
-                                <select>
-                                    <option>All Employees</option>
-                                    <option>pulina</option>
-                                    <option>pethvan</option>
-                                </select>
-                            </div>
-                        </div>
-                        <button class="btn btn-primary">Generate Payslips</button>
-                    </div>
-
-                    <div class="payslip-list">
-                        <div class="payslip-item">
-                            <div class="payslip-info">
-                                <h4>pulina - December 2024</h4>
-                                <p>Net Salary: $4,400</p>
-                            </div>
-                            <div class="payslip-actions">
-                                <button class="btn btn-sm">View</button>
-                                <button class="btn btn-sm">Download</button>
-                                <button class="btn btn-sm">Print</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="reports" class="tab-content">
-                    <div class="report-options">
-                        <h3>Salary Reports</h3>
-                        <div class="report-cards">
-                            <div class="report-card">
-                                <h4>Monthly Report</h4>
-                                <p>Comprehensive monthly payroll report</p>
-                                <button class="btn btn-primary">Generate PDF</button>
-                                <button class="btn btn-secondary">Export Excel</button>
-                            </div>
-                            <div class="report-card">
-                                <h4>Tax Report</h4>
-                                <p>Tax deductions and compliance report</p>
-                                <button class="btn btn-primary">Generate PDF</button>
-                                <button class="btn btn-secondary">Export Excel</button>
-                            </div>
-                            <div class="report-card">
-                                <h4>Department Wise</h4>
-                                <p>Salary breakdown by departments</p>
-                                <button class="btn btn-primary">Generate PDF</button>
-                                <button class="btn btn-secondary">Export Excel</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                
             </div>
         </main>
     </div>
+            <script>
+                let payrollCache = [];
+            function fmtCurrency(n) {
+                try { return new Intl.NumberFormat(undefined, { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n || 0); } catch { return '$' + (n||0); }
+            }
+            function parseAmount(str) {
+                if (!str) return 0;
+                const s = String(str).trim();
+                if (!s) return 0;
+                if (s.startsWith('{')) {
+                    // crude JSON-like parser without JSON.parse dependency on exact format
+                    let sum = 0;
+                    try {
+                        const obj = JSON.parse(s);
+                        for (const k in obj) if (Object.prototype.hasOwnProperty.call(obj,k)) {
+                            const v = parseFloat(obj[k]);
+                            if (!isNaN(v)) sum += v;
+                        }
+                    } catch {
+                        // fallback: strip braces/quotes and sum numbers after colon
+                        const cleaned = s.replace(/[{}"]/g,'');
+                        cleaned.split(',').forEach(part => {
+                            const kv = part.split(':');
+                            if (kv.length === 2) {
+                                const v = parseFloat(kv[1].trim());
+                                if (!isNaN(v)) sum += v;
+                            }
+                        });
+                    }
+                    return sum;
+                }
+                const n = parseFloat(s.replace(/[^0-9.-]/g,''));
+                return isNaN(n) ? 0 : n;
+            }
+            function extractBonus(str) {
+                if (!str) return 0;
+                try {
+                    const obj = JSON.parse(str);
+                    const v = parseFloat(obj.bonus);
+                    return isNaN(v) ? 0 : v;
+                } catch { return 0; }
+            }
+            function renderPayrollTable(items) {
+                const tbody = document.getElementById('payroll-tbody');
+                tbody.innerHTML = '';
+                if (!items || items.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#666;">No payroll records</td></tr>';
+                    return;
+                }
+                items.forEach(p => {
+                    const emp = p.employee || {};
+                    const empName = [emp.firstName, emp.lastName].filter(Boolean).join(' ') || emp.id || '—';
+                    const allowances = parseAmount(p.allowances);
+                    const deductions = parseAmount(p.deductions);
+                    const net = typeof p.netSalary === 'number' ? p.netSalary : (parseFloat(p.basicSalary||0) + allowances - deductions);
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${empName}</td>
+                        <td>${fmtCurrency(p.basicSalary || 0)}</td>
+                        <td>${fmtCurrency(allowances)}</td>
+                        <td>—</td>
+                        <td>${fmtCurrency(deductions)}</td>
+                        <td>${fmtCurrency(net)}</td>
+                        <td><span class="badge">${p.status || ''}</span></td>`;
+                    tbody.appendChild(tr);
+                });
+            }
+            function renderStats(items) {
+                const total = items.reduce((acc, p) => acc + (typeof p.netSalary === 'number' ? p.netSalary : 0), 0);
+                const avgBasic = items.length ? (items.reduce((acc,p)=> acc + (parseFloat(p.basicSalary)||0),0) / items.length) : 0;
+                const totalBonus = items.reduce((acc,p)=> acc + extractBonus(p.allowances), 0);
+                document.getElementById('stat-total').textContent = fmtCurrency(total);
+                document.getElementById('stat-average').textContent = fmtCurrency(avgBasic);
+                document.getElementById('stat-bonus').textContent = fmtCurrency(totalBonus);
+            }
+            async function loadPayroll() {
+                try {
+                    const res = await fetch('/api/payrolls', { credentials: 'include' });
+                    if (!res.ok) throw new Error(await res.text().catch(() => res.statusText));
+                    const data = await res.json();
+                            payrollCache = Array.isArray(data) ? data : [];
+                    renderPayrollTable(data);
+                    renderStats(data);
+                } catch (e) {
+                    console.error('Failed to load payrolls', e);
+                            payrollCache = [];
+                            renderPayrollTable(payrollCache);
+                            renderStats(payrollCache);
+                }
+            }
+                    // Header buttons removed (Generate Payslips and export), so no bindings are required here
+                    function bindHeaderButtons() {}
+            function setupTabs() {
+                        document.querySelectorAll('.payroll-tabs .tab-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const tab = btn.getAttribute('data-tab');
+                        document.querySelectorAll('.payroll-tabs .tab-btn').forEach(b=>b.classList.remove('active'));
+                        document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+                        btn.classList.add('active');
+                        document.getElementById(tab).classList.add('active');
+                    });
+                });
+            }
+                    document.addEventListener('DOMContentLoaded', () => { setupTabs(); bindHeaderButtons(); loadPayroll(); });
+        </script>
 </body>
 </html>

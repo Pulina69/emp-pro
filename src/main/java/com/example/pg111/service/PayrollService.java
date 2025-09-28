@@ -4,6 +4,8 @@ import com.example.pg111.model.Payroll;
 import com.example.pg111.repository.PayrollRepository;
 import org.springframework.stereotype.Service;
 import java.util.List;
+import java.time.YearMonth;
+import java.time.LocalDate;
 
 @Service
 public class PayrollService {
@@ -25,6 +27,19 @@ public class PayrollService {
 		double net = basic + allowances - deductions;
 		payroll.setNetSalary(net);
 		return payrollRepository.save(payroll);
+	}
+
+	public List<Payroll> findByMonth(YearMonth ym) {
+		LocalDate start = ym.atDay(1);
+		LocalDate end = ym.atEndOfMonth();
+		return payrollRepository.findByPeriodEndBetween(start, end);
+	}
+
+	public int processMonth(YearMonth ym) {
+		List<Payroll> monthPayrolls = findByMonth(ym);
+		monthPayrolls.forEach(p -> p.setStatus("Paid"));
+		payrollRepository.saveAll(monthPayrolls);
+		return monthPayrolls.size();
 	}
 
 	// Helper: parse JSON string like {"bonus":500,"other":100} or simple number

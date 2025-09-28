@@ -62,7 +62,7 @@ public class AuthController {
 			case "it" -> "/dashboard/it_dashboard.html";
 			case "employee" -> "/dashboard/employee_dashboard.html";
 			case "finance" -> "/dashboard/finance_dashboard.html";
-			case "management" -> "/dashboard/admin_dashboard.html"; // reuse admin dashboard
+			case "management", "manager" -> "/dashboard/manager_dashboard.html";
 			default -> "/dashboard/admin_dashboard.html";
 		};
 		return new RedirectView(target);

@@ -677,6 +677,16 @@ body {
     color: #0c5460;
 }
 
+/* Additional status variants used in salary history */
+.status.processed {
+    background: #d4edda;
+    color: #155724;
+}
+.status.pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
 /* Leave Management Styles */
 .leave-requests {
     margin-bottom: 2rem;
