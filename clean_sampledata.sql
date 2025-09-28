@@ -10,6 +10,7 @@ DELETE FROM leave_balances;
 DELETE FROM leave_requests;
 DELETE FROM payrolls;
 DELETE FROM performance_reviews;
+DELETE FROM reminders;
 DELETE FROM applications;
 DELETE FROM jobs;
 DELETE FROM users;
@@ -108,6 +109,12 @@ INSERT INTO attendance (employee_id, attendance_date, check_in_time, check_out_t
 INSERT INTO performance_reviews (employee_id, review_date, reviewer_id, rating, comments, goals) VALUES
 ('EMP004', '2024-06-01', 'EMP003', 4.5, 'Excellent performance, consistently meets targets.', 'Lead a small project in the next quarter.'),
 ('EMP005', '2024-06-01', 'EMP003', 4.0, 'Good work, attention to detail is improving.', 'Get certified in automated testing.');
+
+-- Insert sample reminders
+INSERT INTO reminders (employee_id, title, description, due_date, severity, status) VALUES
+('EMP005', 'Team Townhall', 'Attend the monthly team townhall', DATEADD(DAY, 5, GETDATE()), 'info', 'Pending'),
+('EMP005', 'Submit Timesheet', 'Submit timesheet for current month', DATEADD(DAY, 2, GETDATE()), 'urgent', 'Pending'),
+('EMP004', 'Complete Training', 'Finish security awareness training', DATEADD(DAY, 9, GETDATE()), 'warning', 'Pending');
 
 -- Insert sample data into 'payrolls'
 INSERT INTO payrolls (employee_id, pay_period_start, pay_period_end, basic_salary, allowances, deductions, net_salary, status) VALUES

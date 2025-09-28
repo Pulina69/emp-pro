@@ -17,7 +17,7 @@
                 </div>
                 <div class="user-info">
                     <span>Welcome, Employee</span>
-                    <a class="logout-btn" href="../index.html" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
+                    <a class="logout-btn" href="/logout" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
                 </div>
             </div>
         </header>
@@ -41,35 +41,72 @@
                 <div class="stats-grid">
                     <div class="stat-card">
                         <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
-                        <div class="stat-info"><h3>Annual Leave Balance</h3><p class="stat-number">8 Days</p></div>
+                        <div class="stat-info"><h3>Annual Leave Balance</h3><p class="stat-number" id="annualLeaveBalance">...</p></div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-icon"><i class="fas fa-calendar-plus"></i></div>
-                        <div class="stat-info"><h3>Sick Leave Taken</h3><p class="stat-number">2 Days</p></div>
+                        <div class="stat-info"><h3>Sick Leave Taken</h3><p class="stat-number" id="sickLeaveTaken">...</p></div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-icon"><i class="fas fa-money-bill-alt"></i></div>
-                        <div class="stat-info"><h3>Last Net Salary</h3><p class="stat-number">$5,250</p></div>
+                        <div class="stat-info"><h3>Last Net Salary</h3><p class="stat-number" id="lastNetSalary">...</p></div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-icon"><i class="fas fa-star"></i></div>
-                        <div class="stat-info"><h3>Last Review Rating</h3><p class="stat-number">4.5/5</p></div>
+                        <div class="stat-info"><h3>Last Review Rating</h3><p class="stat-number" id="lastReviewRating">...</p></div>
                     </div>
                 </div>
                 <div class="dashboard-widgets">
                     <div class="widget">
                         <h3>My Upcoming Leave</h3>
-                        <ul class="activity-list">
-                            <li><i class="fas fa-plane"></i> Annual Leave: Aug 25 - Aug 29</li>
+                        <ul class="activity-list" id="upcomingLeaveList">
+                            <li>Loading...</li>
                         </ul>
                     </div>
                     <div class="widget">
                         <h3>My Reminders</h3>
-                        <ul class="reminder-list">
-                            <li><i class="fas fa-file-signature"></i> Submit self-assessment for Mid-Year Review by Aug 10.</li>
+                        <ul class="reminder-list" id="remindersList">
+                            <li>Loading...</li>
                         </ul>
                     </div>
                 </div>
+                <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    // Server derives employeeId from session; no need to pass it from the client
+                    fetch('/api/dashboard/employee')
+                        .then(response => response.json())
+                        .then(data => {
+                            document.getElementById('annualLeaveBalance').textContent = data.annualLeaveBalance + ' Days';
+                            document.getElementById('sickLeaveTaken').textContent = data.sickLeaveTaken + ' Days';
+                            document.getElementById('lastNetSalary').textContent = '$' + data.lastNetSalary.toLocaleString();
+                            document.getElementById('lastReviewRating').textContent = data.lastReviewRating + '/5';
+                            // Upcoming Leave
+                            const upcomingLeaveList = document.getElementById('upcomingLeaveList');
+                            upcomingLeaveList.innerHTML = '';
+                            if (data.upcomingLeave) {
+                                upcomingLeaveList.innerHTML = `<li><i class="fas fa-plane"></i> ${data.upcomingLeave}</li>`;
+                            } else {
+                                upcomingLeaveList.innerHTML = '<li>No upcoming leave</li>';
+                            }
+                            // Reminders
+                            const remindersList = document.getElementById('remindersList');
+                            remindersList.innerHTML = '';
+                            if (data.reminders) {
+                                remindersList.innerHTML = `<li><i class="fas fa-file-signature"></i> ${data.reminders}</li>`;
+                            } else {
+                                remindersList.innerHTML = '<li>No reminders</li>';
+                            }
+                        })
+                        .catch(err => {
+                            document.getElementById('annualLeaveBalance').textContent = 'Error';
+                            document.getElementById('sickLeaveTaken').textContent = 'Error';
+                            document.getElementById('lastNetSalary').textContent = 'Error';
+                            document.getElementById('lastReviewRating').textContent = 'Error';
+                            document.getElementById('upcomingLeaveList').innerHTML = '<li>Error loading leave</li>';
+                            document.getElementById('remindersList').innerHTML = '<li>Error loading reminders</li>';
+            });
+                });
+                </script>
             </div>
         </main>
     </div>

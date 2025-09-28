@@ -9,6 +9,7 @@ IF OBJECT_ID('dbo.leave_balances','U') IS NOT NULL DROP TABLE dbo.leave_balances
 IF OBJECT_ID('dbo.leave_requests','U') IS NOT NULL DROP TABLE dbo.leave_requests;
 IF OBJECT_ID('dbo.payrolls','U') IS NOT NULL DROP TABLE dbo.payrolls;
 IF OBJECT_ID('dbo.performance_reviews','U') IS NOT NULL DROP TABLE dbo.performance_reviews;
+IF OBJECT_ID('dbo.reminders','U') IS NOT NULL DROP TABLE dbo.reminders;
 IF OBJECT_ID('dbo.applications','U') IS NOT NULL DROP TABLE dbo.applications;
 IF OBJECT_ID('dbo.jobs','U') IS NOT NULL DROP TABLE dbo.jobs;
 IF OBJECT_ID('dbo.users','U') IS NOT NULL DROP TABLE dbo.users;
@@ -112,6 +113,24 @@ CREATE TABLE performance_reviews (
     FOREIGN KEY (employee_id) REFERENCES employees(employee_id),
     FOREIGN KEY (reviewer_id) REFERENCES employees(employee_id)
 );
+
+-- Table for Reminders (personal reminders per employee)
+CREATE TABLE reminders (
+    reminder_id INT IDENTITY(1,1) PRIMARY KEY,
+    employee_id VARCHAR(20) NOT NULL,
+    title NVARCHAR(200) NOT NULL,
+    description NVARCHAR(MAX),
+    due_date DATE,
+    severity VARCHAR(20), -- urgent, warning, info
+    status VARCHAR(20) DEFAULT 'Pending', -- Pending, Done, Snoozed
+    created_at DATETIME2 DEFAULT SYSUTCDATETIME(),
+    updated_at DATETIME2,
+    FOREIGN KEY (employee_id) REFERENCES employees(employee_id)
+);
+
+-- Helpful indexes for reminder queries
+CREATE INDEX IX_reminders_employee ON reminders(employee_id);
+CREATE INDEX IX_reminders_due_date ON reminders(due_date);
 
 -- Table for Payrolls
 CREATE TABLE payrolls (

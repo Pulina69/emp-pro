@@ -17,8 +17,8 @@
                     <h1>EMS Pro</h1>
                 </div>
                 <div class="user-info">
-                    <span>Welcome, Admin</span>
-                    <a class="logout-btn" href="../index.html" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
+                    <span>Welcome, Employee</span>
+                    <a class="logout-btn" href="/logout" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
                 </div>
             </div>
         </header>
@@ -39,182 +39,86 @@
             <div class="module active">
                 <div class="module-header">
                     <h2><i class="fas fa-user"></i> Employee Profile</h2>
-                    <div class="header-actions">
-                        <button class="btn btn-secondary">
-                            <i class="fas fa-arrow-left"></i> Back
-                        </button>
-                        <button class="btn btn-primary">
-                            <i class="fas fa-edit"></i> Edit
-                        </button>
-                        <button class="btn btn-success">
-                            <i class="fas fa-print"></i> Print
-                        </button>
-                    </div>
                 </div>
 
                 <div class="employee-profile">
+                    <!-- Profile header -->
                     <div class="profile-header">
                         <div class="profile-photo">
                             <img src="https://via.placeholder.com/150" alt="Employee Photo">
                         </div>
                         <div class="profile-info">
-                            <h3>John Smith</h3>
-                            <p class="position">Senior Software Developer</p>
-                            <p class="employee-id">ID: EMP001</p>
+                            <h3 id="emp-name">Employee</h3>
+                            <p class="employee-id" id="emp-id">ID: -</p>
                             <div class="profile-stats">
                                 <span class="status active">Active</span>
-                                <span class="tenure">3.5 years</span>
+                                <span class="tenure" id="emp-tenure">-</span>
                             </div>
                         </div>
                     </div>
 
-                    <div class="profile-tabs">
-                        <button class="tab-btn active">Personal Info</button>
-                        <button class="tab-btn">Job Details</button>
-                        <button class="tab-btn">Documents</button>
-                        <button class="tab-btn">History</button>
+                    <!-- Personal details (all available fields) -->
+                    <div class="info-section">
+                        <h4>Personal Details</h4>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <label>First Name</label>
+                                <span id="firstName">-</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Last Name</label>
+                                <span id="lastName">-</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Email</label>
+                                <span id="emailView">-</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Start Date</label>
+                                <span id="startDate">-</span>
+                            </div>
+                        </div>
                     </div>
 
-                    <div class="tab-content" id="personal">
-                        <div class="info-section">
-                            <h4>Contact Information</h4>
-                            <div class="info-grid">
-                                <div class="info-item">
-                                    <label>Email</label>
-                                    <span>john.smith@company.com</span>
-                                </div>
-                                <div class="info-item">
-                                    <label>Phone</label>
-                                    <span>+1 (555) 123-4567</span>
-                                </div>
-                                <div class="info-item">
-                                    <label>Date of Birth</label>
-                                    <span>March 15, 1990</span>
-                                </div>
-                                <div class="info-item">
-                                    <label>Gender</label>
-                                    <span>Male</span>
-                                </div>
-                            </div>
+                    <!-- Account Settings -->
+                    <div class="info-section">
+                        <h4>Account Settings</h4>
+                        <div class="info-grid">
+                            <!-- Change Email -->
                             <div class="info-item full-width">
-                                <label>Address</label>
-                                <span>123 Main Street, Apt 4B, New York, NY 10001</span>
+                                <form id="emailForm">
+                                    <label for="emailInput">Email</label>
+                                    <div style="display:flex; gap:10px; align-items:center;">
+                                        <input id="emailInput" class="form-control" type="email" placeholder="Enter new email" required style="flex:1;">
+                                        <button class="btn btn-primary" type="submit">Update Email</button>
+                                    </div>
+                                    <small id="emailMsg"></small>
+                                </form>
                             </div>
-                        </div>
 
-                        <div class="info-section">
-                            <h4>Emergency Contact</h4>
-                            <div class="info-grid">
-                                <div class="info-item">
-                                    <label>Contact Name</label>
-                                    <span>Jane Smith</span>
-                                </div>
-                                <div class="info-item">
-                                    <label>Phone</label>
-                                    <span>+1 (555) 987-6543</span>
-                                </div>
-                                <div class="info-item">
-                                    <label>Relationship</label>
-                                    <span>Spouse</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="tab-content" id="job" style="display: none;">
-                        <div class="info-section">
-                            <h4>Position Details</h4>
-                            <div class="info-grid">
-                                <div class="info-item">
-                                    <label>Department</label>
-                                    <span>IT</span>
-                                </div>
-                                <div class="info-item">
-                                    <label>Manager</label>
-                                    <span>Sarah Johnson</span>
-                                </div>
-                                <div class="info-item">
-                                    <label>Employment Type</label>
-                                    <span>Full-time</span>
-                                </div>
-                                <div class="info-item">
-                                    <label>Start Date</label>
-                                    <span>January 15, 2021</span>
-                                </div>
-                                <div class="info-item">
-                                    <label>Basic Salary</label>
-                                    <span>$85,000</span>
-                                </div>
-                                <div class="info-item">
-                                    <label>Contract End</label>
-                                    <span>Permanent</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="info-section">
-                            <h4>Skills & Qualifications</h4>
-                            <div class="skills-list">
-                                <span class="skill-tag">JavaScript</span>
-                                <span class="skill-tag">React</span>
-                                <span class="skill-tag">Node.js</span>
-                                <span class="skill-tag">Python</span>
-                                <span class="skill-tag">SQL</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="tab-content" id="documents" style="display: none;">
-                        <div class="documents-section">
-                            <div class="document-item">
-                                <i class="fas fa-file-pdf"></i>
-                                <div class="doc-info">
-                                    <span class="doc-name">Resume.pdf</span>
-                                    <span class="doc-date">Uploaded: Jan 15, 2021</span>
-                                </div>
-                                <div class="doc-actions">
-                                    <button class="btn-icon" title="View"><i class="fas fa-eye"></i></button>
-                                    <button class="btn-icon" title="Download"><i class="fas fa-download"></i></button>
-                                </div>
-                            </div>
-                            <div class="document-item">
-                                <i class="fas fa-image"></i>
-                                <div class="doc-info">
-                                    <span class="doc-name">ID_Copy.jpg</span>
-                                    <span class="doc-date">Uploaded: Jan 15, 2021</span>
-                                </div>
-                                <div class="doc-actions">
-                                    <button class="btn-icon" title="View"><i class="fas fa-eye"></i></button>
-                                    <button class="btn-icon" title="Download"><i class="fas fa-download"></i></button>
-                                </div>
-                            </div>
-                            <div class="document-item">
-                                <i class="fas fa-certificate"></i>
-                                <div class="doc-info">
-                                    <span class="doc-name">Degree_Certificate.pdf</span>
-                                    <span class="doc-date">Uploaded: Jan 15, 2021</span>
-                                </div>
-                                <div class="doc-actions">
-                                    <button class="btn-icon" title="View"><i class="fas fa-eye"></i></button>
-                                    <button class="btn-icon" title="Download"><i class="fas fa-download"></i></button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="tab-content" id="history" style="display: none;">
-                        <div class="history-section">
-                            <div class="history-item">
-                                <div class="history-date">Dec 15, 2023</div>
-                                <div class="history-event">Salary increase to $85,000</div>
-                            </div>
-                            <div class="history-item">
-                                <div class="history-date">Jun 15, 2022</div>
-                                <div class="history-event">Promoted to Senior Developer</div>
-                            </div>
-                            <div class="history-item">
-                                <div class="history-date">Jan 15, 2021</div>
-                                <div class="history-event">Joined as Software Developer</div>
+                            <!-- Change Password -->
+                            <div class="info-item full-width">
+                                <form id="passwordForm">
+                                    <label>Change Password</label>
+                                    <div class="info-grid">
+                                        <div class="info-item">
+                                            <label for="currentPassword">Current Password</label>
+                                            <input id="currentPassword" class="form-control" type="password" required placeholder="Current password">
+                                        </div>
+                                        <div class="info-item">
+                                            <label for="newPassword">New Password</label>
+                                            <input id="newPassword" class="form-control" type="password" required placeholder="New password">
+                                        </div>
+                                        <div class="info-item">
+                                            <label for="confirmPassword">Confirm New Password</label>
+                                            <input id="confirmPassword" class="form-control" type="password" required placeholder="Confirm new password">
+                                        </div>
+                                        <div class="info-item">
+                                            <button class="btn btn-primary" type="submit" style="margin-top:22px;">Change Password</button>
+                                        </div>
+                                    </div>
+                                    <small id="passwordMsg"></small>
+                                </form>
                             </div>
                         </div>
                     </div>
@@ -224,4 +128,86 @@
     </div>
 
 </body>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    // Load personal details of current employee
+    fetch('/api/employees/me')
+        .then(r => { if (!r.ok) throw new Error('Failed to load profile'); return r.json(); })
+        .then(e => {
+            const fullName = [e.firstName, e.lastName].filter(Boolean).join(' ');
+            const startDate = e.startDate || '-';
+            const email = e.email || '-';
+            // Header
+            document.getElementById('emp-name').textContent = fullName || 'Employee';
+            document.getElementById('emp-id').textContent = 'ID: ' + (e.id || '-');
+            // Personal section
+            document.getElementById('firstName').textContent = e.firstName || '-';
+            document.getElementById('lastName').textContent = e.lastName || '-';
+            document.getElementById('emailView').textContent = email;
+            document.getElementById('startDate').textContent = startDate;
+            // Pre-fill email input
+            const emailInput = document.getElementById('emailInput');
+            if (emailInput && e.email) emailInput.value = e.email;
+            // Simple tenure if startDate present (years to one decimal)
+            if (e.startDate) {
+                const start = new Date(e.startDate);
+                const now = new Date();
+                const years = (now - start) / (1000*60*60*24*365.25);
+                document.getElementById('emp-tenure').textContent = `${years.toFixed(1)} years`;
+            } else {
+                document.getElementById('emp-tenure').textContent = '-';
+            }
+        })
+        .catch(() => {});
+
+    // Update email
+    document.getElementById('emailForm').addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const msg = document.getElementById('emailMsg');
+        msg.textContent = '';
+        const email = document.getElementById('emailInput').value.trim();
+        try {
+            const r = await fetch('/api/account/email', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email }) });
+            const tx = await r.text();
+            if (!r.ok) throw new Error(tx || 'Failed');
+            // If backend returned JSON, try parse
+            try { const js = JSON.parse(tx); if (js.email) { document.getElementById('emailView').textContent = js.email; } } catch {}
+            msg.style.color = 'green';
+            msg.textContent = 'Email updated';
+        } catch (e) {
+            msg.style.color = 'red';
+            msg.textContent = e.message;
+        }
+    });
+
+    // Change password
+    document.getElementById('passwordForm').addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const msg = document.getElementById('passwordMsg');
+        msg.textContent = '';
+        const currentPassword = document.getElementById('currentPassword').value;
+        const newPassword = document.getElementById('newPassword').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+        if (newPassword !== confirmPassword) {
+            msg.style.color = 'red';
+            msg.textContent = 'New passwords do not match';
+            return;
+        }
+        try {
+            const r = await fetch('/api/account/password', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ currentPassword, newPassword }) });
+            const tx = await r.text();
+            if (!r.ok) throw new Error(tx || 'Failed');
+            msg.style.color = 'green';
+            msg.textContent = 'Password changed';
+            // clear fields
+            document.getElementById('currentPassword').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+        } catch (e) {
+            msg.style.color = 'red';
+            msg.textContent = e.message;
+        }
+    });
+});
+</script>
 </html>
