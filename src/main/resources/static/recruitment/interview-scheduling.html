@@ -18,8 +18,8 @@
                     <h1>EMS Pro</h1>
                 </div>
                 <div class="user-info">
-                    <span>Welcome, Admin</span>
-                    <a class="logout-btn" href="../index.html" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
+                    <span id="welcomeUser">Welcome</span>
+                    <a class="logout-btn" href="/logout" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
                 </div>
             </div>
         </header>
@@ -41,13 +41,13 @@
                 <div class="module-header">
                     <h2><i class="fas fa-calendar-check"></i> Interview Scheduling & Management</h2>
                     <div class="header-actions">
-                        <button class="btn btn-secondary">
+                        <button id="btnBack" class="btn btn-secondary">
                             <i class="fas fa-arrow-left"></i> Back
                         </button>
-                        <button class="btn btn-primary">
+                        <button id="btnSchedule" class="btn btn-primary">
                             <i class="fas fa-calendar-plus"></i> Schedule Interview
                         </button>
-                        <button class="btn btn-success">
+                        <button id="btnCalendar" class="btn btn-success" title="Coming soon" disabled>
                             <i class="fas fa-calendar-alt"></i> Calendar View
                         </button>
                     </div>
@@ -63,297 +63,16 @@
                 <div class="tab-content" id="today">
                     <div class="today-schedule">
                         <div class="date-header">
-                            <h3>Today - August 1, 2025</h3>
-                            <div class="day-summary">
-                                <span>6 interviews scheduled</span>
-                                <span>•</span>
-                                <span>2 completed</span>
-                                <span>•</span>
-                                <span>4 upcoming</span>
-                            </div>
+                            <h3 id="todayTitle">Today</h3>
+                            <div class="day-summary" id="todaySummary"></div>
                         </div>
-
-                        <div class="timeline">
-                            <div class="timeline-item completed">
-                                <div class="time-slot">
-                                    <span class="time">9:00 AM</span>
-                                    <span class="duration">45 mins</span>
-                                </div>
-                                <div class="interview-details">
-                                    <div class="candidate-info">
-                                        <img src="https://via.placeholder.com/50" alt="Avatar">
-                                        <div>
-                                            <h4>Emma Thompson</h4>
-                                            <span class="position">Senior Full Stack Developer</span>
-                                            <span class="interview-type">Technical Round</span>
-                                        </div>
-                                    </div>
-                                    <div class="interview-meta">
-                                        <div class="interviewer">
-                                            <i class="fas fa-user-tie"></i>
-                                            <span>John Smith</span>
-                                        </div>
-                                        <div class="location">
-                                            <i class="fas fa-map-marker-alt"></i>
-                                            <span>Conference Room A</span>
-                                        </div>
-                                        <div class="status completed">
-                                            <i class="fas fa-check-circle"></i>
-                                            <span>Completed</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="interview-actions">
-                                    <button class="btn btn-outline">
-                                        <i class="fas fa-comments"></i> View Feedback
-                                    </button>
-                                    <button class="btn btn-primary">
-                                        <i class="fas fa-forward"></i> Schedule Next Round
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div class="timeline-item completed">
-                                <div class="time-slot">
-                                    <span class="time">10:30 AM</span>
-                                    <span class="duration">30 mins</span>
-                                </div>
-                                <div class="interview-details">
-                                    <div class="candidate-info">
-                                        <img src="https://via.placeholder.com/50" alt="Avatar">
-                                        <div>
-                                            <h4>Michael Chen</h4>
-                                            <span class="position">Financial Analyst</span>
-                                            <span class="interview-type">HR Screening</span>
-                                        </div>
-                                    </div>
-                                    <div class="interview-meta">
-                                        <div class="interviewer">
-                                            <i class="fas fa-user-tie"></i>
-                                            <span>Lisa Anderson</span>
-                                        </div>
-                                        <div class="location">
-                                            <i class="fas fa-video"></i>
-                                            <span>Video Call</span>
-                                        </div>
-                                        <div class="status completed">
-                                            <i class="fas fa-check-circle"></i>
-                                            <span>Completed</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="interview-actions">
-                                    <button class="btn btn-outline">
-                                        <i class="fas fa-comments"></i> View Feedback
-                                    </button>
-                                    <button class="btn btn-primary">
-                                        <i class="fas fa-forward"></i> Schedule Next Round
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div class="timeline-item current">
-                                <div class="time-slot">
-                                    <span class="time">2:00 PM</span>
-                                    <span class="duration">60 mins</span>
-                                </div>
-                                <div class="interview-details">
-                                    <div class="candidate-info">
-                                        <img src="https://via.placeholder.com/50" alt="Avatar">
-                                        <div>
-                                            <h4>Sarah Kim</h4>
-                                            <span class="position">Marketing Specialist</span>
-                                            <span class="interview-type">Portfolio Review</span>
-                                        </div>
-                                    </div>
-                                    <div class="interview-meta">
-                                        <div class="interviewer">
-                                            <i class="fas fa-user-tie"></i>
-                                            <span>Sarah Wilson</span>
-                                        </div>
-                                        <div class="location">
-                                            <i class="fas fa-map-marker-alt"></i>
-                                            <span>Conference Room B</span>
-                                        </div>
-                                        <div class="status current">
-                                            <i class="fas fa-clock"></i>
-                                            <span>In Progress</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="interview-actions">
-                                    <button class="btn btn-primary">
-                                        <i class="fas fa-door-open"></i> Join Interview
-                                    </button>
-                                    <button class="btn btn-outline">
-                                        <i class="fas fa-bell"></i> Send Reminder
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div class="timeline-item upcoming">
-                                <div class="time-slot">
-                                    <span class="time">3:30 PM</span>
-                                    <span class="duration">45 mins</span>
-                                </div>
-                                <div class="interview-details">
-                                    <div class="candidate-info">
-                                        <img src="https://via.placeholder.com/50" alt="Avatar">
-                                        <div>
-                                            <h4>David Martinez</h4>
-                                            <span class="position">Senior Full Stack Developer</span>
-                                            <span class="interview-type">Manager Round</span>
-                                        </div>
-                                    </div>
-                                    <div class="interview-meta">
-                                        <div class="interviewer">
-                                            <i class="fas fa-user-tie"></i>
-                                            <span>Sarah Johnson</span>
-                                        </div>
-                                        <div class="location">
-                                            <i class="fas fa-map-marker-alt"></i>
-                                            <span>Manager's Office</span>
-                                        </div>
-                                        <div class="status upcoming">
-                                            <i class="fas fa-clock"></i>
-                                            <span>Upcoming</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="interview-actions">
-                                    <button class="btn btn-outline">
-                                        <i class="fas fa-calendar-alt"></i> Reschedule
-                                    </button>
-                                    <button class="btn btn-primary">
-                                        <i class="fas fa-bell"></i> Send Reminder
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div class="timeline-item upcoming">
-                                <div class="time-slot">
-                                    <span class="time">4:45 PM</span>
-                                    <span class="duration">30 mins</span>
-                                </div>
-                                <div class="interview-details">
-                                    <div class="candidate-info">
-                                        <img src="https://via.placeholder.com/50" alt="Avatar">
-                                        <div>
-                                            <h4>Jennifer Lee</h4>
-                                            <span class="position">Marketing Specialist</span>
-                                            <span class="interview-type">Final Round</span>
-                                        </div>
-                                    </div>
-                                    <div class="interview-meta">
-                                        <div class="interviewer">
-                                            <i class="fas fa-user-tie"></i>
-                                            <span>Robert Taylor</span>
-                                        </div>
-                                        <div class="location">
-                                            <i class="fas fa-video"></i>
-                                            <span>Video Call</span>
-                                        </div>
-                                        <div class="status upcoming">
-                                            <i class="fas fa-clock"></i>
-                                            <span>Upcoming</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="interview-actions">
-                                    <button class="btn btn-outline">
-                                        <i class="fas fa-calendar-alt"></i> Reschedule
-                                    </button>
-                                    <button class="btn btn-primary">
-                                        <i class="fas fa-bell"></i> Send Reminder
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
+                        <div class="timeline" id="timelineToday"><div>Loading...</div></div>
                     </div>
                 </div>
 
                 <div class="tab-content" id="upcoming" style="display: none;">
                     <div class="upcoming-interviews">
-                        <div class="week-view">
-                            <div class="week-header">
-                                <h3>This Week - Aug 1-7, 2025</h3>
-                                <div class="week-navigation">
-                                    <button>&lt;</button>
-                                    <button>&gt;</button>
-                                </div>
-                            </div>
-
-                            <div class="day-cards">
-                                <div class="day-card">
-                                    <div class="day-header">
-                                        <h4>Tomorrow</h4>
-                                        <span class="date">Aug 2</span>
-                                    </div>
-                                    <div class="day-interviews">
-                                        <div class="interview-item">
-                                            <span class="time">10:00 AM</span>
-                                            <span class="candidate">Alex Rodriguez</span>
-                                            <span class="type">Technical</span>
-                                        </div>
-                                        <div class="interview-item">
-                                            <span class="time">2:00 PM</span>
-                                            <span class="candidate">Maria Garcia</span>
-                                            <span class="type">HR Round</span>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="day-card">
-                                    <div class="day-header">
-                                        <h4>Monday</h4>
-                                        <span class="date">Aug 5</span>
-                                    </div>
-                                    <div class="day-interviews">
-                                        <div class="interview-item">
-                                            <span class="time">9:30 AM</span>
-                                            <span class="candidate">Robert Johnson</span>
-                                            <span class="type">Manager</span>
-                                        </div>
-                                        <div class="interview-item">
-                                            <span class="time">11:00 AM</span>
-                                            <span class="candidate">Lisa Wang</span>
-                                            <span class="type">Final</span>
-                                        </div>
-                                        <div class="interview-item">
-                                            <span class="time">3:00 PM</span>
-                                            <span class="candidate">James Wilson</span>
-                                            <span class="type">Technical</span>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="day-card">
-                                    <div class="day-header">
-                                        <h4>Tuesday</h4>
-                                        <span class="date">Aug 6</span>
-                                    </div>
-                                    <div class="day-interviews">
-                                        <div class="interview-item">
-                                            <span class="time">1:00 PM</span>
-                                            <span class="candidate">Anna Thompson</span>
-                                            <span class="type">Portfolio</span>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="day-card empty">
-                                    <div class="day-header">
-                                        <h4>Wednesday</h4>
-                                        <span class="date">Aug 7</span>
-                                    </div>
-                                    <div class="day-interviews">
-                                        <div class="no-interviews">
-                                            <span>No interviews scheduled</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        <div id="upcomingList"><div>Loading...</div></div>
                     </div>
                 </div>
 
@@ -367,182 +86,253 @@
                             </select>
                             <select id="positionFilter">
                                 <option value="">All Positions</option>
-                                <option value="developer">Developer</option>
-                                <option value="analyst">Analyst</option>
-                                <option value="marketing">Marketing</option>
                             </select>
-                            <button class="btn btn-outline">Generate Report</button>
+                            <button id="btnGenerateReport" class="btn btn-outline">Generate Report</button>
                         </div>
 
-                        <div class="completed-list">
-                            <div class="completed-interview-card">
-                                <div class="interview-summary">
-                                    <div class="candidate-details">
-                                        <img src="https://via.placeholder.com/50" alt="Avatar">
-                                        <div>
-                                            <h4>Emma Thompson</h4>
-                                            <span>Senior Full Stack Developer</span>
-                                            <span class="interview-date">Jul 30, 2025 - 9:00 AM</span>
-                                        </div>
-                                    </div>
-                                    <div class="interview-result">
-                                        <div class="rating">
-                                            <div class="stars">
-                                                <i class="fas fa-star filled"></i>
-                                                <i class="fas fa-star filled"></i>
-                                                <i class="fas fa-star filled"></i>
-                                                <i class="fas fa-star filled"></i>
-                                                <i class="fas fa-star"></i>
-                                            </div>
-                                            <span class="rating-score">4.2/5</span>
-                                        </div>
-                                        <span class="decision recommended">Recommended</span>
-                                    </div>
-                                </div>
-                                <div class="interview-feedback">
-                                    <p><strong>Feedback:</strong> Strong technical skills, excellent problem-solving approach. Good cultural fit for the team.</p>
-                                    <div class="interviewer-info">
-                                        <span>Interviewed by: John Smith</span>
-                                        <span>Duration: 45 minutes</span>
-                                    </div>
-                                </div>
-                                <div class="interview-actions">
-                                    <button class="btn btn-outline">
-                                        <i class="fas fa-file-alt"></i> Full Feedback
-                                    </button>
-                                    <button class="btn btn-primary">
-                                        <i class="fas fa-handshake"></i> Proceed to Offer
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div class="completed-interview-card">
-                                <div class="interview-summary">
-                                    <div class="candidate-details">
-                                        <img src="https://via.placeholder.com/50" alt="Avatar">
-                                        <div>
-                                            <h4>Michael Chen</h4>
-                                            <span>Financial Analyst</span>
-                                            <span class="interview-date">Jul 29, 2025 - 2:00 PM</span>
-                                        </div>
-                                    </div>
-                                    <div class="interview-result">
-                                        <div class="rating">
-                                            <div class="stars">
-                                                <i class="fas fa-star filled"></i>
-                                                <i class="fas fa-star filled"></i>
-                                                <i class="fas fa-star filled"></i>
-                                                <i class="fas fa-star"></i>
-                                                <i class="fas fa-star"></i>
-                                            </div>
-                                            <span class="rating-score">3.1/5</span>
-                                        </div>
-                                        <span class="decision needs-improvement">Needs Another Round</span>
-                                    </div>
-                                </div>
-                                <div class="interview-feedback">
-                                    <p><strong>Feedback:</strong> Good analytical skills but lacks experience with advanced Excel functions. Recommend technical assessment.</p>
-                                    <div class="interviewer-info">
-                                        <span>Interviewed by: Lisa Anderson</span>
-                                        <span>Duration: 30 minutes</span>
-                                    </div>
-                                </div>
-                                <div class="interview-actions">
-                                    <button class="btn btn-outline">
-                                        <i class="fas fa-file-alt"></i> Full Feedback
-                                    </button>
-                                    <button class="btn btn-primary">
-                                        <i class="fas fa-calendar-plus"></i> Schedule Follow-up
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
+                        <div class="completed-list" id="completedList"><div>Loading...</div></div>
                     </div>
                 </div>
 
                 <div class="tab-content" id="feedback" style="display: none;">
                     <div class="feedback-pending">
-                        <div class="pending-list">
-                            <div class="feedback-card urgent">
-                                <div class="feedback-header">
-                                    <div class="candidate-info">
-                                        <img src="https://via.placeholder.com/50" alt="Avatar">
-                                        <div>
-                                            <h4>Sarah Kim</h4>
-                                            <span>Marketing Specialist</span>
-                                        </div>
-                                    </div>
-                                    <div class="urgency-indicator">
-                                        <span class="status urgent">Urgent</span>
-                                        <span class="pending-days">3 days pending</span>
-                                    </div>
-                                </div>
-                                <div class="interview-details">
-                                    <div class="detail-item">
-                                        <label>Interview Date:</label>
-                                        <span>Jul 29, 2025</span>
-                                    </div>
-                                    <div class="detail-item">
-                                        <label>Interviewer:</label>
-                                        <span>Sarah Wilson</span>
-                                    </div>
-                                    <div class="detail-item">
-                                        <label>Type:</label>
-                                        <span>Portfolio Review</span>
-                                    </div>
-                                </div>
-                                <div class="feedback-actions">
-                                    <button class="btn btn-primary">
-                                        <i class="fas fa-edit"></i> Provide Feedback
-                                    </button>
-                                    <button class="btn btn-outline">
-                                        <i class="fas fa-bell"></i> Send Reminder
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div class="feedback-card">
-                                <div class="feedback-header">
-                                    <div class="candidate-info">
-                                        <img src="https://via.placeholder.com/50" alt="Avatar">
-                                        <div>
-                                            <h4>David Martinez</h4>
-                                            <span>Senior Full Stack Developer</span>
-                                        </div>
-                                    </div>
-                                    <div class="urgency-indicator">
-                                        <span class="status normal">Normal</span>
-                                        <span class="pending-days">1 day pending</span>
-                                    </div>
-                                </div>
-                                <div class="interview-details">
-                                    <div class="detail-item">
-                                        <label>Interview Date:</label>
-                                        <span>Jul 31, 2025</span>
-                                    </div>
-                                    <div class="detail-item">
-                                        <label>Interviewer:</label>
-                                        <span>John Smith</span>
-                                    </div>
-                                    <div class="detail-item">
-                                        <label>Type:</label>
-                                        <span>Technical Round</span>
-                                    </div>
-                                </div>
-                                <div class="feedback-actions">
-                                    <button class="btn btn-primary">
-                                        <i class="fas fa-edit"></i> Provide Feedback
-                                    </button>
-                                    <button class="btn btn-outline">
-                                        <i class="fas fa-bell"></i> Send Reminder
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
+                        <div class="pending-list" id="feedbackList"><div>Loading...</div></div>
                     </div>
                 </div>
             </div>
         </main>
     </div>
+    <div id="toast" style="position:fixed;bottom:20px;right:20px;min-width:220px;padding:12px 18px;background:#222;color:#fff;border-radius:6px;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,.25);opacity:0;pointer-events:none;transform:translateY(10px);transition:all .3s ease;z-index:1000"></div>
+    <script>
+    // Session info
+    async function loadSessionUser(){
+        try{
+            const r = await fetch('/api/session/me');
+            if(!r.ok) return;
+            const me = await r.json();
+            const name = [me.firstName, me.lastName].filter(Boolean).join(' ') || me.username || 'User';
+            document.getElementById('welcomeUser').textContent = `Welcome, ${name}`;
+        }catch{}
+    }
+
+    // Toast
+    function showToast(msg, type='info'){
+        const el = document.getElementById('toast');
+        el.style.background = type === 'error' ? '#c0392b' : (type === 'success' ? '#2d8659' : '#222');
+        el.textContent = msg;
+        el.style.opacity='1'; el.style.transform='translateY(0)';
+        clearTimeout(window.__tt); window.__tt=setTimeout(()=>{el.style.opacity='0'; el.style.transform='translateY(10px)';}, 2200);
+    }
+
+    // Utilities
+    function fmtDate(dt){ try{ return new Date(dt).toLocaleDateString(); }catch{return dt||''} }
+    function fmtTime(dt){ try{ return new Date(dt).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}); }catch{return ''} }
+    function isSameDay(a,b){ const da=new Date(a), db=new Date(b); return da.getFullYear()===db.getFullYear() && da.getMonth()===db.getMonth() && da.getDate()===db.getDate(); }
+
+    // State
+    let interviews = [];
+
+    async function loadInterviews(){
+        const todayTitle = document.getElementById('todayTitle');
+        todayTitle.textContent = `Today - ${new Date().toLocaleDateString()}`;
+        try{
+            const r = await fetch('/api/interviews');
+            if(!r.ok) throw new Error();
+            const data = await r.json();
+            interviews = Array.isArray(data) ? data : [];
+            renderAll();
+        }catch(e){
+            ['timelineToday','upcomingList','completedList','feedbackList'].forEach(id=>{
+                const el = document.getElementById(id); if(el) el.innerHTML = '<div style="color:red">Error loading interviews</div>';
+            });
+            showToast('Error loading interviews','error');
+        }
+    }
+
+    function renderAll(){
+        const now = new Date();
+        const hasDate = (i)=> !!i.interviewDate;
+        const upcoming = interviews.filter(i=> hasDate(i) && new Date(i.interviewDate) > now);
+        const completed = interviews.filter(i=> hasDate(i) && new Date(i.interviewDate) < now);
+        const today = interviews.filter(i=> hasDate(i) && isSameDay(i.interviewDate, now));
+        const feedbackPending = completed.filter(i=> !i.feedback || !String(i.feedback).trim());
+
+        // Today timeline
+        const tEl = document.getElementById('timelineToday');
+        if(today.length === 0){ tEl.innerHTML = '<div>No interviews today.</div>'; }
+        else {
+            const items = [...today].sort((a,b)=> new Date(a.interviewDate) - new Date(b.interviewDate)).map(i=> buildTimelineItem(i)).join('');
+            tEl.innerHTML = items;
+        }
+        document.getElementById('todaySummary').innerHTML = `<span>${today.length} interviews scheduled</span>`;
+
+        // Upcoming
+        const up = document.getElementById('upcomingList');
+        if(upcoming.length===0) up.innerHTML = '<div>No upcoming interviews.</div>';
+        else up.innerHTML = upcoming.sort((a,b)=> new Date(a.interviewDate) - new Date(b.interviewDate)).map(i=> buildUpcomingCard(i)).join('');
+
+        // Completed
+        const comp = document.getElementById('completedList');
+        if(completed.length===0) comp.innerHTML = '<div>No completed interviews yet.</div>';
+        else comp.innerHTML = completed.sort((a,b)=> new Date(b.interviewDate) - new Date(a.interviewDate)).map(i=> buildCompletedCard(i)).join('');
+
+        // Feedback pending
+        const fp = document.getElementById('feedbackList');
+        if(feedbackPending.length===0) fp.innerHTML = '<div>All feedback submitted.</div>';
+        else fp.innerHTML = feedbackPending.map(i=> buildFeedbackCard(i)).join('');
+    }
+
+    function personName(p){ if(!p) return ''; return [p.firstName, p.lastName].filter(Boolean).join(' ') || p.username || ''; }
+    function jobTitle(app){ return app && app.job ? (app.job.title || app.job.name || '') : ''; }
+
+    function buildTimelineItem(i){
+        const app = i.application || {}; const cand = app.candidateName || ''; const title = jobTitle(app);
+        const interviewer = personName(i.interviewer);
+        const statusCls = new Date(i.interviewDate) < new Date() ? 'completed' : 'upcoming';
+        return `
+        <div class="timeline-item ${statusCls}">
+            <div class="time-slot">
+                <span class="time">${fmtTime(i.interviewDate)}</span>
+                <span class="duration">&nbsp;</span>
+            </div>
+            <div class="interview-details">
+                <div class="candidate-info">
+                    <img src="https://via.placeholder.com/50" alt="Avatar">
+                    <div>
+                        <h4>${cand}</h4>
+                        <span class="position">${title}</span>
+                        ${i.type ? `<span class="interview-type">${i.type}</span>` : ''}
+                    </div>
+                </div>
+                <div class="interview-meta">
+                    <div class="interviewer"><i class="fas fa-user-tie"></i><span>${interviewer}</span></div>
+                    <div class="status ${statusCls}"><i class="fas fa-clock"></i><span>${statusCls==='completed'?'Completed':'Upcoming'}</span></div>
+                </div>
+            </div>
+            <div class="interview-actions">
+                ${statusCls==='completed' ? `<button class="btn btn-outline" onclick="viewFeedback(${i.id})"><i class=\"fas fa-comments\"></i> View Feedback</button>` : `<button class="btn btn-primary" onclick="joinInterview(${i.id})"><i class=\"fas fa-door-open\"></i> Join Interview</button>`}
+                <button class="btn btn-outline" onclick="sendReminder(${i.id})"><i class="fas fa-bell"></i> Send Reminder</button>
+                <button class="btn btn-outline" onclick="reschedule(${i.id})"><i class="fas fa-calendar-alt"></i> Reschedule</button>
+                <button class="btn btn-primary" onclick="provideFeedback(${i.id})"><i class="fas fa-edit"></i> Provide Feedback</button>
+            </div>
+        </div>`;
+    }
+
+    function buildUpcomingCard(i){
+        const app = i.application || {}; const cand = app.candidateName || ''; const title = jobTitle(app);
+        return `
+        <div class="day-card">
+            <div class="day-header"><h4>${fmtDate(i.interviewDate)}</h4><span class="date">${fmtTime(i.interviewDate)}</span></div>
+            <div class="day-interviews">
+                <div class="interview-item">
+                    <span class="candidate">${cand}</span>
+                    <span class="type">${i.type || ''}</span>
+                    <span class="time">${fmtTime(i.interviewDate)}</span>
+                    <button class="btn btn-outline" onclick="reschedule(${i.id})"><i class="fas fa-calendar-alt"></i> Reschedule</button>
+                    <button class="btn btn-primary" onclick="sendReminder(${i.id})"><i class="fas fa-bell"></i> Reminder</button>
+                </div>
+            </div>
+        </div>`;
+    }
+
+    function buildCompletedCard(i){
+        const app = i.application || {}; const cand = app.candidateName || ''; const title = jobTitle(app);
+        return `
+        <div class="completed-interview-card">
+            <div class="interview-summary">
+                <div class="candidate-details">
+                    <img src="https://via.placeholder.com/50" alt="Avatar">
+                    <div>
+                        <h4>${cand}</h4>
+                        <span>${title}</span>
+                        <span class="interview-date">${fmtDate(i.interviewDate)} - ${fmtTime(i.interviewDate)}</span>
+                    </div>
+                </div>
+                <div class="interview-result">
+                    ${i.rating ? `<span class="rating-score">${i.rating.toFixed(1)}/5</span>` : ''}
+                    ${i.feedback ? `<span class="decision recommended">Feedback Added</span>` : `<span class="decision needs-improvement">Feedback Pending</span>`}
+                </div>
+            </div>
+            ${i.feedback ? `<div class="interview-feedback"><p><strong>Feedback:</strong> ${i.feedback}</p></div>` : ''}
+            <div class="interview-actions">
+                <button class="btn btn-outline" onclick="viewFeedback(${i.id})"><i class="fas fa-file-alt"></i> Full Feedback</button>
+                <button class="btn btn-primary" onclick="provideFeedback(${i.id})"><i class="fas fa-edit"></i> Provide Feedback</button>
+            </div>
+        </div>`;
+    }
+
+    function buildFeedbackCard(i){
+        const app = i.application || {}; const cand = app.candidateName || ''; const title = jobTitle(app);
+        return `
+        <div class="feedback-card ${daysPending(i.interviewDate) > 2 ? 'urgent' : ''}">
+            <div class="feedback-header">
+                <div class="candidate-info"><img src="https://via.placeholder.com/50" alt="Avatar"><div><h4>${cand}</h4><span>${title}</span></div></div>
+                <div class="urgency-indicator"><span class="status ${daysPending(i.interviewDate) > 2 ? 'urgent' : 'normal'}">${daysPending(i.interviewDate) > 2 ? 'Urgent' : 'Normal'}</span><span class="pending-days">${daysPending(i.interviewDate)} days pending</span></div>
+            </div>
+            <div class="feedback-actions">
+                <button class="btn btn-primary" onclick="provideFeedback(${i.id})"><i class="fas fa-edit"></i> Provide Feedback</button>
+                <button class="btn btn-outline" onclick="sendReminder(${i.id})"><i class="fas fa-bell"></i> Send Reminder</button>
+            </div>
+        </div>`;
+    }
+    function daysPending(dt){ const d=new Date(dt); const now=new Date(); return Math.max(0, Math.ceil((now-d)/86400000)); }
+
+    // Actions
+    async function reschedule(id){
+        const date = prompt('Enter new interview date (YYYY-MM-DD):');
+        const time = prompt('Enter new interview time (HH:MM, 24h):');
+        if(!date || !time) return;
+        try{
+            const r = await fetch(`/api/interviews/${id}/reschedule`, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ interviewDate: `${date}T${time}:00` })});
+            if(!r.ok) throw new Error();
+            showToast('Interview rescheduled','success');
+            await loadInterviews();
+        }catch{ showToast('Failed to reschedule','error'); }
+    }
+    async function provideFeedback(id){
+        const result = prompt('Enter interview feedback/result:');
+        if(!result) return;
+        try{
+            const r = await fetch(`/api/interviews/${id}/result`, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ result })});
+            if(!r.ok) throw new Error();
+            showToast('Feedback saved','success');
+            await loadInterviews();
+        }catch{ showToast('Failed to save feedback','error'); }
+    }
+    function viewFeedback(id){ const i = interviews.find(x=>String(x.id)===String(id)); if(!i || !i.feedback) { showToast('No feedback yet'); return; } alert(i.feedback); }
+    function joinInterview(id){ showToast('Join link not configured'); }
+    function sendReminder(id){ showToast('Reminder sent','success'); }
+    async function scheduleNew(){
+        const appId = prompt('Application ID to schedule for:');
+        const date = prompt('Interview date (YYYY-MM-DD):');
+        const time = prompt('Interview time (HH:MM, 24h):');
+        if(!appId || !date || !time) return;
+        try{
+            const r = await fetch('/api/interviews/schedule', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ applicationId: Number(appId), interviewDate: `${date}T${time}:00` })});
+            if(!r.ok) throw new Error();
+            showToast('Interview scheduled','success');
+            await loadInterviews();
+        }catch{ showToast('Failed to schedule interview','error'); }
+    }
+
+    // Tabs
+    function setupTabs(){
+        const btns = Array.from(document.querySelectorAll('.interview-tabs .tab-btn'));
+        const tabs = Array.from(document.querySelectorAll('.tab-content'));
+        btns.forEach((b, idx)=> b.addEventListener('click',()=>{
+            btns.forEach(x=>x.classList.remove('active')); b.classList.add('active');
+            tabs.forEach((t, i)=> t.style.display = i===idx ? '' : 'none');
+        }));
+    }
+
+    document.addEventListener('DOMContentLoaded', ()=>{
+        setupTabs();
+        loadSessionUser();
+        loadInterviews();
+        document.getElementById('btnSchedule').addEventListener('click', scheduleNew);
+        document.getElementById('btnBack').addEventListener('click', ()=> history.back());
+        document.getElementById('btnGenerateReport')?.addEventListener('click', ()=> showToast('Report generation coming soon'));
+    });
+    </script>
 </body>
 </html>

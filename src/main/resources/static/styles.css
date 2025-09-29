@@ -1469,6 +1469,221 @@ textarea:focus {
     border: 1px solid #bee5eb;
 }
 
+/* ============================== */
+/* Application Tracking (Kanban)  */
+/* ============================== */
+.application-filters {
+    background: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.06);
+    margin-bottom: 1.25rem;
+}
+
+.application-filters .filter-row {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.application-filters select,
+.application-filters input[type="text"] {
+    padding: 0.6rem 0.8rem;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    background: #fff;
+    color: #2c3e50;
+}
+
+.kanban-board {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1rem;
+}
+
+.kanban-column {
+    background: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    padding: 1rem;
+    min-height: 300px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.06);
+    display: flex;
+    flex-direction: column;
+}
+
+.kanban-column .column-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+}
+
+.kanban-column .column-header h3 {
+    margin: 0;
+    font-size: 1rem;
+    color: #2c3e50;
+}
+
+.kanban-column .count {
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #e2e8f0;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.applications-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.application-card {
+    background: #ffffff;
+    border: 1px solid #e9ecef;
+    border-left: 4px solid #cbd5e1; /* default */
+    border-radius: 10px;
+    padding: 0.75rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.application-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.application-card .candidate-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.application-card .candidate-info img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #f1f5f9;
+}
+
+.application-card h4 {
+    margin: 0;
+    color: #1f2937;
+    font-size: 1rem;
+}
+
+.application-card .position {
+    display: inline-block;
+    color: #64748b;
+    font-size: 0.85rem;
+    margin-right: 0.5rem;
+}
+
+.application-card .application-date {
+    color: #94a3b8;
+    font-size: 0.8rem;
+}
+
+.candidate-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0.4rem 0 0.6rem 0;
+}
+
+.skill-tag {
+    background: #eef2ff;
+    color: #3730a3;
+    border: 1px solid #e0e7ff;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+}
+
+.card-actions {
+    display: flex;
+    gap: 0.35rem;
+}
+
+.btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+    background: #fff;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-icon:hover {
+    background: #f8fafc;
+    color: #0f172a;
+}
+
+/* Status accents */
+.application-card.new { border-left-color: #60a5fa; }
+.application-card.screening { border-left-color: #f59e0b; }
+.application-card.interview { border-left-color: #a78bfa; }
+.application-card.offer { border-left-color: #10b981; }
+.application-card.hired { border-left-color: #22c55e; }
+
+.recruitment-analytics {
+    margin-top: 1.25rem;
+    background: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.06);
+}
+
+.recruitment-analytics h3 {
+    margin: 0 0 0.75rem 0;
+    color: #2c3e50;
+}
+
+.pipeline-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+}
+
+.pipeline-stats .stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.pipeline-stats .stat-label { color: #6c757d; font-size: 0.9rem; }
+.pipeline-stats .stat-trend { color: #94a3b8; font-size: 0.8rem; }
+
+@media (max-width: 1200px) {
+    .kanban-board {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .kanban-board {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .kanban-board {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* ========================= */
 /* Modern Profile Page Styles */
 /* ========================= */

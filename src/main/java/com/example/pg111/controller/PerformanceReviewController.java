@@ -44,7 +44,33 @@ public class PerformanceReviewController {
 
     @PostMapping
     public PerformanceReview addReview(@RequestBody PerformanceReview review) {
+        // Attach managed employee and reviewer entities if only IDs are provided
+        if (review.getEmployee() != null && review.getEmployee().getId() != null) {
+            String empId = review.getEmployee().getId();
+            employeeRepository.findById(empId).ifPresent(review::setEmployee);
+        }
+        if (review.getReviewer() != null && review.getReviewer().getId() != null) {
+            String revId = review.getReviewer().getId();
+            employeeRepository.findById(revId).ifPresent(review::setReviewer);
+        }
         return performanceReviewService.addReview(review);
+    }
+
+    @PutMapping("/{id}")
+    public PerformanceReview updateReview(@PathVariable Integer id, @RequestBody PerformanceReview patch) {
+        PerformanceReview existing = performanceReviewService.getReview(id).orElseThrow();
+        // merge only provided fields
+        if (patch.getEmployee() != null && patch.getEmployee().getId() != null) {
+            employeeRepository.findById(patch.getEmployee().getId()).ifPresent(existing::setEmployee);
+        }
+        if (patch.getReviewer() != null && patch.getReviewer().getId() != null) {
+            employeeRepository.findById(patch.getReviewer().getId()).ifPresent(existing::setReviewer);
+        }
+        if (patch.getReviewDate() != null) existing.setReviewDate(patch.getReviewDate());
+        if (patch.getRating() != null) existing.setRating(patch.getRating());
+        if (patch.getComments() != null) existing.setComments(patch.getComments());
+        if (patch.getGoals() != null) existing.setGoals(patch.getGoals());
+        return performanceReviewService.addReview(existing);
     }
 
     private String resolveEmployeeId(HttpSession session, HttpServletRequest request) {

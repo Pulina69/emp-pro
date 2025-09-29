@@ -43,6 +43,11 @@ public class KpiController {
 
     @PostMapping
     public Kpi addKpi(@RequestBody Kpi kpi) {
+        // Ensure we attach a managed Employee entity if only id is provided
+        if (kpi.getEmployee() != null && kpi.getEmployee().getId() != null) {
+            String empId = kpi.getEmployee().getId();
+            employeeRepository.findById(empId).ifPresent(kpi::setEmployee);
+        }
         return kpiService.addKpi(kpi);
     }
 
