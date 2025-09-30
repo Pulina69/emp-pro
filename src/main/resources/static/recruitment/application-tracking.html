@@ -108,6 +108,14 @@
                         </div>
                         <div class="applications-list" id="col-hired"></div>
                     </div>
+
+                    <div class="kanban-column">
+                        <div class="column-header">
+                            <h3>Rejected</h3>
+                            <span class="count" id="count-rejected">0</span>
+                        </div>
+                        <div class="applications-list" id="col-rejected"></div>
+                    </div>
                 </div>
 
                 <div class="recruitment-analytics">
@@ -149,7 +157,9 @@
             const res = await fetch('/api/session/me');
             if (!res.ok) return;
             const me = await res.json();
-            const name = [me.firstName, me.lastName].filter(Boolean).join(' ') || me.username || 'User';
+            const session = me.session || {};
+            const cookies = me.cookies || {};
+            const name = session.username || cookies.username || 'User';
             document.getElementById('welcomeUser').textContent = `Welcome, ${name}`;
         } catch {}
     }
@@ -171,7 +181,11 @@
 
     function formatDate(iso) {
         if (!iso) return '';
-        try { return new Date(iso).toLocaleDateString(); } catch { return iso; }
+        try {
+            const fixed = /\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}/.test(iso) ? iso.replace(' ', 'T') : iso;
+            const d = new Date(fixed);
+            return isNaN(d.getTime()) ? String(iso) : d.toLocaleDateString();
+        } catch { return iso; }
     }
 
     function normalizeStatus(s) {
@@ -231,18 +245,22 @@
             screening: document.getElementById('col-screening'),
             interview: document.getElementById('col-interview'),
             offer: document.getElementById('col-offer'),
-            hired: document.getElementById('col-hired')
+            hired: document.getElementById('col-hired'),
+            rejected: document.getElementById('col-rejected')
         };
         Object.values(cols).forEach(c => c.innerHTML = '');
 
-        const counts = { new:0, screening:0, interview:0, offer:0, hired:0 };
+        const counts = { new:0, screening:0, interview:0, offer:0, hired:0, rejected:0 };
         const filtered = applyFilters(apps);
+        const selectedStatus = document.getElementById('statusFilter').value;
         if (!filtered.length) {
-            cols.new.innerHTML = '<div>No applications found.</div>';
+            // Show helpful empty state in the most relevant column
+            const targetCol = selectedStatus && cols[selectedStatus] ? cols[selectedStatus] : cols.new;
+            targetCol.innerHTML = '<div>No applications found.</div>';
         }
         filtered.forEach(a => {
             const k = normalizeStatus(a.status);
-            if (!cols[k]) return; // skip rejected/unknown
+            if (!cols[k]) return; // skip unknown
             counts[k]++;
             cols[k].insertAdjacentHTML('beforeend', buildCard(a));
         });
@@ -251,6 +269,7 @@
         document.getElementById('count-interview').textContent = String(counts.interview);
         document.getElementById('count-offer').textContent = String(counts.offer);
         document.getElementById('count-hired').textContent = String(counts.hired);
+        document.getElementById('count-rejected').textContent = String(counts.rejected);
 
         // analytics
         document.getElementById('stat-total').textContent = String(apps.length);

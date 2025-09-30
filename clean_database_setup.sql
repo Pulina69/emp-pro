@@ -1,6 +1,7 @@
 -- Drop tables in reverse dependency order (SQL Server syntax)
 IF OBJECT_ID('dbo.system_logs','U') IS NOT NULL DROP TABLE dbo.system_logs;
 IF OBJECT_ID('dbo.kpis','U') IS NOT NULL DROP TABLE dbo.kpis;
+IF OBJECT_ID('dbo.onboarding_plans','U') IS NOT NULL DROP TABLE dbo.onboarding_plans;
 IF OBJECT_ID('dbo.offers','U') IS NOT NULL DROP TABLE dbo.offers;
 IF OBJECT_ID('dbo.interviews','U') IS NOT NULL DROP TABLE dbo.interviews;
 IF OBJECT_ID('dbo.documents','U') IS NOT NULL DROP TABLE dbo.documents;
@@ -209,6 +210,26 @@ CREATE TABLE offers (
     status VARCHAR(20),
     salary_offered DECIMAL(10, 2),
     start_date DATE,
+    FOREIGN KEY (application_id) REFERENCES applications(application_id)
+);
+
+-- Table for Onboarding Plans
+CREATE TABLE onboarding_plans (
+    plan_id INT IDENTITY(1,1) PRIMARY KEY,
+    plan_name VARCHAR(150) NOT NULL,
+    application_id INT NULL,
+    candidate_name VARCHAR(150) NOT NULL,
+    position VARCHAR(150) NOT NULL,
+    department VARCHAR(100) NULL,
+    manager VARCHAR(150) NULL,
+    start_date DATE NOT NULL,
+    duration_days INT NOT NULL,
+    location VARCHAR(120) NULL,
+    email VARCHAR(150) NULL,
+    phone VARCHAR(50) NULL,
+    status VARCHAR(50) NOT NULL,
+    notes NVARCHAR(MAX) NULL,
+    created_at DATETIME2 DEFAULT SYSUTCDATETIME(),
     FOREIGN KEY (application_id) REFERENCES applications(application_id)
 );
 

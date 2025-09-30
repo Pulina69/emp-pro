@@ -2,6 +2,7 @@ package com.example.pg111.model;
 
 import jakarta.persistence.*;
 import java.time.LocalDate;
+import com.fasterxml.jackson.annotation.JsonFormat;
 
 @Entity
 @Table(name = "applications")
@@ -22,6 +23,7 @@ public class Application {
 	private String candidateEmail;
 
 	@Column(name = "application_date")
+	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
 	private LocalDate applicationDate;
 
 	@Column(name = "status")

@@ -544,6 +544,7 @@ body {
 .payroll-tabs,
 .performance-tabs,
 .recruitment-tabs,
+.onboarding-tabs,
 .system-tabs {
     display: flex;
     gap: 0.5rem;
@@ -1344,6 +1345,7 @@ body {
     .payroll-tabs,
     .performance-tabs,
     .recruitment-tabs,
+    .onboarding-tabs,
     .system-tabs {
         flex-wrap: wrap;
     }
@@ -1352,6 +1354,162 @@ body {
         padding: 0.5rem 1rem;
         font-size: 0.9rem;
     }
+}
+
+/* ========================= */
+/* Onboarding Checklist UI   */
+/* ========================= */
+.active-onboarding,
+.upcoming-hires,
+.completed-onboarding {
+    background: #ffffff;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.06);
+}
+
+/* Active onboarding cards */
+.onboarding-card {
+    background: #ffffff;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    margin-bottom: 0.75rem;
+}
+.onboarding-card .employee-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+.onboarding-card .employee-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+.onboarding-card .employee-info img {
+    width: 60px;
+    height: 60px;
+    border-radius: 999px;
+    object-fit: cover;
+    border: 2px solid #f1f5f9;
+}
+.onboarding-card h3 {
+    margin: 0;
+    color: #1f2937;
+    font-size: 1.05rem;
+}
+.onboarding-card .position {
+    display: inline-block;
+    color: #64748b;
+    font-size: 0.85rem;
+    margin-right: 0.5rem;
+}
+.onboarding-card .start-date {
+    color: #94a3b8;
+    font-size: 0.8rem;
+}
+.onboarding-progress {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.progress-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 999px;
+    background: conic-gradient(#60a5fa 0 75%, #e5e7eb 75% 100%);
+    display: grid;
+    place-items: center;
+}
+.progress-circle > div {
+    width: 48px;
+    height: 48px;
+    border-radius: 999px;
+    background: #ffffff;
+    display: grid;
+    place-items: center;
+    color: #1f2937;
+    font-weight: 700;
+}
+.onboarding-actions {
+    margin-top: 0.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+/* Upcoming hires */
+.hire-card {
+    background: #ffffff;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+.hire-info { display: flex; align-items: center; gap: 0.75rem; }
+.hire-info img { width: 60px; height: 60px; border-radius: 999px; object-fit: cover; border: 2px solid #f1f5f9; }
+.hire-card h3 { margin: 0; color: #1f2937; font-size: 1.05rem; }
+.hire-card .position { display:inline-block; color:#64748b; font-size:0.85rem; margin-right: .5rem; }
+.hire-card .start-date { color:#94a3b8; font-size:.8rem; }
+.prep-status { display: flex; align-items: center; gap: 0.75rem; }
+.prep-progress { min-width: 140px; }
+.progress-bar { width: 100%; height: 8px; background: #e5e7eb; border-radius: 999px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, #60a5fa, #34d399); }
+.days-remaining { color:#475569; font-size: .9rem; }
+.hire-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+
+/* Completed */
+.completed-card {
+    background: #ffffff;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    padding: 0.9rem 1rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+.completion-info { display: flex; align-items: center; gap: 0.75rem; }
+.completion-info img { width: 50px; height: 50px; border-radius: 999px; object-fit: cover; border: 2px solid #f1f5f9; }
+.completed-card h4 { margin: 0; color: #1f2937; font-size: 1rem; }
+.completion-date { color:#94a3b8; font-size:.8rem; }
+.completion-actions { display:flex; gap:.5rem; flex-wrap: wrap; }
+
+/* Templates */
+.template-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+}
+.template-card {
+    background: #ffffff;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.template-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
+.template-header { display:flex; align-items:center; justify-content:space-between; margin-bottom: .5rem; }
+.template-header h4 { margin:0; color:#2c3e50; }
+.template-type { background:#eef2ff; color:#3730a3; border:1px solid #e0e7ff; padding: .15rem .5rem; border-radius:999px; font-size:.75rem; font-weight:600; }
+.template-details { color:#6c757d; font-size:.95rem; }
+.template-stats { display:flex; gap:.75rem; color:#64748b; margin-top:.5rem; font-size:.85rem; }
+.template-actions { display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.75rem; }
+
+@media (max-width: 768px) {
+    .hire-card, .completed-card { flex-direction: column; align-items: flex-start; }
+    .prep-status { width: 100%; }
 }
 
 /* Print Styles */

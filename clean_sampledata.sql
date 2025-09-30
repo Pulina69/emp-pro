@@ -2,6 +2,7 @@
 -- Truncate order respecting FK constraints (disable then enable constraints if needed)
 DELETE FROM system_logs;
 DELETE FROM kpis;
+DELETE FROM onboarding_plans;
 DELETE FROM offers;
 DELETE FROM interviews;
 DELETE FROM documents;
@@ -133,6 +134,10 @@ INSERT INTO interviews (application_id, interviewer_id, interview_date, intervie
 -- Insert sample data into 'offers' (depends on application ID 2)
 INSERT INTO offers (application_id, offer_date, status, salary_offered, start_date) VALUES
 (2, '2024-05-18', 'Accepted', 60000.00, '2024-06-10');
+
+-- Insert sample data into 'onboarding_plans' (optional; link to app 2)
+INSERT INTO onboarding_plans (plan_name, application_id, candidate_name, position, department, manager, start_date, duration_days, location, email, phone, status, notes)
+VALUES ('Standard 30-Day Onboarding', 2, 'Jane Smith', 'HR Assistant', 'Human Resources', 'Minosh HR', '2024-06-10', 30, 'Colombo HQ', 'jane.smith@email.com', '111-222-3302', 'Active', 'Standard 30-day plan.');
 
 -- Insert sample data into 'kpis'
 INSERT INTO kpis (employee_id, kpi_name, target, actual, review_period) VALUES
