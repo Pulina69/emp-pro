@@ -7,390 +7,7 @@
     <link rel="stylesheet" href="../styles.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <!-- toolbar iframe -->
-    <style>
-        /* User Management Specific Styles */
-        .user-detail-panel { 
-            background: #f8f9fa; 
-            border: 1px solid #dee2e6; 
-            border-radius: 8px; 
-            padding: 20px; 
-            height: fit-content;
-            min-height: 500px;
-            position: sticky;
-            top: 20px;
-        }
-        
-        .form-group { 
-            margin-bottom: 15px; 
-        }
-        
-        .form-group label { 
-            display: block; 
-            margin-bottom: 8px; 
-            font-weight: 600; 
-            color: #495057;
-            font-size: 14px;
-        }
-        
-        .form-group input, .form-group select { 
-            width: 100%; 
-            padding: 10px 12px; 
-            border: 1px solid #ced4da; 
-            border-radius: 6px; 
-            font-size: 14px;
-            transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
-        }
-        
-        .form-group input:focus, .form-group select:focus {
-            border-color: #007bff;
-            outline: 0;
-            box-shadow: 0 0 0 0.2rem rgba(0,123,255,0.25);
-        }
-        
-        .btn-group { 
-            display: flex; 
-            gap: 8px; 
-            margin-top: 10px; 
-            flex-wrap: wrap;
-        }
-        
-        .toast { 
-            position: fixed; 
-            top: 20px; 
-            right: 20px; 
-            z-index: 9999; 
-            padding: 12px 20px; 
-            border-radius: 6px; 
-            color: white; 
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-        }
-        
-        .toast.success { background-color: #28a745; }
-        .toast.error { background-color: #dc3545; }
-        
-        .user-row { 
-            cursor: pointer; 
-            transition: all 0.15s ease;
-        }
-        
-        .user-row:hover { 
-            background-color: #f8f9fa !important; 
-        }
-        
-        .user-row.selected { 
-            background-color: #007bff !important; 
-            color: white !important; 
-        }
-        
-        .user-row.selected .status-active,
-        .user-row.selected .status-inactive,
-        .user-row.selected .status-locked {
-            color: white !important;
-        }
-        
-        .status-active { 
-            color: #28a745; 
-            font-weight: bold; 
-            padding: 4px 8px;
-            border-radius: 4px;
-            background-color: rgba(40, 167, 69, 0.1);
-        }
-        
-        .status-inactive { 
-            color: #dc3545; 
-            font-weight: bold; 
-            padding: 4px 8px;
-            border-radius: 4px;
-            background-color: rgba(220, 53, 69, 0.1);
-        }
-        
-        .status-locked { 
-            color: #ffc107; 
-            font-weight: bold; 
-            padding: 4px 8px;
-            border-radius: 4px;
-            background-color: rgba(255, 193, 7, 0.1);
-        }
-        
-        /* Table Styles */
-        .users-table {
-            background: white;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-            margin-bottom: 20px;
-        }
-        
-        .users-table table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-bottom: 0;
-        }
-        
-        .users-table th {
-            background: #f8f9fa;
-            padding: 12px;
-            text-align: left;
-            font-weight: 600;
-            color: #495057;
-            border-bottom: 2px solid #dee2e6;
-        }
-        
-        .users-table td {
-            padding: 12px;
-            border-bottom: 1px solid #dee2e6;
-            vertical-align: middle;
-        }
-        
-        .users-table tr:last-child td {
-            border-bottom: none;
-        }
-        
-        /* User Controls */
-        .user-controls {
-            margin-bottom: 20px;
-        }
-        
-        .search-filter {
-            display: flex;
-            gap: 15px;
-            align-items: center;
-            flex-wrap: wrap;
-            margin-bottom: 20px;
-        }
-        
-        .search-box {
-            position: relative;
-            flex: 1;
-            min-width: 250px;
-        }
-        
-        .search-box i {
-            position: absolute;
-            left: 12px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #6c757d;
-        }
-        
-        .search-box input {
-            padding-left: 40px !important;
-            width: 100%;
-            padding: 10px 12px;
-            border: 1px solid #ced4da;
-            border-radius: 6px;
-            font-size: 14px;
-        }
-        
-        .filter-dropdown select {
-            padding: 10px 12px;
-            border: 1px solid #ced4da;
-            border-radius: 6px;
-            background: white;
-            min-width: 150px;
-        }
-        
-        /* Module specific overrides */
-        .module {
-            padding: 0 !important;
-        }
-        
-        .module.active {
-            display: block !important;
-        }
-        
-        /* Delete warning button */
-        .delete-warning {
-            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%) !important;
-            font-weight: bold !important;
-            border: 2px solid #bd2130 !important;
-            animation: pulse-red 2s infinite;
-        }
-        
-        .delete-warning:hover {
-            background: linear-gradient(135deg, #c82333 0%, #a71e2a 100%) !important;
-            transform: translateY(-2px) !important;
-            box-shadow: 0 6px 12px rgba(220, 53, 69, 0.4) !important;
-        }
-        
-        @keyframes pulse-red {
-            0% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.7); }
-            70% { box-shadow: 0 0 0 10px rgba(220, 53, 69, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0); }
-        }
-        
-        /* Table Styles */
-        .users-table table {
-            width: 100%;
-            border-collapse: collapse;
-            background: white;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        }
-        
-        .users-table th {
-            background: #f8f9fa;
-            padding: 12px;
-            text-align: left;
-            font-weight: 600;
-            color: #495057;
-            border-bottom: 2px solid #dee2e6;
-        }
-        
-        .users-table td {
-            padding: 12px;
-            border-bottom: 1px solid #dee2e6;
-            vertical-align: middle;
-        }
-        
-        .users-table tr:last-child td {
-            border-bottom: none;
-        }
-        
-        /* User Controls */
-        .user-controls {
-            margin-bottom: 20px;
-        }
-        
-        .search-filter {
-            display: flex;
-            gap: 15px;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-        
-        .search-box {
-            position: relative;
-            flex: 1;
-            min-width: 250px;
-        }
-        
-        .search-box i {
-            position: absolute;
-            left: 12px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #6c757d;
-        }
-        
-        .search-box input {
-            padding-left: 40px !important;
-            width: 100%;
-            padding: 10px 12px;
-            border: 1px solid #ced4da;
-            border-radius: 6px;
-            font-size: 14px;
-        }
-        
-        .filter-dropdown select {
-            padding: 10px 12px;
-            border: 1px solid #ced4da;
-            border-radius: 6px;
-            background: white;
-            min-width: 150px;
-        }
-        
-        /* Buttons */
-        .btn {
-            padding: 8px 16px;
-            border: none;
-            border-radius: 6px;
-            font-size: 14px;
-            font-weight: 500;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            transition: all 0.15s ease;
-        }
-        
-        .btn:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
-        }
-        
-        .btn-primary {
-            background-color: #007bff;
-            color: white;
-        }
-        
-        .btn-primary:hover {
-            background-color: #0056b3;
-        }
-        
-        .btn-success {
-            background-color: #28a745;
-            color: white;
-        }
-        
-        .btn-success:hover {
-            background-color: #1e7e34;
-        }
-        
-        .btn-warning {
-            background-color: #ffc107;
-            color: #212529;
-        }
-        
-        .btn-warning:hover {
-            background-color: #e0a800;
-        }
-        
-        .btn-danger {
-            background-color: #dc3545;
-            color: white;
-        }
-        
-        .btn-danger:hover {
-            background-color: #c82333;
-        }
-        
-        .btn-secondary {
-            background-color: #6c757d;
-            color: white;
-        }
-        
-        .btn-secondary:hover {
-            background-color: #545b62;
-        }
-        
-        /* Layout adjustments */
-        .main-content {
-            padding: 20px;
-        }
-        
-        .module-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 30px;
-            padding-bottom: 15px;
-            border-bottom: 2px solid #dee2e6;
-        }
-        
-        .module-header h2 {
-            margin: 0;
-            color: #495057;
-        }
-        
-        /* Responsive adjustments */
-        @media (max-width: 768px) {
-            .search-filter {
-                flex-direction: column;
-                align-items: stretch;
-            }
-            
-            .btn-group {
-                flex-direction: column;
-            }
-            
-            .user-detail-panel {
-                margin-top: 20px;
-            }
-        }
-    </style>
+
 </head>
 <body>
     <div class="container">
@@ -402,7 +19,6 @@
                     <h1>EMS Pro</h1>
                 </div>
                 <div class="user-info">
-                    <span>Welcome, Admin</span>
                     <a class="logout-btn" href="../index.html" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
                 </div>
             </div>
@@ -415,7 +31,6 @@
                 <li class="nav-item"><a href="system.html"><i class="fas fa-cog"></i><span>System</span></a></li>
                 <li class="nav-item active"><a href="user-management.html"><i class="fas fa-users-cog"></i><span>User Management</span></a></li>
                 <li class="nav-item"><a href="data-backup.html"><i class="fas fa-database"></i><span>Data Backup</span></a></li>
-                <li class="nav-item"><a href="system-analytics.html"><i class="fas fa-chart-pie"></i><span>Analytics</span></a></li>
             </ul>
         </nav>
 
@@ -466,7 +81,7 @@
                                     </tr>
                                 </thead>
                                 <tbody id="usersTableBody">
-                                    <tr><td colspan="5" style="text-align:center;">Loading users...</td></tr>
+                                    <tr><td colspan="5" class="text-center">Loading users...</td></tr>
                                 </tbody>
                             </table>
                         </div>
@@ -476,21 +91,21 @@
                     <div class="col-md-4">
                         <div class="user-detail-panel">
                             <h3>User Details</h3>
-                            <div id="noUserSelected" style="text-align: center; color: #6c757d; padding: 40px;">
-                                <i class="fas fa-user-circle" style="font-size: 48px; margin-bottom: 10px;"></i>
+                            <div id="noUserSelected" class="text-center color-muted padding-10">
+                                <i class="fas fa-user-circle font-size-48 margin-bottom-10"></i>
                                 <p>Select a user to view details</p>
                             </div>
                             
-                            <div id="userDetailForm" style="display: none;">
+                            <div id="userDetailForm" class="display-none">
                                 <div class="form-group">
                                     <label>Username</label>
-                                    <input type="text" id="currentUsername" readonly style="background-color: #e9ecef;">
+                                    <input type="text" id="currentUsername" readonly class="readonly-input">
                                 </div>
 
                                 <div class="form-group">
                                     <label>New Password</label>
                                     <input type="password" id="newPassword" placeholder="Enter new password">
-                                    <button class="btn btn-warning" id="updatePasswordBtn" style="margin-top: 5px;">
+                                    <button class="btn btn-warning margin-top-5" id="updatePasswordBtn">
                                         <i class="fas fa-key"></i> Change Password
                                     </button>
                                 </div>
@@ -500,7 +115,7 @@
                                     <select id="newRole">
                                         <option value="">Select Role</option>
                                     </select>
-                                    <button class="btn btn-secondary" id="updateRoleBtn" style="margin-top: 5px;">
+                                    <button class="btn btn-secondary margin-top-5" id="updateRoleBtn">
                                         <i class="fas fa-user-tag"></i> Update Role
                                     </button>
                                 </div>
@@ -521,7 +136,7 @@
                                 </div>
 
                                 <div class="form-group">
-                                    <button class="btn btn-danger delete-warning" id="deleteUserBtn" style="width: 100%;">
+                                    <button class="btn btn-danger delete-warning width-100" id="deleteUserBtn">
                                         <i class="fas fa-trash"></i> ⚠️ DELETE USER & ALL DATA
                                     </button>
                                 </div>
@@ -599,7 +214,7 @@ function populateUsersTable() {
     tbody.innerHTML = '';
     
     if (filteredUsers.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">No users found</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5" class="text-center">No users found</td></tr>';
         return;
     }
     
@@ -649,10 +264,13 @@ function populateRoleSelects() {
     newRoleSelect.innerHTML = '<option value="">Select Role</option>';
     
     allRoles.forEach(role => {
-        const option = document.createElement('option');
-        option.value = role.id;
-        option.textContent = role.name;
-        newRoleSelect.appendChild(option);
+        // Exclude admin roles from the dropdown
+        if (role.name && !role.name.toLowerCase().includes('admin')) {
+            const option = document.createElement('option');
+            option.value = role.id;
+            option.textContent = role.name;
+            newRoleSelect.appendChild(option);
+        }
     });
 }
 
@@ -737,7 +355,10 @@ document.getElementById('roleFilter').addEventListener('change', populateUsersTa
 document.getElementById('statusFilter').addEventListener('change', populateUsersTable);
 
 document.getElementById('updatePasswordBtn').addEventListener('click', async () => {
-    if (!selectedUser) return;
+    if (!selectedUser) {
+        showToast('Please select a user first', 'error');
+        return;
+    }
     
     const newPassword = document.getElementById('newPassword').value;
     if (!newPassword) {
@@ -745,17 +366,27 @@ document.getElementById('updatePasswordBtn').addEventListener('click', async () 
         return;
     }
     
+    if (newPassword.length < 3) {
+        showToast('Password must be at least 3 characters long', 'error');
+        return;
+    }
+    
     try {
+        console.log('Attempting to update password for user:', selectedUser.username);
         await apiCall('PATCH', `/api/users/${selectedUser.username}/password`, { password: newPassword });
-        showToast('Password updated successfully');
+        showToast('Password updated successfully', 'success');
         document.getElementById('newPassword').value = '';
     } catch (error) {
+        console.error('Password update failed:', error);
         showToast(`Failed to update password: ${error.message}`, 'error');
     }
 });
 
 document.getElementById('updateRoleBtn').addEventListener('click', async () => {
-    if (!selectedUser) return;
+    if (!selectedUser) {
+        showToast('Please select a user first', 'error');
+        return;
+    }
     
     const newRoleId = document.getElementById('newRole').value;
     if (!newRoleId) {
@@ -763,13 +394,22 @@ document.getElementById('updateRoleBtn').addEventListener('click', async () => {
         return;
     }
     
+    // Find the selected role to validate it's not an admin role
+    const selectedRole = allRoles.find(role => role.id == newRoleId);
+    if (selectedRole && selectedRole.name && selectedRole.name.toLowerCase().includes('admin')) {
+        showToast('Cannot assign admin roles through this interface', 'error');
+        return;
+    }
+    
     try {
+        console.log('Attempting to update role for user:', selectedUser.username, 'to role ID:', newRoleId);
         await apiCall('PATCH', `/api/users/${selectedUser.username}/role`, { roleId: parseInt(newRoleId) });
-        showToast('Role updated successfully');
+        showToast('Role updated successfully', 'success');
         await fetchUsers();
         const updatedUser = allUsers.find(u => u.username === selectedUser.username);
         if (updatedUser) selectUser(updatedUser);
     } catch (error) {
+        console.error('Role update failed:', error);
         showToast(`Failed to update role: ${error.message}`, 'error');
     }
 });
@@ -817,41 +457,47 @@ document.getElementById('lockBtn').addEventListener('click', async () => {
 });
 
 document.getElementById('deleteUserBtn').addEventListener('click', async () => {
-    if (!selectedUser) return;
-    
-    // Create a more detailed confirmation message
-    let confirmMessage = `⚠️ PERMANENT DELETION WARNING ⚠️\n\n`;
-    confirmMessage += `Are you sure you want to delete user "${selectedUser.username}"?\n\n`;
-    confirmMessage += `This will permanently delete:\n`;
-    confirmMessage += `• User account and login credentials\n`;
-    
-    if (selectedUser.employeeName && selectedUser.employeeName !== 'Not linked') {
-        confirmMessage += `• Employee profile: ${selectedUser.employeeName}\n`;
-        confirmMessage += `• All attendance records\n`;
-        confirmMessage += `• All leave requests\n`;
-        confirmMessage += `• All payroll records\n`;
-        confirmMessage += `• All performance reviews\n`;
+    if (!selectedUser) {
+        showToast('Please select a user first', 'error');
+        return;
     }
     
-    confirmMessage += `\n❌ This action CANNOT be undone!\n\n`;
-    confirmMessage += `Type "DELETE" to confirm:`;
-    
-    const userConfirmation = prompt(confirmMessage);
-    
-    if (userConfirmation !== "DELETE") {
-        if (userConfirmation !== null) { // User didn't cancel
-            showToast('Deletion cancelled. You must type "DELETE" exactly to confirm.', 'error');
-        }
+    // Check if user is admin
+    if (selectedUser.role && selectedUser.role.name && selectedUser.role.name.toLowerCase().includes('admin')) {
+        showToast('Cannot delete admin users', 'error');
         return;
     }
     
     try {
-        const response = await apiCall('DELETE', `/api/users/${selectedUser.username}`);
+        console.log('Deleting user:', selectedUser.username);
         
-        if (selectedUser.employeeName && selectedUser.employeeName !== 'Not linked') {
-            showToast(`User "${selectedUser.username}" and all associated employee data deleted successfully`);
+        let response;
+        let fallbackAttempted = false;
+        
+        try {
+            // First try: delete with cascade if user has employee data
+            if (selectedUser.employeeName && selectedUser.employeeName !== 'Not linked') {
+                console.log('Attempting cascade deletion for user with employee data');
+                response = await apiCall('DELETE', `/api/users/${selectedUser.username}?cascade=true`);
+            } else {
+                console.log('Attempting simple user deletion');
+                response = await apiCall('DELETE', `/api/users/${selectedUser.username}`);
+            }
+        } catch (cascadeError) {
+            console.log('Cascade deletion failed, trying simple deletion:', cascadeError.message);
+            fallbackAttempted = true;
+            
+            // Fallback: try simple deletion without cascade
+            response = await apiCall('DELETE', `/api/users/${selectedUser.username}`);
+        }
+        
+        // Success message
+        if (fallbackAttempted) {
+            showToast(`User "${selectedUser.username}" deleted (employee data may be retained)`, 'success');
+        } else if (selectedUser.employeeName && selectedUser.employeeName !== 'Not linked') {
+            showToast(`User "${selectedUser.username}" and associated employee data deleted successfully`, 'success');
         } else {
-            showToast(`User "${selectedUser.username}" deleted successfully`);
+            showToast(`User "${selectedUser.username}" deleted successfully`, 'success');
         }
         
         await fetchUsers();
@@ -861,8 +507,21 @@ document.getElementById('deleteUserBtn').addEventListener('click', async () => {
         document.getElementById('userDetailForm').style.display = 'none';
         selectedUser = null;
     } catch (error) {
-        console.error('Delete error:', error);
-        showToast(`Failed to delete user: ${error.message}`, 'error');
+        console.error('Delete error details:', error);
+        
+        // Provide more specific error messages
+        let errorMessage = 'Failed to delete user';
+        if (error.message.includes('403') || error.message.toLowerCase().includes('admin')) {
+            errorMessage = 'Cannot delete admin account';
+        } else if (error.message.includes('404')) {
+            errorMessage = 'User not found';
+        } else if (error.message.includes('500') || error.message.toLowerCase().includes('internal')) {
+            errorMessage = 'Database error - user may have linked data. Contact administrator.';
+        } else {
+            errorMessage = `Failed to delete user: ${error.message}`;
+        }
+        
+        showToast(errorMessage, 'error');
     }
 });
 

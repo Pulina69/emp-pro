@@ -18,7 +18,6 @@
                     <h1>EMS Pro</h1>
                 </div>
                 <div class="user-info">
-                    <span id="welcomeLabel">Welcome</span>
                     <a class="logout-btn" href="/logout" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
                 </div>
             </div>
@@ -58,7 +57,7 @@
                 <div id="kpiContainer" class="kpi-dashboard"></div>
 
                 <!-- Add KPI Modal -->
-                <div id="addKpiModal" class="modal" style="display:none;">
+                <div id="addKpiModal" class="kpi-modal display-none">
                     <div class="modal-content">
                         <h3>Add KPI</h3>
                         <form id="addKpiForm">
@@ -113,7 +112,7 @@
             if (!currentEmployeeId) {
                 currentEmployeeId = s?.session?.employeeId || s?.cookies?.employeeId || null;
             }
-            if (u && $('welcomeLabel')) $('welcomeLabel').textContent = `Welcome, ${r||''} ${u}`.trim();
+            // welcome message removed
         } catch {}
 
         // Resolve current employee id (for defaults)
@@ -305,12 +304,6 @@
     })();
     </script>
 
-    <style>
-    /* lightweight modal styling */
-    .modal { position: fixed; inset: 0; background: rgba(0,0,0,.35); display: none; align-items: center; justify-content: center; z-index: 1000; }
-    .modal .modal-content { width: 520px; max-width: 92vw; background: var(--card, #fff); border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.2); padding: 20px; }
-    .modal .form-row { display: flex; flex-direction: column; gap: .35rem; margin-bottom: .75rem; }
-    .modal-actions { display: flex; gap: .5rem; justify-content: flex-end; }
-    </style>
+
 </body>
 </html>

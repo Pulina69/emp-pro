@@ -7,17 +7,7 @@
     <link rel="stylesheet" href="../styles.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <!-- toolbar iframe -->
-    <style>
-        /* Ensure only the payslip document prints and it's visible */
-        @media print {
-            body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            /* Hide non-print sections */
-            .header, .sidebar, .module-header, .payslip-generator, .preview-header, .preview-actions { display: none !important; }
-            /* Show preview area */
-            #payslipPreview { display: block !important; }
-            #payslipPreview .payslip-document { position: relative; width: 100%; }
-        }
-    </style>
+
 </head>
 <body>
     <div class="container">
@@ -29,7 +19,6 @@
                     <h1>EMS Pro</h1>
                 </div>
                 <div class="user-info">
-                    <span>Welcome, Admin</span>
                     <a class="logout-btn" href="../index.html" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
                 </div>
             </div>
@@ -76,7 +65,7 @@
                         <div id="payslipList" class="payslip-list"></div>
                     </div>
 
-                    <div class="payslip-preview" id="payslipPreview" style="display: none;">
+                    <div class="payslip-preview display-none" id="payslipPreview">
                         <div class="preview-header">
                             <h3>Payslip Preview</h3>
                             <button class="close-preview">&times;</button>

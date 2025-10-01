@@ -17,7 +17,6 @@
                     <h1>EMS Pro</h1>
                 </div>
                 <div class="user-info">
-                    <span id="welcomeLabel">Welcome, Manager</span>
                     <a class="logout-btn" href="/logout" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
                 </div>
             </div>
@@ -85,9 +84,7 @@
                 const s = await sres.json();
                 const u = s?.session?.username || s?.cookies?.username;
                 const r = s?.session?.role;
-                if (u && $('welcomeLabel')) {
-                    $('welcomeLabel').textContent = `Welcome, ${r ? r : 'Manager'}: ${u}`;
-                }
+                // welcome message removed
             }
         } catch (_) {}
 

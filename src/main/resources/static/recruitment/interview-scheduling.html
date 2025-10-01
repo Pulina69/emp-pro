@@ -18,7 +18,6 @@
                     <h1>EMS Pro</h1>
                 </div>
                 <div class="user-info">
-                    <span id="welcomeUser">Welcome</span>
                     <a class="logout-btn" href="/logout" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
                 </div>
             </div>
@@ -111,7 +110,7 @@
             if(!r.ok) return;
             const me = await r.json();
             const name = [me.firstName, me.lastName].filter(Boolean).join(' ') || me.username || 'User';
-            document.getElementById('welcomeUser').textContent = `Welcome, ${name}`;
+            // welcome message removed
         }catch{}
     }
 

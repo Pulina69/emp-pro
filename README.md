@@ -176,11 +176,11 @@ The system uses the following main entities:│   │       │   ├── appl
 
 - **Roles** - User roles│   │           ├── user-management.html                   # User Management
 
-│   │           ├── data-backup.html                       # Data Backup
-
-## 🌐 API Usage Examples│   │           └── system-analytics.html                  # System Analytics
+│   │           └── data-backup.html                       # Data Backup
 
 │   └── test/
+
+## 🌐 API Usage Examples
 
 ### Get All Employees│       └── java/
 

@@ -18,7 +18,6 @@
                     <h1>EMS Pro</h1>
                 </div>
                 <div class="user-info">
-                    <span id="welcomeLabel">Welcome</span>
                     <a class="logout-btn" href="/logout" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
                 </div>
             </div>
@@ -72,7 +71,7 @@
                 
             
                 <!-- Schedule Review Modal -->
-                <div id="scheduleModal" class="modal" style="display:none;">
+                <div id="scheduleModal" class="performance-modal display-none">
                     <div class="modal-content">
                         <h3>Schedule Review</h3>
                         <form id="scheduleForm">
@@ -118,12 +117,9 @@
     (async function(){
         const $ = (id)=>document.getElementById(id);
 
-        // welcome
+        // welcome message removed - session handling for employee ID
         try {
             const s = await fetch('/api/session/me').then(r=>r.ok?r.json():null);
-            const u = s?.session?.username || s?.cookies?.username;
-            const r = s?.session?.role;
-            if (u && $('welcomeLabel')) $('welcomeLabel').textContent = `Welcome, ${r||''} ${u}`.trim();
             // try to resolve reviewer (current employee id) for defaults
             window.__currentEmployeeId = s?.session?.employeeId || s?.cookies?.employeeId || null;
         } catch {}
@@ -328,11 +324,6 @@
     })();
     </script>
 
-    <style>
-    .modal { position: fixed; inset:0; background: rgba(0,0,0,.35); display:none; align-items:center; justify-content:center; z-index:1000; }
-    .modal .modal-content { width: 560px; max-width: 92vw; background: var(--card,#fff); border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.2); padding: 20px; }
-    .modal .form-row { display:flex; flex-direction:column; gap:.35rem; margin-bottom:.75rem; }
-    .modal-actions { display:flex; gap:.5rem; justify-content:flex-end; }
-    </style>
+
 </body>
 </html>

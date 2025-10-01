@@ -18,7 +18,6 @@
                     <h1>EMS Pro</h1>
                 </div>
                 <div class="user-info">
-                    <span>Welcome, Admin</span>
                     <a class="logout-btn" href="../index.html" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
                 </div>
             </div>
@@ -31,7 +30,6 @@
                 <li class="nav-item"><a href="system.html"><i class="fas fa-cog"></i><span>System</span></a></li>
                 <li class="nav-item"><a href="user-management.html"><i class="fas fa-users-cog"></i><span>User Management</span></a></li>
                 <li class="nav-item"><a href="data-backup.html"><i class="fas fa-database"></i><span>Data Backup</span></a></li>
-                <li class="nav-item"><a href="system-analytics.html"><i class="fas fa-chart-pie"></i><span>Analytics</span></a></li>
             </ul>
         </nav>
 
@@ -59,14 +57,14 @@
                                 </tr>
                             </thead>
                             <tbody id="systemUsersTableBody">
-                                <tr><td colspan="5" style="text-align:center;">Loading...</td></tr>
+                                <tr><td colspan="5" class="text-center">Loading...</td></tr>
                             </tbody>
                         </table>
                     </div>
 
                     <!-- Employees Without User Accounts -->
-                    <div class="user-management" style="margin-top: 2rem;">
-                        <div class="section-header">
+                    <div class="system-user-management margin-top-20">
+                        <div class="system-section-header">
                             <h3>Employees Without User Accounts</h3>
                         </div>
                         <table id="noUserEmployeesTable">
@@ -86,7 +84,7 @@
                     </div>
 
                     <!-- Employees With User Accounts -->
-                    <div class="user-management" style="margin-top: 2rem;">
+                    <div class="system-user-management margin-top-20">
                         <div class="section-header">
                             <h3>Employees With User Accounts</h3>
                         </div>
@@ -109,7 +107,7 @@
                     </div>
 
                     <!-- Create User Modal -->
-                    <div id="createUserModal" class="modal" style="display:none;">
+                    <div id="createUserModal" class="system-modal display-none">
                         <div class="modal-content">
                             <span class="close" id="closeCreateUserModal">&times;</span>
                             <h3>Create User Account</h3>
@@ -140,67 +138,7 @@
                         </div>
                     </div>
 
-                    <style>
-                    .modal { display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100vw; height: 100vh; overflow: auto; background: rgba(0,0,0,0.3); }
-                    .modal-content { background: #fff; margin: 5% auto; padding: 2rem; border-radius: 8px; width: 100%; max-width: 400px; position: relative; }
-                    .close { position: absolute; right: 1rem; top: 1rem; font-size: 1.5rem; cursor: pointer; }
 
-                    /* Table improvements */
-                    table {
-                        width: 100%;
-                        border-collapse: collapse;
-                        background: #fff;
-                        border-radius: 10px;
-                        overflow: hidden;
-                        margin-bottom: 1.5rem;
-                        font-size: 1rem;
-                    }
-                    th, td {
-                        padding: 0.75rem 1rem;
-                        text-align: left;
-                        border-bottom: 1px solid #f0f0f0;
-                        vertical-align: middle;
-                    }
-                    th {
-                        background: #f8f9fa;
-                        font-weight: 600;
-                        color: #2c3e50;
-                        border-bottom: 2px solid #e9ecef;
-                    }
-                    tr:last-child td {
-                        border-bottom: none;
-                    }
-                    .user-management {
-                        box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-                        border-radius: 12px;
-                        margin-bottom: 2rem;
-                        background: #fff;
-                    }
-                    .section-header {
-                        padding: 1rem 1rem 0 1rem;
-                    }
-                    .status.active {
-                        background: #d4edda;
-                        color: #155724;
-                        padding: 0.25rem 0.75rem;
-                        border-radius: 20px;
-                        font-size: 0.9em;
-                        font-weight: 500;
-                        display: inline-block;
-                    }
-                    .btn-sm {
-                        padding: 0.3rem 0.8rem;
-                        font-size: 0.85em;
-                    }
-                    @media (max-width: 900px) {
-                        th, td { font-size: 0.95em; padding: 0.5rem 0.5rem; }
-                    }
-                    @media (max-width: 600px) {
-                        table, thead, tbody, th, td, tr { display: block; }
-                        th, td { padding: 0.5rem 0.2rem; }
-                        .user-management { box-shadow: none; }
-                    }
-                    </style>
 
                     <script>
                     // Fetch and render system users (admin only, from DB)
@@ -212,7 +150,7 @@
                         // Show ONLY the primary admin account (role name contains 'admin')
                         const admin = users.find(u => u.role && u.role.name && u.role.name.toLowerCase().includes('admin'));
                         if (!admin) {
-                            tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">No admin account (role: Admin) found</td></tr>';
+                            tbody.innerHTML = '<tr><td colspan="5" class="text-center">No admin account (role: Admin) found</td></tr>';
                             return;
                         }
                         // Prefer employee-linked email if present, else fallback
@@ -237,7 +175,7 @@
                         const tbody = document.querySelector('#noUserEmployeesTable tbody');
                         tbody.innerHTML = '';
                         if (employees.length === 0) {
-                            tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">All employees have user accounts</td></tr>';
+                            tbody.innerHTML = '<tr><td colspan="5" class="text-center">All employees have user accounts</td></tr>';
                             return;
                         }
                         employees.forEach(emp => {
@@ -261,7 +199,7 @@
                         const tbody = document.querySelector('#withUserEmployeesTable tbody');
                         tbody.innerHTML = '';
                         if (employees.length === 0) {
-                            tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">No employees with user accounts</td></tr>';
+                            tbody.innerHTML = '<tr><td colspan="7" class="text-center">No employees with user accounts</td></tr>';
                             return;
                         }
                         employees.forEach(emp => {
