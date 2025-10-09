@@ -9,7 +9,7 @@ public class Role {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name = "role_id")
-	private Long id;
+	private Integer id;
 
 	@Column(name = "role_name", nullable = false, unique = true)
 	private String name;
@@ -20,11 +20,11 @@ public class Role {
 		this.name = name;
 	}
 
-	public Long getId() {
+	public Integer getId() {
 		return id;
 	}
 
-	public void setId(Long id) {
+	public void setId(Integer id) {
 		this.id = id;
 	}
 

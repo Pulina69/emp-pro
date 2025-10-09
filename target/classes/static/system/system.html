@@ -115,11 +115,18 @@
                                 <input type="hidden" id="modalEmployeeId">
                                 <div class="form-group">
                                     <label>Username</label>
-                                    <input type="text" id="modalUsername" required>
+                                    <input type="text" id="modalUsername" required pattern="^[a-zA-Z0-9._-]{4,20}$" title="4-20 characters, letters, numbers, dot, dash, underscore">
+                                    <span id="usernameError" class="message error" style="display:none;"></span>
                                 </div>
                                 <div class="form-group">
                                     <label>Password</label>
-                                    <input type="password" id="modalPassword" required>
+                                    <input type="password" id="modalPassword" required pattern="^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d!@#$%^&*()_+\-=]{6,}$" title="At least 6 characters, 1 letter, 1 number">
+                                    <span id="passwordError" class="message error" style="display:none;"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label>Confirm Password</label>
+                                    <input type="password" id="modalConfirmPassword" required>
+                                    <span id="confirmPasswordError" class="message error" style="display:none;"></span>
                                 </div>
                                 <div class="form-group">
                                     <label>Role</label>
@@ -250,15 +257,45 @@
                     };
                     document.getElementById('createUserForm').onsubmit = async function(e) {
                         e.preventDefault();
+                        // Clear previous errors
+                        document.getElementById('usernameError').style.display = 'none';
+                        document.getElementById('passwordError').style.display = 'none';
+                        document.getElementById('confirmPasswordError').style.display = 'none';
+
                         const employeeId = document.getElementById('modalEmployeeId').value;
                         const username = document.getElementById('modalUsername').value.trim();
                         const password = document.getElementById('modalPassword').value;
+                        const confirmPassword = document.getElementById('modalConfirmPassword').value;
                         const roleId = document.getElementById('modalRole').value;
                         const status = document.getElementById('modalStatus').value;
-                        if (!username || !password || !roleId) {
-                            alert('All fields are required');
-                            return;
+                        let valid = true;
+
+                        // Username validation: 4-20 chars, letters, numbers, dot, dash, underscore
+                        if (!/^[a-zA-Z0-9._-]{4,20}$/.test(username)) {
+                            const err = document.getElementById('usernameError');
+                            err.textContent = 'Username must be 4-20 characters: letters, numbers, dot, dash, underscore.';
+                            err.style.display = 'block';
+                            valid = false;
                         }
+                        // Password validation: min 6 chars, at least 1 letter and 1 number
+                        if (!/^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d!@#$%^&*()_+\-=]{6,}$/.test(password)) {
+                            const err = document.getElementById('passwordError');
+                            err.textContent = 'Password must be at least 6 characters, include 1 letter and 1 number.';
+                            err.style.display = 'block';
+                            valid = false;
+                        }
+                        // Confirm password match
+                        if (password !== confirmPassword) {
+                            const err = document.getElementById('confirmPasswordError');
+                            err.textContent = 'Passwords do not match.';
+                            err.style.display = 'block';
+                            valid = false;
+                        }
+                        if (!roleId) {
+                            alert('Role is required');
+                            valid = false;
+                        }
+                        if (!valid) return;
                         try {
                             const res = await fetch('/api/users/create-for-employee', {
                                 method: 'POST',

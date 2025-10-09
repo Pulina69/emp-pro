@@ -73,9 +73,9 @@ public class UserManagementController {
         Object roleIdObj = body.get("roleId");
         if(username==null || roleIdObj==null) return ResponseEntity.badRequest().body("username and roleId required");
         if(userRepository.existsById(username)) return ResponseEntity.status(409).body("User exists");
-        Long roleId;
+        Integer roleId;
         try {
-            roleId = Long.parseLong(roleIdObj.toString());
+            roleId = Integer.parseInt(roleIdObj.toString());
         } catch (NumberFormatException ex) {
             return ResponseEntity.badRequest().body("Invalid roleId format");
         }
@@ -175,7 +175,7 @@ public class UserManagementController {
             Object roleIdObj = body.get("roleId");
             if(roleIdObj != null){
                 try {
-                    Long roleId = Long.parseLong(roleIdObj.toString());
+                    Integer roleId = Integer.parseInt(roleIdObj.toString());
                     Role role = roleRepository.findById(roleId).orElse(null);
                     u.setRole(role);
                     userRepository.save(u);
@@ -297,9 +297,9 @@ public class UserManagementController {
         if (userRepository.findByEmployee(employee).isPresent()) {
             return ResponseEntity.status(409).body("Employee already has a user account");
         }
-        Long roleId;
+        Integer roleId;
         try {
-            roleId = Long.parseLong(roleIdObj.toString());
+            roleId = Integer.parseInt(roleIdObj.toString());
         } catch (NumberFormatException ex) {
             return ResponseEntity.badRequest().body("Invalid roleId format");
         }

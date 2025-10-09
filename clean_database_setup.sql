@@ -1,5 +1,5 @@
 -- Drop tables in reverse dependency order (SQL Server syntax)
-IF OBJECT_ID('dbo.system_logs','U') IS NOT NULL DROP TABLE dbo.system_logs;
+
 IF OBJECT_ID('dbo.kpis','U') IS NOT NULL DROP TABLE dbo.kpis;
 IF OBJECT_ID('dbo.onboarding_plans','U') IS NOT NULL DROP TABLE dbo.onboarding_plans;
 IF OBJECT_ID('dbo.offers','U') IS NOT NULL DROP TABLE dbo.offers;
@@ -244,13 +244,5 @@ CREATE TABLE kpis (
     FOREIGN KEY (employee_id) REFERENCES employees(employee_id)
 );
 
--- Table for System Logs
-CREATE TABLE system_logs (
-    log_id INT IDENTITY(1,1) PRIMARY KEY,
-    username VARCHAR(50),
-    action VARCHAR(100),
-    log_timestamp DATETIME2 DEFAULT SYSUTCDATETIME(),
-    details NVARCHAR(MAX),
-    FOREIGN KEY (username) REFERENCES users(username)
-);
+
 

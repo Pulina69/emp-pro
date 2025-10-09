@@ -47,27 +47,7 @@
                 <div class="row">
                     <!-- Users List -->
                     <div class="col-md-8">
-                        <div class="user-controls">
-                            <div class="search-filter">
-                                <div class="search-box">
-                                    <i class="fas fa-search"></i>
-                                    <input type="text" placeholder="Search users..." id="userSearch">
-                                </div>
-                                <div class="filter-dropdown">
-                                    <select id="roleFilter">
-                                        <option value="">All Roles</option>
-                                    </select>
-                                </div>
-                                <div class="filter-dropdown">
-                                    <select id="statusFilter">
-                                        <option value="">All Statuses</option>
-                                        <option value="Active">Active</option>
-                                        <option value="Inactive">Inactive</option>
-                                        <option value="Locked">Locked</option>
-                                    </select>
-                                </div>
-                            </div>
-                        </div>
+                            <!-- Filters and search removed -->
 
                         <div class="users-table">
                             <table class="table table-hover">
@@ -105,9 +85,14 @@
                                 <div class="form-group">
                                     <label>New Password</label>
                                     <input type="password" id="newPassword" placeholder="Enter new password">
+                                </div>
+                                <div class="form-group">
+                                    <label>Confirm Password</label>
+                                    <input type="password" id="confirmPassword" placeholder="Re-enter new password">
                                     <button class="btn btn-warning margin-top-5" id="updatePasswordBtn">
                                         <i class="fas fa-key"></i> Change Password
                                     </button>
+                                    <span id="passwordMsg" class="message error" style="display:none;"></span>
                                 </div>
 
                                 <div class="form-group">
@@ -177,7 +162,7 @@ async function fetchUsers() {
         const response = await fetch('/api/users');
         allUsers = await response.json();
         populateUsersTable();
-        populateRoleFilter();
+        // populateRoleFilter(); // removed, no filters
     } catch (error) {
         console.error('Error fetching users:', error);
         showToast('Failed to load users', 'error');
@@ -198,34 +183,21 @@ async function fetchRoles() {
 // Populate users table
 function populateUsersTable() {
     const tbody = document.getElementById('usersTableBody');
-    const search = document.getElementById('userSearch').value.toLowerCase();
-    const roleFilter = document.getElementById('roleFilter').value;
-    const statusFilter = document.getElementById('statusFilter').value;
-    
+    // Only filter out admin role accounts, no search or filter
     let filteredUsers = allUsers.filter(user => {
-        const matchesSearch = user.username.toLowerCase().includes(search) ||
-                             (user.employeeName && user.employeeName.toLowerCase().includes(search));
-        const matchesRole = !roleFilter || (user.role && user.role.name === roleFilter);
-        const matchesStatus = !statusFilter || user.status === statusFilter;
-        
-        return matchesSearch && matchesRole && matchesStatus;
+        return !(user.role && user.role.name && user.role.name.toLowerCase().includes('admin'));
     });
-    
     tbody.innerHTML = '';
-    
     if (filteredUsers.length === 0) {
         tbody.innerHTML = '<tr><td colspan="5" class="text-center">No users found</td></tr>';
         return;
     }
-    
     filteredUsers.forEach(user => {
         const row = document.createElement('tr');
         row.className = 'user-row';
         row.dataset.username = user.username;
-        
         const statusClass = user.status === 'Active' ? 'status-active' : 
                            user.status === 'Locked' ? 'status-locked' : 'status-inactive';
-        
         row.innerHTML = `
             <td>${user.username}</td>
             <td>${user.role ? user.role.name : 'No Role'}</td>
@@ -233,7 +205,6 @@ function populateUsersTable() {
             <td>${user.employeeName || 'Not linked'}</td>
             <td>${user.lastLogin ? new Date(user.lastLogin).toLocaleDateString() : 'Never'}</td>
         `;
-        
         row.addEventListener('click', () => selectUser(user));
         tbody.appendChild(row);
     });
@@ -289,6 +260,9 @@ function selectUser(user) {
     // Populate form
     document.getElementById('currentUsername').value = user.username;
     document.getElementById('newPassword').value = '';
+    document.getElementById('confirmPassword').value = '';
+    document.getElementById('usernameMsg').style.display = 'none';
+    document.getElementById('passwordMsg').style.display = 'none';
     document.getElementById('currentStatus').textContent = user.status || 'Unknown';
     document.getElementById('currentEmployee').textContent = user.employeeName || 'Not linked';
     document.getElementById('currentLastLogin').textContent = user.lastLogin ? 
@@ -341,7 +315,17 @@ async function apiCall(method, url, body = null) {
         throw new Error(errorMessage);
     }
     
-    return response.status !== 204 ? await response.json() : null;
+    // Handle successful responses - don't try to parse JSON if there's no content
+    if (response.status === 204 || response.headers.get('content-length') === '0') {
+        return null;
+    }
+    
+    try {
+        return await response.json();
+    } catch (e) {
+        // If JSON parsing fails but response was successful, return null
+        return null;
+    }
 }
 
 // Event listeners
@@ -350,35 +334,40 @@ document.getElementById('refreshBtn').addEventListener('click', () => {
     fetchRoles();
 });
 
-document.getElementById('userSearch').addEventListener('input', populateUsersTable);
-document.getElementById('roleFilter').addEventListener('change', populateUsersTable);
-document.getElementById('statusFilter').addEventListener('change', populateUsersTable);
+// Filters and search event listeners removed
 
 document.getElementById('updatePasswordBtn').addEventListener('click', async () => {
     if (!selectedUser) {
         showToast('Please select a user first', 'error');
         return;
     }
-    
+    document.getElementById('passwordMsg').style.display = 'none';
     const newPassword = document.getElementById('newPassword').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+    // Password validation: min 6 chars, at least 1 letter and 1 number
     if (!newPassword) {
-        showToast('Please enter a new password', 'error');
+        document.getElementById('passwordMsg').textContent = 'Please enter a new password';
+        document.getElementById('passwordMsg').style.display = 'block';
         return;
     }
-    
-    if (newPassword.length < 3) {
-        showToast('Password must be at least 3 characters long', 'error');
+    if (!/^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d!@#$%^&*()_+\-=]{6,}$/.test(newPassword)) {
+        document.getElementById('passwordMsg').textContent = 'Password must be at least 6 characters, include 1 letter and 1 number.';
+        document.getElementById('passwordMsg').style.display = 'block';
         return;
     }
-    
+    if (newPassword !== confirmPassword) {
+        document.getElementById('passwordMsg').textContent = 'Passwords do not match';
+        document.getElementById('passwordMsg').style.display = 'block';
+        return;
+    }
     try {
-        console.log('Attempting to update password for user:', selectedUser.username);
         await apiCall('PATCH', `/api/users/${selectedUser.username}/password`, { password: newPassword });
         showToast('Password updated successfully', 'success');
         document.getElementById('newPassword').value = '';
+        document.getElementById('confirmPassword').value = '';
     } catch (error) {
-        console.error('Password update failed:', error);
-        showToast(`Failed to update password: ${error.message}`, 'error');
+        document.getElementById('passwordMsg').textContent = `Failed to update password: ${error.message}`;
+        document.getElementById('passwordMsg').style.display = 'block';
     }
 });
 
@@ -409,8 +398,17 @@ document.getElementById('updateRoleBtn').addEventListener('click', async () => {
         const updatedUser = allUsers.find(u => u.username === selectedUser.username);
         if (updatedUser) selectUser(updatedUser);
     } catch (error) {
-        console.error('Role update failed:', error);
-        showToast(`Failed to update role: ${error.message}`, 'error');
+        // If role was actually updated despite the error, show success
+        console.log('Role update error, but checking if it was successful:', error);
+        await fetchUsers();
+        const updatedUser = allUsers.find(u => u.username === selectedUser.username);
+        if (updatedUser && updatedUser.role && updatedUser.role.id == newRoleId) {
+            showToast('Role updated successfully', 'success');
+            selectUser(updatedUser);
+        } else {
+            console.error('Role update failed:', error);
+            showToast(`Failed to update role: ${error.message}`, 'error');
+        }
     }
 });
 

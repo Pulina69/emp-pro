@@ -1,6 +1,6 @@
 -- Clear existing data in reverse order of dependencies
 -- Truncate order respecting FK constraints (disable then enable constraints if needed)
-DELETE FROM system_logs;
+
 DELETE FROM kpis;
 DELETE FROM onboarding_plans;
 DELETE FROM offers;
@@ -144,7 +144,3 @@ INSERT INTO kpis (employee_id, kpi_name, target, actual, review_period) VALUES
 ('EMP004', 'Bugs Fixed', '20 per month', '25', 'Q2 2024'),
 ('EMP005', 'Test Coverage', '85%', '88%', 'Q2 2024');
 
--- Insert sample data into 'system_logs'
-INSERT INTO system_logs (username, action, details) VALUES
-('pulina', 'User Login', 'User pulina logged in successfully.'),
-('danush', 'Approve Leave', 'Approved leave request for EMP004.');

@@ -73,12 +73,7 @@
                     </div>
                 </div>
                 <div class="dashboard-widgets">
-                    <div class="widget">
-                        <h3>Recent System Logs</h3>
-                        <ul class="activity-list" id="logList">
-                            <li>Loading logs...</li>
-                        </ul>
-                    </div>
+                    <!-- Recent System Logs widget removed -->
                     <div class="widget">
                         <h3>IT Reminders</h3>
                         <ul class="reminder-list" id="reminders">
@@ -109,24 +104,8 @@ async function loadSummary(){
     console.error(e);
   }
 }
-async function loadLogs(){
-  const ul = document.getElementById('logList');
-  ul.innerHTML = '<li>Loading logs...</li>';
-  try {
-    const res = await fetch('/api/system-logs'); // fallback: raw list
-    const logs = await res.json();
-    if(!Array.isArray(logs) || logs.length===0){ ul.innerHTML='<li>No logs</li>'; return; }
-    ul.innerHTML = '';
-    logs.slice(-10).reverse().forEach(l => {
-       const li = document.createElement('li');
-       li.innerHTML = `<i class="fas fa-info-circle"></i> <strong>${l.action||''}</strong> - ${l.details||''} <span style="float:right; opacity:0.6;">${(l.timestamp||'').toString().replace('T',' ')}</span>`;
-       ul.appendChild(li);
-    });
-  } catch(e){ ul.innerHTML='<li>Error loading logs</li>'; console.error(e); }
-}
 loadSummary();
-loadLogs();
-setInterval(()=>{loadSummary(); loadLogs();}, 60000);
+setInterval(()=>{loadSummary();}, 60000);
 </script>
 </body>
 </html>

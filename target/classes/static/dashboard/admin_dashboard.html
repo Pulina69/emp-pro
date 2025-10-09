@@ -129,7 +129,24 @@
         const el = document.getElementById(canvasId);
         if (!el) return;
         const ctx = el.getContext('2d');
-    new Chart(ctx, { type, data: { labels, datasets:[{ data: values, backgroundColor: colors }]}, options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false }}}});
+        let chartType = type;
+        let chartOptions = { responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false }}};
+        let chartData = { labels, datasets:[{ data: values, backgroundColor: colors }]};
+        // For vertical bar chart, set type to 'bar' and adjust options
+        if(canvasId === 'employeeDistributionChart') {
+            chartType = 'bar';
+            chartOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { beginAtZero: true, grid: { display: false } },
+                    y: { beginAtZero: true, ticks: { precision:0 } }
+                }
+            };
+            chartData = { labels, datasets:[{ label: 'Employees', data: values, backgroundColor: colors }]};
+        }
+        new Chart(ctx, { type: chartType, data: chartData, options: chartOptions });
         const ul = document.getElementById(legendId);
         if (ul) ul.innerHTML = labels.map((l,i)=>`<li><span class="legend-color" style="background-color: ${colors[i]}"></span>${l} (${values[i]})</li>`).join('');
     }
