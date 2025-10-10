@@ -44,7 +44,6 @@ public class LeaveRequestController {
         return leaveRequestService.getAllLeaveRequests();
     }
 
-    // Logged-in employee's leave requests (optionally filter by status)
     @GetMapping("/me")
     public List<LeaveRequestDto> myLeaves(HttpSession session, HttpServletRequest request,
                                           @RequestParam(value = "status", required = false) String status) {
@@ -64,7 +63,6 @@ public class LeaveRequestController {
         return leaveRequestService.submitLeaveRequest(leaveRequest);
     }
 
-    // Create a leave request for current employee
     @PostMapping("/me")
     public ResponseEntity<?> createMyLeave(HttpSession session, HttpServletRequest request,
                                          @RequestBody LeaveRequestCreateDto payload) {
@@ -77,7 +75,6 @@ public class LeaveRequestController {
         .header("Content-Type", "text/plain")
         .body("Employee not found: " + employeeId);
 
-        // Basic payload validation
         if ((payload.getLeaveTypeId() == null || payload.getLeaveTypeId() <= 0)
                 && (payload.getLeaveTypeName() == null || payload.getLeaveTypeName().isBlank())) {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
@@ -101,12 +98,10 @@ public class LeaveRequestController {
             leaveTypeRepository.findById(payload.getLeaveTypeId()).ifPresent(lr::setLeaveType);
         } else if (payload.getLeaveTypeName() != null && !payload.getLeaveTypeName().isBlank()) {
             String typed = payload.getLeaveTypeName().trim();
-            // try find by name
             var existing = leaveTypeRepository.findByNameIgnoreCase(typed);
             if (existing.isPresent()) {
                 lr.setLeaveType(existing.get());
             } else {
-                // create a new leave type with this name
                 com.example.pg111.model.LeaveType nt = new com.example.pg111.model.LeaveType();
                 nt.setName(typed);
                 nt.setDescription("Created via request");
@@ -114,12 +109,10 @@ public class LeaveRequestController {
                 lr.setLeaveType(nt);
             }
         }
-        // Assign dates
         lr.setStartDate(payload.getStartDate());
         lr.setEndDate(payload.getEndDate());
         lr.setStatus("Pending");
 
-        // If leave type still not resolved, return 400
     if (lr.getLeaveType() == null) {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
             .header("Content-Type", "text/plain")

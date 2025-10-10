@@ -87,6 +87,11 @@ function renderEmployees(employees) {
                 <p>Dept: ${emp.department ? emp.department.departmentName : ''}</p>
                 <p>Status: ${emp.status ? emp.status : ''}</p>
             </div>
+            <div class="employee-actions">
+                <button class="btn btn-danger delete-warning" onclick="deleteEmployee('${emp.id}', '${emp.firstName || ''} ${emp.lastName || ''}')">
+                    <i class="fas fa-trash"></i> Delete
+                </button>
+            </div>
         </div>
     `).join('');
 }
@@ -134,6 +139,39 @@ filterInactiveBtn.addEventListener('click', function() {
     currentStatus = 'inactive';
     filterAndRender();
 });
+
+// Delete employee function - delete from employee table only
+async function deleteEmployee(employeeId, employeeName) {
+    if (!confirm(`Are you sure you want to permanently delete ${employeeName} and all associated data? This cannot be undone.`)) {
+        return;
+    }
+    try {
+        // Use simple delete to avoid transaction rollback issues
+        const response = await fetch(`/api/employees/${employeeId}/simple`, {
+            method: 'DELETE',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        });
+        
+        if (!response.ok) {
+            const errorText = await response.text();
+            throw new Error(`Delete failed: ${errorText}`);
+        }
+        
+        // Reload employee list to reflect database changes
+        await loadEmployees();
+        
+        alert(`Employee ${employeeName} (${employeeId}) was deleted successfully.`);
+        
+    } catch (error) {
+        console.error('Delete error:', error);
+        alert(`Failed to delete employee: ${error.message}`);
+        
+        // Still reload to check if anything changed
+        await loadEmployees();
+    }
+}
 
 // Initial load
 loadEmployees();

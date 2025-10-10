@@ -25,7 +25,6 @@ public class StatsController {
         this.payrollRepository = payrollRepository;
     }
 
-    // Basic system totals for dashboards
     @GetMapping("/api/analytics/system-totals")
     public Map<String, Long> systemTotals() {
         Map<String, Long> result = new LinkedHashMap<>();
@@ -37,7 +36,6 @@ public class StatsController {
         return result;
     }
 
-    // Basic employee distribution by department
     @GetMapping("/api/analytics/employee-distribution")
     public Map<String, Long> employeeDistribution() {
         Map<String, Long> result = new LinkedHashMap<>();
@@ -50,13 +48,11 @@ public class StatsController {
                 result.put(dept, n.longValue());
             }
         } catch (Exception e) {
-            // Fallback
             result.put("General", 1L);
         }
         return result;
     }
 
-    // Basic recruitment pipeline
     @GetMapping("/api/analytics/recruitment-pipeline")
     public Map<String, Long> recruitmentPipeline() {
         Map<String, Long> result = new LinkedHashMap<>();
@@ -69,13 +65,11 @@ public class StatsController {
                 result.put(status, n.longValue());
             }
         } catch (Exception e) {
-            // Fallback
             result.put("Applied", 0L);
         }
         return result;
     }
 
-    // Basic performance ratings
     @GetMapping("/api/analytics/performance-ratings")
     public Map<String, Long> performanceRatings() {
         Map<String, Long> result = new LinkedHashMap<>();
@@ -86,7 +80,6 @@ public class StatsController {
         return result;
     }
 
-    // Basic leave overview
     @GetMapping("/api/analytics/leave-overview")
     public Map<String, Long> leaveOverview() {
         Map<String, Long> result = new LinkedHashMap<>();
@@ -99,13 +92,11 @@ public class StatsController {
                 result.put(status, n.longValue());
             }
         } catch (Exception e) {
-            // Fallback
             result.put("Pending", 0L);
         }
         return result;
     }
 
-    // Basic pending approvals
     @GetMapping("/api/analytics/pending-approvals")
     public Map<String, Long> pendingApprovals() {
         Map<String, Long> result = new LinkedHashMap<>();

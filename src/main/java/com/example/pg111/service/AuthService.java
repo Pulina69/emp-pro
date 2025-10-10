@@ -22,12 +22,9 @@ public class AuthService {
 		if (userOpt.isPresent()) {
 			User user = userOpt.get();
 			
-			// Check if account is active
 			if (!"Active".equals(user.getStatus())) {
-				return Optional.empty(); // Return empty if account is not active
 			}
 			
-			// Update last login time
 			user.setLastLogin(LocalDateTime.now());
 			userRepository.save(user);
 		}
@@ -44,7 +41,6 @@ public class AuthService {
 		
 		User user = userOpt.get();
 		
-		// Check if account is active
 		if (!"Active".equals(user.getStatus())) {
 			String message = "Inactive".equals(user.getStatus()) ? 
 				"Your account is inactive. Please contact administrator." :
@@ -52,13 +48,11 @@ public class AuthService {
 			return new AuthenticationResult(false, message, null);
 		}
 		
-		// Check if selected role matches user's actual role
 		if (selectedRole != null && user.getRole() != null && 
 			!selectedRole.equals(user.getRole().getName())) {
 			return new AuthenticationResult(false, "Access denied. Invalid role selected.", null);
 		}
 		
-		// Update last login time
 		user.setLastLogin(LocalDateTime.now());
 		userRepository.save(user);
 		

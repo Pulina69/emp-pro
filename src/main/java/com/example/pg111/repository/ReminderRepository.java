@@ -11,4 +11,5 @@ public interface ReminderRepository extends JpaRepository<Reminder, Integer> {
     List<Reminder> findByEmployee(Employee employee);
     List<Reminder> findByEmployeeAndStatusIgnoreCase(Employee employee, String status);
     List<Reminder> findByEmployeeAndDueDateBetween(Employee employee, LocalDate start, LocalDate end);
+    void deleteByEmployee(Employee employee);
 }

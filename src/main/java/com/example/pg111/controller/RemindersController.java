@@ -64,7 +64,6 @@ public class RemindersController {
         boolean incOverdue = includeOverdue == null || includeOverdue;
         LocalDate end = today.plusDays(window);
 
-        // Leave reminders: upcoming approved leaves within next 30 days
         for (LeaveRequest lr : leaveRequestRepository.findByEmployee(emp)) {
             if (lr.getStatus() != null && lr.getStatus().equalsIgnoreCase("Approved") && lr.getStartDate() != null) {
                 LocalDate sd = lr.getStartDate();
@@ -81,7 +80,6 @@ public class RemindersController {
             }
         }
 
-        // Performance review reminders: last review older than 6 months -> due soon
         List<PerformanceReview> reviews = performanceReviewRepository.findByEmployee(emp);
         reviews.sort(Comparator.comparing(PerformanceReview::getReviewDate, Comparator.nullsLast(Comparator.naturalOrder())).reversed());
         if (!reviews.isEmpty() && reviews.get(0).getReviewDate() != null) {
@@ -99,9 +97,6 @@ public class RemindersController {
             }
         }
 
-        // Persisted reminders: include Pending reminders for this employee.
-        // - If includeOverdue=true (default), show overdue items too.
-        // - If due date is null, include as informational.
         for (Reminder r : reminderRepository.findByEmployee(emp)) {
             String status = r.getStatus();
             if (status != null && !status.equalsIgnoreCase("Pending")) continue;
@@ -138,7 +133,6 @@ public class RemindersController {
                         sev
                 ));
             }
-            // else: due after window -> skip
         }
 
         out.sort(Comparator.comparing(ReminderItem::getDueDate, Comparator.nullsLast(Comparator.naturalOrder())));
@@ -153,7 +147,6 @@ public class RemindersController {
             Optional<User> u = userRepository.findById(String.valueOf(uname));
             if (u.isPresent() && u.get().getEmployee()!=null) return u.get().getEmployee().getId();
         }
-        // Optional: cookie fallback
         if (request.getCookies()!=null) {
             for (var c: request.getCookies()) if ("employeeId".equals(c.getName())) return c.getValue();
         }

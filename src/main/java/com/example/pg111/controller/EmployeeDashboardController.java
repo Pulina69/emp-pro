@@ -39,7 +39,6 @@ public class EmployeeDashboardController {
             Object unameSess = session.getAttribute("username");
             log.debug("EmployeeDashboard: initial session employeeId={}, username={}", eid, unameSess);
             if (eid == null) {
-                // Attempt to resolve employeeId from username in session (set during login)
                 Object uname = session.getAttribute("username");
                 if (uname != null) {
                     userRepository.findById(String.valueOf(uname)).ifPresent(user -> {
@@ -50,7 +49,6 @@ public class EmployeeDashboardController {
                     });
                     eid = session.getAttribute("employeeId");
                 }
-                // Attempt to resolve from cookies if still null
                 if (eid == null && request.getCookies() != null) {
                     for (var c : request.getCookies()) {
                         if ("employeeId".equals(c.getName()) && c.getValue() != null && !c.getValue().isEmpty()) {
@@ -79,7 +77,6 @@ public class EmployeeDashboardController {
             }
             if (eid == null) {
                 log.warn("EmployeeDashboard: unable to resolve employeeId from session/cookies; returning empty DTO");
-                // Return empty dashboard data instead of 401 so frontend doesn't break
                 return new com.example.pg111.dto.EmployeeDashboardDto();
             }
             log.debug("EmployeeDashboard: using employeeId={}", eid);

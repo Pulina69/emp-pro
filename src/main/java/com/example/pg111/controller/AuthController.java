@@ -31,14 +31,11 @@ public class AuthController {
 		AuthService.AuthenticationResult result = authService.authenticateWithValidation(username, password, selectedRole);
 		
 		if (!result.isSuccess()) {
-			// Redirect back to login with error message
 			return new RedirectView("/index.html?error=" + java.net.URLEncoder.encode(result.getMessage(), java.nio.charset.StandardCharsets.UTF_8));
 		}
 		
-		// Login successful - redirect based on user's actual role
 		String roleName = result.getUser().getRole() != null ? result.getUser().getRole().getName() : "";
 
-		// Persist lightweight session data (until logout or server stop)
 		session.setAttribute("username", result.getUser().getUsername());
 		session.setAttribute("role", roleName);
 		String employeeId = result.getUser().getEmployee() != null ? result.getUser().getEmployee().getId() : null;
@@ -46,13 +43,11 @@ public class AuthController {
 			session.setAttribute("employeeId", employeeId);
 		}
 
-		// Set readable cookies for the static frontend (session cookies; cleared on logout)
 		addCookie(response, "username", result.getUser().getUsername());
 		addCookie(response, "role", roleName);
 		if (employeeId != null) {
 			addCookie(response, "employeeId", employeeId);
 		} else {
-			// ensure any previous cookie is cleared if this user has no employee
 			clearCookie(response, "employeeId");
 		}
 
@@ -71,10 +66,7 @@ public class AuthController {
 	private void addCookie(HttpServletResponse response, String name, String value) {
 		Cookie c = new Cookie(name, value);
 		c.setPath("/");
-		// Session cookie (no maxAge) so it lasts until browser close or explicit logout
-		// Mark HttpOnly since we no longer need client-side JS to read it
 		c.setHttpOnly(true);
-		// Avoid issues with POST->Redirect flows
 		// SameSite default is Lax in modern browsers; explicit API depends on container version
 		response.addCookie(c);
 	}

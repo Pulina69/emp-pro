@@ -37,7 +37,6 @@ public class BackupService {
         this.env = env;
         Path dir = Paths.get(backupDir);
         if (!dir.isAbsolute()) {
-            // Resolve relative to project root
             String projectRoot = System.getProperty("user.dir");
             dir = Paths.get(projectRoot, backupDir);
         }
@@ -93,7 +92,6 @@ public class BackupService {
                     BufferedWriter writer = new BufferedWriter(osw);
                     exportTableToCsv(st, table, writer);
                     writer.flush();
-                    // Do not close writer/osw, just flush, as it would close the zip stream
                     zos.closeEntry();
                     tableCount++;
                 } catch (Exception ex) {
@@ -201,7 +199,6 @@ public class BackupService {
 
     private List<String> listUserTables(Connection con) throws SQLException {
         List<String> tables = new ArrayList<>();
-        // Limit to dbo schema and exclude system tables
         try (PreparedStatement ps = con.prepareStatement(
                 "SELECT TABLE_SCHEMA, TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_TYPE='BASE TABLE' AND TABLE_SCHEMA='dbo'")) {
             try (ResultSet rs = ps.executeQuery()) {
@@ -219,13 +216,11 @@ public class BackupService {
         try (ResultSet rs = st.executeQuery("SELECT * FROM " + table)) {
             ResultSetMetaData md = rs.getMetaData();
             int cols = md.getColumnCount();
-            // Header
             for (int i = 1; i <= cols; i++) {
                 if (i > 1) writer.write(",");
                 writer.write(escapeCsv(md.getColumnName(i)));
             }
             writer.write("\n");
-            // Rows
             while (rs.next()) {
                 for (int i = 1; i <= cols; i++) {
                     if (i > 1) writer.write(",");
@@ -239,7 +234,7 @@ public class BackupService {
     }
 
     private String escapeCsv(Object value) {
-    if (value == null) return ""; // empty for NULL
+    if (value == null) return "";
     String s = String.valueOf(value);
     boolean needQuote = s.contains(",") || s.contains("\n") || s.contains("\r") || s.contains("\"");
     String escaped = s.replace("\"", "\"\"");
@@ -268,7 +263,6 @@ public class BackupService {
         String dbName = getCurrentDatabaseName();
         Path tempDir = Files.createTempDirectory("ems-csv-restore-");
         try {
-            // Unzip
             try (InputStream fis = Files.newInputStream(zipFile); ZipInputStream zis = new ZipInputStream(fis)) {
                 ZipEntry e;
                 while ((e = zis.getNextEntry()) != null) {
@@ -284,21 +278,18 @@ public class BackupService {
 
             try (Connection con = dataSource.getConnection()) {
                 con.setAutoCommit(false);
-                // Disable constraints
                 disableAllConstraints(con);
 
-                // Import each CSV
                 try (DirectoryStream<Path> ds = Files.newDirectoryStream(tempDir, "*.csv")) {
                     for (Path csv : ds) {
                         String table = csv.getFileName().toString().replaceFirst("\\.csv$", "");
                         if (!table.contains(".")) {
-                            table = "dbo." + table; // assume dbo
+                            table = "dbo." + table;
                         }
                         importCsvIntoTable(con, csv, table);
                     }
                 }
 
-                // Re-enable constraints
                 enableAllConstraints(con);
                 con.commit();
             }
@@ -309,7 +300,6 @@ public class BackupService {
             result.put("restoredAt", DateTimeFormatter.ISO_LOCAL_DATE_TIME.format(java.time.LocalDateTime.now()));
             return result;
         } finally {
-            // Cleanup temp
             try (var paths = Files.walk(tempDir)) {
                 paths.sorted(Comparator.reverseOrder()).forEach(p -> {
                     try { Files.deleteIfExists(p); } catch (IOException ignore) {}
@@ -354,14 +344,12 @@ public class BackupService {
     }
 
     private void importCsvIntoTable(Connection con, Path csv, String table) throws SQLException, IOException {
-        // Read CSV header
         List<String> lines = Files.readAllLines(csv, java.nio.charset.StandardCharsets.UTF_8);
         if (lines.isEmpty()) return;
         String[] headers = parseCsvLine(lines.get(0));
         String schema = table.contains(".") ? table.substring(0, table.indexOf('.')) : "dbo";
         String name = table.contains(".") ? table.substring(table.indexOf('.') + 1) : table;
 
-        // Clear table
         try (Statement st = con.createStatement()) {
             st.executeUpdate("DELETE FROM " + table);
         }
@@ -410,7 +398,6 @@ public class BackupService {
             char ch = line.charAt(i);
             if (inQuotes) {
                 if (ch == '"') {
-                    // lookahead for escaped quote
                     if (i + 1 < line.length() && line.charAt(i + 1) == '"') { sb.append('"'); i++; }
                     else inQuotes = false;
                 } else sb.append(ch);
@@ -426,7 +413,6 @@ public class BackupService {
 
     private Object unescapeCsv(String s) {
         if (s == null) return null;
-        // Values were already unescaped during parse; just return the string
         return s;
     }
 }

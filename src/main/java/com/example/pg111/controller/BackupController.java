@@ -29,7 +29,6 @@ public class BackupController {
     @PostMapping("/create")
     public ResponseEntity<?> create() {
         try {
-            // Use CSV backup by default
             return ResponseEntity.ok(backupService.createCsvBackup());
         } catch (Exception e) {
             return ResponseEntity.status(500).body(Map.of("error", "Backup failed: " + e.getMessage()));
@@ -45,7 +44,6 @@ public class BackupController {
             for (BackupService.BackupFile f : files) {
                 log.info("BackupController: file {} date {} size {}", f.name(), f.createdAt(), f.sizeBytes());
             }
-            // Map to the shape expected by the existing frontend: filename/date
             List<Map<String, Object>> dto = files.stream()
                     .map(f -> {
                         Map<String, Object> m = new HashMap<>();

@@ -3,11 +3,11 @@ package com.example.pg111.dto;
 import java.time.LocalDate;
 
 public class ReminderItem {
-    private String type;      // leave, review
-    private String title;     // e.g., "Approved Leave Starts Soon"
+    private String type;
+    private String title;
     private String description;
     private LocalDate dueDate;
-    private String severity;  // urgent, warning, info
+    private String severity;
 
     public ReminderItem() {}
 

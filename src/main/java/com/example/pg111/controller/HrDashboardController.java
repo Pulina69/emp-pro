@@ -39,12 +39,11 @@ public class HrDashboardController {
         long totalEmployees = employeeRepository.count();
         long newHiresThisMonth = employeeRepository.countByStartDateBetween(start, end);
         long pendingLeave = leaveRequestRepository.countByStatusIgnoreCase("Pending");
-        long openPositions = jobRepository.count(); // placeholder
+    long openPositions = jobRepository.count();
 
-        // Upcoming onboarding: employees whose startDate is after today (next 30 days)
         List<?> upcoming = employeeRepository.findTop5ByStartDateAfterOrderByStartDateAsc(LocalDate.now());
 
-        long newApplications = applicationRepository.count(); // simplistic
+    long newApplications = applicationRepository.count();
 
         return Map.of(
                 "totalEmployees", totalEmployees,

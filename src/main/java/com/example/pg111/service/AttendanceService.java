@@ -76,7 +76,6 @@ public class AttendanceService {
     public Attendance checkOut(String employeeId) {
         Employee emp = employeeRepository.findById(employeeId).orElse(null);
         if (emp == null) return null;
-        // Simple scan; can be optimized with custom repository method
         for (Attendance att : attendanceRepository.findAll()) {
             if (att.getEmployee() != null && att.getEmployee().getId().equals(employeeId) && att.getDate().equals(java.time.LocalDate.now())) {
                 att.setCheckOutTime(java.time.LocalTime.now());

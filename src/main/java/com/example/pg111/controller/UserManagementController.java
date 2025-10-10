@@ -91,7 +91,6 @@ public class UserManagementController {
         return ResponseEntity.ok(userToDto(u));
     }
 
-    // Create an Admin user without linking to an employee
     @PostMapping("/create-admin")
     public ResponseEntity<?> createAdmin(@RequestBody Map<String, Object> body) {
         String username = (String) body.get("username");
@@ -112,7 +111,6 @@ public class UserManagementController {
         user.setPassword(password);
         user.setRole(adminRole);
         user.setStatus(status);
-        user.setEmployee(null); // explicitly no employee link
         user.setLastLogin(null);
         userRepository.save(user);
         return ResponseEntity.ok(userToDto(user));
@@ -127,10 +125,6 @@ public class UserManagementController {
         }).orElseGet(()->ResponseEntity.notFound().build());
     }
 
-    // Change username (primary key). This will:
-    // 1) Ensure new username is available
-    // 2) Update system logs to new username
-    // 3) Clone user to new username and delete old record
     @PatchMapping("/{username}/username")
     @Transactional
     public ResponseEntity<?> changeUsername(@PathVariable String username, @RequestBody Map<String, String> body) {
@@ -145,14 +139,11 @@ public class UserManagementController {
             return ResponseEntity.status(409).body("Target username already exists");
         }
         return userRepository.findById(username).map(oldUser -> {
-            // Update system logs first to maintain referential consistency
             try {
                 systemLogRepository.updateUsername(username, newUsername);
             } catch (Exception ex) {
-                // Not fatal if logs table has no matching rows, proceed
             }
 
-            // Create new user with copied fields
             User newUser = new User();
             newUser.setUsername(newUsername);
             newUser.setPassword(oldUser.getPassword());
@@ -162,7 +153,6 @@ public class UserManagementController {
             newUser.setLastLogin(oldUser.getLastLogin());
             userRepository.save(newUser);
 
-            // Remove old user record
             userRepository.delete(oldUser);
 
             return ResponseEntity.ok(userToDto(newUser));
@@ -203,20 +193,17 @@ public class UserManagementController {
             return ResponseEntity.notFound().build();
         }
         
-        // Get the user to access the linked employee
         User user = userRepository.findById(username).orElse(null);
         if (user == null) {
             return ResponseEntity.notFound().build();
         }
 
-        // Hard protection: do not allow deletion of admin (role contains 'admin')
         if (user.getRole() != null && user.getRole().getName() != null && user.getRole().getName().toLowerCase().contains("admin")) {
             return ResponseEntity.status(403).body(Map.of(
                 "error", "Cannot delete the primary admin account"
             ));
         }
         
-        // If cascade requested and employee present: remove related employee domain data first.
         if (cascade && user.getEmployee() != null) {
             Employee employee = user.getEmployee();
             try {
@@ -225,20 +212,17 @@ public class UserManagementController {
                 payrollRepository.deleteByEmployee(employee);
                 performanceReviewRepository.deleteByEmployee(employee);
                 performanceReviewRepository.deleteByReviewer(employee);
-                employeeRepository.delete(employee); // finally remove employee
             } catch (Exception ex) {
                 System.err.println("Cascade deletion encountered an issue: " + ex.getMessage());
             }
         }
 
-        // Delete system logs referencing this username first (FK constraint safety, otherwise FK blocks deletion)
         try {
             systemLogRepository.deleteByUsername(username);
         } catch (Exception ex) {
             System.err.println("Warning: failed deleting system logs for user " + username + ": " + ex.getMessage());
         }
 
-        // Delete the user record
         userRepository.deleteById(username);
         
         String message = cascade ? "User and associated employee data deleted" : "User account deleted (employee data retained)";
@@ -249,7 +233,6 @@ public class UserManagementController {
         ));
     }
 
-    // Get employees who do not have a user account
     @GetMapping("/employees-without-user")
     public List<Map<String, Object>> employeesWithoutUser() {
         List<Employee> allEmployees = employeeRepository.findAll();
@@ -275,7 +258,6 @@ public class UserManagementController {
         return result;
     }
 
-    // Create user for an employee
     @PostMapping("/create-for-employee")
     public ResponseEntity<?> createUserForEmployee(@RequestBody Map<String, Object> body) {
         String employeeId = (String) body.get("employeeId");
@@ -293,7 +275,6 @@ public class UserManagementController {
         if (employee == null) {
             return ResponseEntity.badRequest().body("Employee not found");
         }
-        // Check if employee already has a user (prevents unique constraint violation on users.employee_id)
         if (userRepository.findByEmployee(employee).isPresent()) {
             return ResponseEntity.status(409).body("Employee already has a user account");
         }
@@ -307,7 +288,6 @@ public class UserManagementController {
         if (role == null) {
             return ResponseEntity.badRequest().body("Role not found");
         }
-        // Prevent creating admin user from this endpoint
         if (role.getName() != null && role.getName().toLowerCase().contains("admin")) {
             return ResponseEntity.status(403).body("Cannot create admin accounts from this form");
         }

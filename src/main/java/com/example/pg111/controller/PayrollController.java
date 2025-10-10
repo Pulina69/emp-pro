@@ -20,19 +20,16 @@ public class PayrollController {
 	@PostMapping
 	public Payroll addPayroll(@RequestBody Payroll payroll) { return payrollService.addPayroll(payroll); }
 
-	// GET /api/payrolls/month?ym=2025-08
 	@GetMapping("/month")
 	public List<Payroll> getByMonth(@RequestParam("ym") String ym) {
 		try {
 			YearMonth yearMonth = YearMonth.parse(ym);
 			return payrollService.findByMonth(yearMonth);
 		} catch (DateTimeParseException ex) {
-			// fallback to all
 			return payrollService.getAllPayrolls();
 		}
 	}
 
-	// POST /api/payrolls/process-month?ym=2025-08 -> marks as Paid
 	@PostMapping("/process-month")
 	public int processMonth(@RequestParam("ym") String ym) {
 		YearMonth yearMonth = YearMonth.parse(ym);

@@ -24,7 +24,6 @@ public class JobController {
         return jobService.addJob(job);
     }
 
-    // Close job endpoint
     @PostMapping("/{id}/close")
     public void closeJob(@PathVariable String id) {
         jobService.closeJob(id);

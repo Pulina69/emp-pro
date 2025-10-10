@@ -31,7 +31,6 @@ public class KpiController {
         return kpiService.getAllKpis();
     }
 
-    // Get KPIs for the current logged-in employee
     @GetMapping("/me")
     public List<Kpi> myKpis(HttpSession session, HttpServletRequest request) {
         String employeeId = resolveEmployeeId(session, request);
@@ -43,7 +42,6 @@ public class KpiController {
 
     @PostMapping
     public Kpi addKpi(@RequestBody Kpi kpi) {
-        // Ensure we attach a managed Employee entity if only id is provided
         if (kpi.getEmployee() != null && kpi.getEmployee().getId() != null) {
             String empId = kpi.getEmployee().getId();
             employeeRepository.findById(empId).ifPresent(kpi::setEmployee);

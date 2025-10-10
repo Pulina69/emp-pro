@@ -24,25 +24,21 @@ public class InterviewController {
         return interviewService.addInterview(interview);
     }
 
-    // Schedule interview (from applicationId and interviewDate)
     @PostMapping("/schedule")
     public Interview scheduleInterview(@RequestBody ScheduleInterviewRequest req) {
         return interviewService.scheduleInterview(req.getApplicationId(), req.getInterviewDate());
     }
 
-    // Reschedule interview
     @PostMapping("/{id}/reschedule")
     public void reschedule(@PathVariable Integer id, @RequestBody RescheduleInterviewRequest req) {
         interviewService.rescheduleInterview(id, req.getInterviewDate());
     }
 
-    // Update interview result
     @PostMapping("/{id}/result")
     public void updateResult(@PathVariable Integer id, @RequestBody UpdateResultRequest req) {
         interviewService.updateResult(id, req.getResult());
     }
 
-    // DTOs for requests
     public static class ScheduleInterviewRequest {
         private Integer applicationId;
         private java.time.LocalDateTime interviewDate;

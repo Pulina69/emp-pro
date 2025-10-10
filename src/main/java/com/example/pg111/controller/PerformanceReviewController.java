@@ -32,7 +32,6 @@ public class PerformanceReviewController {
         return performanceReviewService.getAllReviews();
     }
 
-    // Reviews for the current logged-in employee
     @GetMapping("/me")
     public List<PerformanceReview> myReviews(HttpSession session, HttpServletRequest request) {
         String employeeId = resolveEmployeeId(session, request);
@@ -44,7 +43,6 @@ public class PerformanceReviewController {
 
     @PostMapping
     public PerformanceReview addReview(@RequestBody PerformanceReview review) {
-        // Attach managed employee and reviewer entities if only IDs are provided
         if (review.getEmployee() != null && review.getEmployee().getId() != null) {
             String empId = review.getEmployee().getId();
             employeeRepository.findById(empId).ifPresent(review::setEmployee);
@@ -59,7 +57,6 @@ public class PerformanceReviewController {
     @PutMapping("/{id}")
     public PerformanceReview updateReview(@PathVariable Integer id, @RequestBody PerformanceReview patch) {
         PerformanceReview existing = performanceReviewService.getReview(id).orElseThrow();
-        // merge only provided fields
         if (patch.getEmployee() != null && patch.getEmployee().getId() != null) {
             employeeRepository.findById(patch.getEmployee().getId()).ifPresent(existing::setEmployee);
         }

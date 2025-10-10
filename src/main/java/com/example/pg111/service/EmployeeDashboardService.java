@@ -33,7 +33,6 @@ public class EmployeeDashboardService {
         Employee employee = employeeRepository.findById(employeeId).orElse(null);
         if (employee == null) return dto;
 
-        // Leave balances (null-safe)
         List<LeaveBalance> balances = leaveBalanceRepository.findAll();
         int annualAllocated = balances.stream()
             .filter(b -> b != null && b.getEmployee() != null && b.getEmployee().getId() != null && b.getLeaveType() != null && b.getLeaveType().getName() != null)
@@ -45,10 +44,7 @@ public class EmployeeDashboardService {
             .filter(b -> employeeId.equals(b.getEmployee().getId()) && b.getLeaveType().getName().equalsIgnoreCase("Annual"))
             .mapToInt(b -> safeInt(b.getUsedDays()))
             .sum();
-        dto.setAnnualLeaveBalance(annualAllocated); // first card: allocated days
-        dto.setSickLeaveTaken(annualUsed);          // second card: used days
 
-        // Upcoming leave
         List<LeaveRequest> requests = leaveRequestRepository.findByEmployee(employee);
         LeaveRequest upcoming = requests.stream()
             .filter(r -> r != null && r.getStatus() != null && r.getStartDate() != null && r.getEndDate() != null)
@@ -58,7 +54,6 @@ public class EmployeeDashboardService {
             dto.setUpcomingLeave(upcoming.getLeaveType().getName() + ": " + upcoming.getStartDate() + " - " + upcoming.getEndDate());
         }
 
-        // Last net salary
         List<Payroll> payrolls = payrollRepository.findByEmployee(employee);
         Payroll lastPayroll = payrolls.stream()
             .filter(p -> p != null && p.getStatus() != null && p.getPeriodEnd() != null)
@@ -68,7 +63,6 @@ public class EmployeeDashboardService {
             dto.setLastNetSalary(lastPayroll.getNetSalary());
         }
 
-        // Last review rating
         List<PerformanceReview> reviews = performanceReviewRepository.findByEmployee(employee);
         PerformanceReview lastReview = reviews.stream()
             .filter(r -> r != null && r.getReviewDate() != null)
@@ -77,7 +71,6 @@ public class EmployeeDashboardService {
             dto.setLastReviewRating(lastReview.getRating());
         }
 
-        // Reminders (example: upcoming review goals)
         if (lastReview != null && lastReview.getGoals() != null && !lastReview.getGoals().isEmpty()) {
             dto.setReminders("Upcoming goals: " + lastReview.getGoals());
         } else {
