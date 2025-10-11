@@ -6,13 +6,17 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.time.YearMonth;
 import java.time.LocalDate;
+import com.example.pg111.model.Employee;
+import com.example.pg111.repository.EmployeeRepository;
 
 @Service
 public class PayrollService {
 	private final PayrollRepository payrollRepository;
+	private final EmployeeRepository employeeRepository;
 
-	public PayrollService(PayrollRepository payrollRepository) {
+	public PayrollService(PayrollRepository payrollRepository, EmployeeRepository employeeRepository) {
 		this.payrollRepository = payrollRepository;
+		this.employeeRepository = employeeRepository;
 	}
 
 	public List<Payroll> getAllPayrolls() {
@@ -33,6 +37,12 @@ public class PayrollService {
 		LocalDate start = ym.atDay(1);
 		LocalDate end = ym.atEndOfMonth();
 		return payrollRepository.findByPeriodEndBetween(start, end);
+	}
+
+	public List<Payroll> findByEmployeeId(String employeeId) {
+		Employee emp = employeeRepository.findById(employeeId).orElse(null);
+		if (emp == null) return List.of();
+		return payrollRepository.findByEmployee(emp);
 	}
 
 	public int processMonth(YearMonth ym) {

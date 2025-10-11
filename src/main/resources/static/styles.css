@@ -1,3 +1,116 @@
+/* Modern Dashboard Enhancements */
+.modern-dashboard-bg {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+}
+
+.modern-widgets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.7);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.10);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    transition: box-shadow 0.2s, transform 0.2s;
+    position: relative;
+    overflow: visible; /* avoid clipping headers/content */
+}
+
+.glass-card:hover, .hover-lift:hover {
+    box-shadow: 0 12px 36px 0 rgba(31, 38, 135, 0.18);
+    transform: translateY(-4px) scale(1.02);
+}
+
+.profile-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem 1.5rem;
+    min-width: 220px;
+    max-width: 320px;
+    margin-right: 2rem;
+}
+
+.profile-avatar img {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #6c63ff;
+    background: #fff;
+}
+
+.profile-info h3 {
+    margin: 0 0 0.2em 0;
+    font-size: 1.2rem;
+    color: #22223b;
+}
+
+.profile-info span {
+    font-size: 0.95rem;
+    color: #6c757d;
+}
+
+.widget.glass-card {
+    border-left: 6px solid var(--widget-accent, #6c63ff);
+    padding-top: 1.2rem;
+    padding-bottom: 1.2rem;
+}
+
+/* Accent strip like other modules */
+.widget.glass-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    background: linear-gradient(180deg, var(--widget-accent, #6c63ff), rgba(108,99,255,.6));
+    z-index: 0;
+}
+
+/* Ensure content sits above the accent strip */
+.widget.glass-card > * { position: relative; z-index: 1; }
+
+.widget h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    padding-bottom: .5rem;
+    border-bottom: 1px solid #eef2f7;
+}
+
+/* Dashboard widget list cleanup */
+.widget ul { list-style: none !important; margin: 0; padding-left: 0 !important; }
+.widget ul li { list-style: none !important; display: flex; align-items: center; gap: .5rem; padding: .35rem 0; color: #334155; }
+.widget ul li::marker { content: ""; }
+.widget ul li i { width: 18px; text-align: center; color: #64748b; }
+.modern-dashboard-bg { padding: 1rem; border-radius: 14px; }
+
+/* Profile card alignment consistent with other cards */
+.profile-card.glass-card { padding: 1rem 1.25rem; }
+.profile-card .profile-info h3 { font-weight: 700; }
+.profile-card .profile-info span { color: #6b7280; }
+
+@media (max-width: 900px) {
+    .modern-widgets-grid {
+        grid-template-columns: 1fr;
+    }
+    .profile-card {
+        margin-bottom: 1.5rem;
+        margin-right: 0;
+    }
+}
 /* Reset and Base Styles */
 * {
     margin: 0;
@@ -3220,4 +3333,296 @@ body.admin-dashboard.theme-aurora .dashboard-header {
 .table-hover tbody tr:hover {
     color: #212529;
     background-color: rgba(0, 0, 0, 0.075);
+}
+
+/* ================================ */
+/* Daily Attendance Modern Styles   */
+/* ================================ */
+.attendance-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.date-selector {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 16px;
+    color: white;
+    box-shadow: 0 8px 32px rgba(102, 126, 234, 0.15);
+}
+
+.date-selector button {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.date-selector button:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+.date-selector #currentDate {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 8px;
+}
+
+.date-selector #datePicker {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.date-selector #datePicker:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.summary-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    background: white;
+    padding: 24px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.12);
+}
+
+.stat-card.present::before { background: linear-gradient(90deg, #10b981, #34d399); }
+.stat-card.absent::before { background: linear-gradient(90deg, #ef4444, #f87171); }
+.stat-card.late::before { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+.stat-card.leave::before { background: linear-gradient(90deg, #3b82f6, #60a5fa); }
+
+.stat-card i {
+    font-size: 24px;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+}
+
+.stat-card.present i { background: rgba(16, 185, 129, 0.1); color: #10b981; }
+.stat-card.absent i { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
+.stat-card.late i { background: rgba(245, 158, 11, 0.1); color: #f59e0b; }
+.stat-card.leave i { background: rgba(59, 130, 246, 0.1); color: #3b82f6; }
+
+.stat-number {
+    display: block;
+    font-size: 28px;
+    font-weight: 700;
+    color: #1f2937;
+    line-height: 1;
+}
+
+.stat-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: #6b7280;
+    margin-top: 4px;
+}
+
+.attendance-filters {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding: 20px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    flex-wrap: wrap;
+}
+
+.attendance-filters input,
+.attendance-filters select {
+    padding: 12px 16px;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    font-size: 14px;
+    background: white;
+    transition: all 0.3s ease;
+    min-width: 180px;
+}
+
+.attendance-filters input:focus,
+.attendance-filters select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.attendance-table {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.attendance-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.attendance-table th {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    padding: 20px 24px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 14px;
+    color: #374151;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #e5e7eb;
+}
+
+.attendance-table td {
+    padding: 20px 24px;
+    border-bottom: 1px solid #f3f4f6;
+    vertical-align: middle;
+}
+
+.attendance-table tr:hover {
+    background: #f9fafb;
+}
+
+.employee-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.employee-info img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid #e5e7eb;
+}
+
+.employee-info div strong {
+    display: block;
+    font-weight: 600;
+    color: #1f2937;
+    font-size: 14px;
+}
+
+.employee-info div span {
+    display: block;
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: 2px;
+}
+
+.status {
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status.present {
+    background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+    color: #065f46;
+}
+
+.status.absent {
+    background: linear-gradient(135deg, #fee2e2, #fecaca);
+    color: #991b1b;
+}
+
+.status.late {
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    color: #92400e;
+}
+
+.status.leave {
+    background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+    color: #1e40af;
+}
+
+/* Responsive Design for Daily Attendance */
+@media (max-width: 768px) {
+    .attendance-filters {
+        flex-direction: column;
+    }
+
+    .attendance-filters input,
+    .attendance-filters select {
+        min-width: 100%;
+    }
+
+    .date-selector {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .summary-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .attendance-table {
+        overflow-x: auto;
+    }
+
+    .attendance-table table {
+        min-width: 600px;
+    }
+}
+
+@media (max-width: 480px) {
+    .summary-stats {
+        grid-template-columns: 1fr;
+    }
 }

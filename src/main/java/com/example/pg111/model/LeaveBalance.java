@@ -7,7 +7,7 @@ import jakarta.persistence.*;
 public class LeaveBalance {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	@Column(name = "balance_id")
+	@Column(name = "leave_balance_id")
 	private Integer id;
 
 	@ManyToOne

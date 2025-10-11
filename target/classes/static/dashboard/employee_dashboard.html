@@ -38,77 +38,142 @@
                     <h2><i class="fas fa-tachometer-alt"></i> Employee Dashboard</h2>
                     <p>Your personal overview</p>
                 </div>
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
-                        <div class="stat-info"><h3>Annual Leave Balance</h3><p class="stat-number" id="annualLeaveBalance">...</p></div>
+                <!-- Removed stats cards as requested -->
+                <div class="container modern-dashboard-bg">
+                    <div class="module-header" style="display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap;">
+                        <div style="display: flex; align-items: center; gap: 1.5rem;">
+                            <!-- Profile card removed as requested -->
+                            <!-- Title already present above; keep layout minimal here -->
+                        </div>
                     </div>
-                    <div class="stat-card">
-                        <div class="stat-icon"><i class="fas fa-calendar-plus"></i></div>
-                        <div class="stat-info"><h3>Sick Leave Taken</h3><p class="stat-number" id="sickLeaveTaken">...</p></div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-icon"><i class="fas fa-money-bill-alt"></i></div>
-                        <div class="stat-info"><h3>Last Net Salary</h3><p class="stat-number" id="lastNetSalary">...</p></div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-icon"><i class="fas fa-star"></i></div>
-                        <div class="stat-info"><h3>Last Review Rating</h3><p class="stat-number" id="lastReviewRating">...</p></div>
+                    <div class="dashboard-widgets modern-widgets-grid">
+                        <div class="widget glass-card hover-lift" style="--widget-accent: #6c63ff;">
+                            <h3><i class="fas fa-umbrella-beach" style="color: var(--widget-accent);"></i> My Leave Balances</h3>
+                            <ul id="leaveBalancesList"><li>No leave balances</li></ul>
+                        </div>
+                        <div class="widget glass-card hover-lift" style="--widget-accent: #27ae60;">
+                            <h3><i class="fas fa-calendar-check" style="color: var(--widget-accent);"></i> My Attendance (This Month)</h3>
+                            <ul id="attendanceList">
+                                <li><i class="fas fa-user-check color-success"></i> Present: 0</li>
+                                <li><i class="fas fa-user-times color-danger"></i> Absent: 0</li>
+                                <li><i class="fas fa-user-clock color-warning"></i> Late: 0</li>
+                                <li><i class="fas fa-user-alt-slash color-info"></i> On Leave: 0</li>
+                            </ul>
+                        </div>
+                        <div class="widget glass-card hover-lift" style="--widget-accent: #f39c12;">
+                            <h3><i class="fas fa-paper-plane" style="color: var(--widget-accent);"></i> My Leave Requests</h3>
+                            <ul id="leaveRequestsList">
+                                <li><i class="fas fa-calendar-check color-success"></i> Leave: Approved (2024-07-20 to 2024-07-25)</li>
+                                <li><i class="fas fa-calendar-check color-success"></i> Leave: Approved (2024-06-15 to 2024-06-15)</li>
+                                <li><i class="fas fa-calendar-alt color-warning"></i> Leave: Pending (2024-08-01 to 2024-08-02)</li>
+                            </ul>
+                        </div>
+                        <div class="widget glass-card hover-lift" style="--widget-accent: #3498db;">
+                            <h3><i class="fas fa-money-bill-wave" style="color: var(--widget-accent);"></i> My Payrolls</h3>
+                            <ul id="payrollsList">
+                                <li><i class="fas fa-money-bill-wave color-info"></i> : $75,200</li>
+                                <li><i class="fas fa-money-bill-wave color-info"></i> : $72,120</li>
+                            </ul>
+                        </div>
+                        <div class="widget glass-card hover-lift" style="--widget-accent: #9b59b6;">
+                            <h3><i class="fas fa-star" style="color: var(--widget-accent);"></i> My Performance Reviews</h3>
+                            <ul id="performanceReviewsList">
+                                <li><i class="fas fa-star color-warning"></i> : 4.5/5</li>
+                                <li><i class="fas fa-star color-warning"></i> : 4/5</li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
-                <div class="dashboard-widgets">
-                    <div class="widget">
-                        <h3>My Upcoming Leave</h3>
-                        <ul class="activity-list" id="upcomingLeaveList">
-                            <li>Loading...</li>
-                        </ul>
-                    </div>
-                    <div class="widget">
-                        <h3>My Reminders</h3>
-                        <ul class="reminder-list" id="remindersList">
-                            <li>Loading...</li>
-                        </ul>
-                    </div>
-                </div>
-                <script>
-                document.addEventListener('DOMContentLoaded', function() {
-                    // Server derives employeeId from session; no need to pass it from the client
-                    fetch('/api/dashboard/employee')
-                        .then(response => response.json())
-                        .then(data => {
-                            document.getElementById('annualLeaveBalance').textContent = data.annualLeaveBalance + ' Days';
-                            document.getElementById('sickLeaveTaken').textContent = data.sickLeaveTaken + ' Days';
-                            document.getElementById('lastNetSalary').textContent = '$' + data.lastNetSalary.toLocaleString();
-                            document.getElementById('lastReviewRating').textContent = data.lastReviewRating + '/5';
-                            // Upcoming Leave
-                            const upcomingLeaveList = document.getElementById('upcomingLeaveList');
-                            upcomingLeaveList.innerHTML = '';
-                            if (data.upcomingLeave) {
-                                upcomingLeaveList.innerHTML = `<li><i class="fas fa-plane"></i> ${data.upcomingLeave}</li>`;
-                            } else {
-                                upcomingLeaveList.innerHTML = '<li>No upcoming leave</li>';
-                            }
-                            // Reminders
-                            const remindersList = document.getElementById('remindersList');
-                            remindersList.innerHTML = '';
-                            if (data.reminders) {
-                                remindersList.innerHTML = `<li><i class="fas fa-file-signature"></i> ${data.reminders}</li>`;
-                            } else {
-                                remindersList.innerHTML = '<li>No reminders</li>';
-                            }
-                        })
-                        .catch(err => {
-                            document.getElementById('annualLeaveBalance').textContent = 'Error';
-                            document.getElementById('sickLeaveTaken').textContent = 'Error';
-                            document.getElementById('lastNetSalary').textContent = 'Error';
-                            document.getElementById('lastReviewRating').textContent = 'Error';
-                            document.getElementById('upcomingLeaveList').innerHTML = '<li>Error loading leave</li>';
-                            document.getElementById('remindersList').innerHTML = '<li>Error loading reminders</li>';
-            });
-                });
-                </script>
             </div>
         </main>
     </div>
-</body>
-</html>
+        <script>
+        // Leave Balances
+        fetch('/api/leave-balances/me')
+            .then(response => response.json())
+            .then(list => {
+                const el = document.getElementById('leaveBalancesList');
+                el.innerHTML = '';
+                if (Array.isArray(list) && list.length > 0) {
+                    list.forEach(lb => {
+                        el.innerHTML += `<li><i class="fas fa-leaf"></i> ${lb.leaveTypeName || 'Leave'}: <strong>${lb.allocatedDays != null ? lb.allocatedDays : 'N/A'}</strong> available, <strong>${lb.usedDays != null ? lb.usedDays : 'N/A'}</strong> used</li>`;
+                    });
+                } else {
+                    el.innerHTML = '<li>No leave balances</li>';
+                }
+            })
+            .catch(() => {
+                document.getElementById('leaveBalancesList').innerHTML = '<li>Error loading leave balances</li>';
+            });
+        // Attendance (This Month)
+        fetch('/api/attendance/summary')
+            .then(response => response.json())
+            .then(summary => {
+                const el = document.getElementById('attendanceList');
+                el.innerHTML = '';
+                if (summary && typeof summary === 'object') {
+                    el.innerHTML += `<li><i class="fas fa-user-check"></i> Present: <strong>${summary.present || 0}</strong></li>`;
+                    el.innerHTML += `<li><i class="fas fa-user-times"></i> Absent: <strong>${summary.absent || 0}</strong></li>`;
+                    el.innerHTML += `<li><i class="fas fa-user-clock"></i> Late: <strong>${summary.late || 0}</strong></li>`;
+                    el.innerHTML += `<li><i class="fas fa-user-minus"></i> On Leave: <strong>${summary.onLeave || 0}</strong></li>`;
+                } else {
+                    el.innerHTML = '<li>No attendance data</li>';
+                }
+            })
+            .catch(() => {
+                document.getElementById('attendanceList').innerHTML = '<li>Error loading attendance</li>';
+            });
+        // Leave Requests
+        fetch('/api/leave-requests/me')
+            .then(response => response.json())
+            .then(list => {
+                const el = document.getElementById('leaveRequestsList');
+                el.innerHTML = '';
+                if (Array.isArray(list) && list.length > 0) {
+                    list.forEach(lr => {
+                        el.innerHTML += `<li><i class="fas fa-calendar-alt"></i> ${lr.type || 'Leave'}: ${lr.status || 'Pending'} (${lr.startDate || ''} to ${lr.endDate || ''})</li>`;
+                    });
+                } else {
+                    el.innerHTML = '<li>No leave requests</li>';
+                }
+            })
+            .catch(() => {
+                document.getElementById('leaveRequestsList').innerHTML = '<li>Error loading leave requests</li>';
+            });
+        // Payrolls
+        fetch('/api/payrolls/me')
+            .then(response => response.json())
+            .then(list => {
+                const el = document.getElementById('payrollsList');
+                el.innerHTML = '';
+                if (Array.isArray(list) && list.length > 0) {
+                    list.forEach(p => {
+                        el.innerHTML += `<li><i class="fas fa-money-bill"></i> ${p.month || ''} ${p.year || ''}: $${p.netSalary != null ? p.netSalary.toLocaleString() : 'N/A'}</li>`;
+                    });
+                } else {
+                    el.innerHTML = '<li>No payrolls found</li>';
+                }
+            })
+            .catch(() => {
+                document.getElementById('payrollsList').innerHTML = '<li>Error loading payrolls</li>';
+            });
+        // Performance Reviews
+        fetch('/api/performance-reviews/me')
+            .then(response => response.json())
+            .then(list => {
+                const el = document.getElementById('performanceReviewsList');
+                el.innerHTML = '';
+                if (Array.isArray(list) && list.length > 0) {
+                    list.forEach(r => {
+                        el.innerHTML += `<li><i class="fas fa-star"></i> ${r.period || ''}: ${r.rating != null ? (r.rating + '/5') : 'N/A'}</li>`;
+                    });
+                } else {
+                    el.innerHTML = '<li>No reviews found</li>';
+                }
+            })
+            .catch(() => {
+                document.getElementById('performanceReviewsList').innerHTML = '<li>Error loading reviews</li>';
+            });
+        </script>
+    </body>
+    </html>

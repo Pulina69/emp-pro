@@ -84,4 +84,16 @@ public class AttendanceService {
         }
         return null;
     }
+
+    public Attendance getAttendanceById(Integer id) {
+        return attendanceRepository.findById(id).orElse(null);
+    }
+
+    public Attendance updateAttendance(Attendance attendance) {
+        return attendanceRepository.save(attendance);
+    }
+
+    public void deleteAttendance(Integer id) {
+        attendanceRepository.deleteById(id);
+    }
 }
