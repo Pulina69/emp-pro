@@ -15,6 +15,19 @@ import java.time.format.DateTimeParseException;
 @RestController
 @RequestMapping("/api/payrolls")
 public class PayrollController {
+	@PutMapping("/{id}/status")
+	public Payroll updatePayrollStatus(@PathVariable("id") Integer id, @RequestBody StatusUpdateRequest req) {
+		Payroll payroll = payrollService.getPayrollById(id);
+		if (payroll == null) throw new RuntimeException("Payroll not found");
+		payroll.setStatus(req.getStatus());
+		return payrollService.savePayroll(payroll);
+	}
+
+	public static class StatusUpdateRequest {
+		private String status;
+		public String getStatus() { return status; }
+		public void setStatus(String status) { this.status = status; }
+	}
 	private final PayrollService payrollService;
 	private final EmployeeRepository employeeRepository;
 	private final UserRepository userRepository;
@@ -37,6 +50,12 @@ public class PayrollController {
 
 	@PostMapping
 	public Payroll addPayroll(@RequestBody Payroll payroll) { return payrollService.addPayroll(payroll); }
+
+	@PutMapping("/{id}")
+	public Payroll updatePayroll(@PathVariable("id") Integer id, @RequestBody Payroll payload) {
+		// Allow updating employee by id if provided in payload.employee.id
+		return payrollService.updatePayroll(id, payload, payload.getEmployee());
+	}
 
 	@GetMapping("/month")
 	public List<Payroll> getByMonth(@RequestParam("ym") String ym) {

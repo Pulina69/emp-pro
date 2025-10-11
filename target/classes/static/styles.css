@@ -1,3 +1,102 @@
+
+/* --- Payroll Salary Calculation Modern Styles --- */
+.modern-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 1rem;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 4px 24px rgba(80,80,120,0.08);
+    overflow: hidden;
+}
+.modern-table th, .modern-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #f0f0f0;
+}
+.modern-table th {
+    background: #f8fafc;
+    font-weight: 600;
+    color: #222;
+}
+.modern-table tr:last-child td {
+    border-bottom: none;
+}
+.modern-table tr:hover {
+    background: #f6f8ff;
+}
+.badge {
+    display: inline-block;
+    padding: 4px 16px;
+    border-radius: 16px;
+    font-size: 0.95em;
+    font-weight: 600;
+    background: #e0e7ef;
+    color: #444;
+    letter-spacing: 1px;
+}
+.badge-paid {
+    background: #e6ffed;
+    color: #256029;
+    border: 1px solid #b7eb8f;
+}
+.badge-pending {
+    background: #fff7e6;
+    color: #ad6800;
+    border: 1px solid #ffe58f;
+}
+.modern-edit-btn {
+    border-radius: 8px;
+    border: 1px solid #b7b7d7;
+    background: #f8fafc;
+    color: #3b3b5c;
+    transition: background 0.2s, color 0.2s;
+}
+.modern-edit-btn:hover {
+    background: #e0e7ef;
+    color: #222;
+}
+#btn-new-salary {
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1em;
+    padding: 8px 20px;
+    box-shadow: 0 2px 8px rgba(80,80,120,0.07);
+}
+#btn-new-salary i {
+    margin-right: 6px;
+}
+/* Modal tweaks */
+#editModal > div, #createModal > div {
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(80,80,120,0.13);
+}
+#editModal h3, #createModal h3 {
+    font-size: 1.2em;
+    font-weight: 700;
+}
+#editModal label, #createModal label {
+    font-weight: 500;
+}
+#editModal input, #editModal select, #createModal input, #createModal select {
+    border-radius: 7px;
+    border: 1px solid #d0d0e0;
+    padding: 6px 10px;
+    font-size: 1em;
+}
+#editModal input[type="number"], #createModal input[type="number"] {
+    width: 100%;
+}
+#editModal .form-group, #createModal .form-group {
+    margin-bottom: 10px;
+}
+#editModal .form-row, #createModal .form-row {
+    margin-bottom: 0;
+}
+#editModal button.btn, #createModal button.btn {
+    border-radius: 8px;
+    font-weight: 600;
+}
 /* Modal Styles for Reminders */
 .modal {
     display: none;

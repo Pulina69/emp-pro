@@ -8,6 +8,7 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <!-- toolbar iframe -->
 </head>
+</head>
 <body>
     <div class="container">
         <!-- Header -->
@@ -40,177 +41,31 @@
                     <div class="header-actions"></div>
                 </div>
 
-                <div class="salary-period">
-                    <div class="period-selector">
-                        <label>Salary Period:</label>
-                        <select id="monthSelector"></select>
-                        <button id="btn-load" class="btn btn-outline">Load Data</button>
-                    </div>
-                    <div class="period-summary">
-                        <div class="summary-item">
-                            <label>Total Employees:</label>
-                            <span id="sum-employees">0</span>
-                        </div>
-                        <div class="summary-item">
-                            <label>Processed:</label>
-                            <span id="sum-processed">0</span>
-                        </div>
-                        <div class="summary-item">
-                            <label>Pending:</label>
-                            <span id="sum-pending">0</span>
-                        </div>
-                    </div>
-                </div>
+                <!-- Period selector removed per request: show all records without filter -->
 
                 <div class="salary-calculator">
-                    <div class="calculator-section">
-                        <h3>Employee Salary Breakdown</h3>
-                        <div class="employee-selector">
-                            <input id="employeeInput" type="text" placeholder="Enter Employee ID (e.g., EMP009) and press Enter" />
-                        </div>
-
-                        <div class="salary-form" id="salaryForm" style="display: none;">
-                            <div class="form-section">
-                                <h4>Basic Information</h4>
-                                <div class="form-row">
-                                    <div class="form-group">
-                                        <label>Employee Name</label>
-                                        <input type="text" id="empName" readonly>
-                                    </div>
-                                    <div class="form-group">
-                                        <label>Employee ID</label>
-                                        <input type="text" id="empId" readonly>
-                                    </div>
-                                </div>
-                                <div class="form-row">
-                                    <div class="form-group">
-                                        <label>Department</label>
-                                        <input type="text" id="department" readonly>
-                                    </div>
-                                    <div class="form-group">
-                                        <label>Position</label>
-                                        <input type="text" id="position" readonly>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="form-section">
-                                <h4>Earnings</h4>
-                                <div class="form-row">
-                                    <div class="form-group">
-                                        <label>Basic Salary</label>
-                                        <input type="number" id="basicSalary" oninput="calculateSalary()">
-                                    </div>
-                                    <div class="form-group">
-                                        <label>House Rent Allowance</label>
-                                        <input type="number" id="hra" oninput="calculateSalary()">
-                                    </div>
-                                </div>
-                                <div class="form-row">
-                                    <div class="form-group">
-                                        <label>Transport Allowance</label>
-                                        <input type="number" id="transport" oninput="calculateSalary()">
-                                    </div>
-                                    <div class="form-group">
-                                        <label>Medical Allowance</label>
-                                        <input type="number" id="medical" oninput="calculateSalary()">
-                                    </div>
-                                </div>
-                                <div class="form-row">
-                                    <div class="form-group">
-                                        <label>Overtime Hours</label>
-                                        <input type="number" id="otHours" oninput="calculateSalary()">
-                                    </div>
-                                    <div class="form-group">
-                                        <label>Overtime Rate (per hour)</label>
-                                        <input type="number" id="otRate" oninput="calculateSalary()">
-                                    </div>
-                                </div>
-                                <div class="form-row">
-                                    <div class="form-group">
-                                        <label>Performance Bonus</label>
-                                        <input type="number" id="bonus" oninput="calculateSalary()">
-                                    </div>
-                                    <div class="form-group">
-                                        <label>Other Allowances</label>
-                                        <input type="number" id="otherAllowances" oninput="calculateSalary()">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="form-section">
-                                <h4>Deductions</h4>
-                                <div class="form-row">
-                                    <div class="form-group">
-                                        <label>Provident Fund (PF)</label>
-                                        <input type="number" id="pf" oninput="calculateSalary()">
-                                    </div>
-                                    <div class="form-group">
-                                        <label>Employee State Insurance (ESI)</label>
-                                        <input type="number" id="esi" oninput="calculateSalary()">
-                                    </div>
-                                </div>
-                                <div class="form-row">
-                                    <div class="form-group">
-                                        <label>Income Tax (TDS)</label>
-                                        <input type="number" id="tax" oninput="calculateSalary()">
-                                    </div>
-                                    <div class="form-group">
-                                        <label>Professional Tax</label>
-                                        <input type="number" id="profTax" oninput="calculateSalary()">
-                                    </div>
-                                </div>
-                                <div class="form-row">
-                                    <div class="form-group">
-                                        <label>Loan Deduction</label>
-                                        <input type="number" id="loan" oninput="calculateSalary()">
-                                    </div>
-                                    <div class="form-group">
-                                        <label>Other Deductions</label>
-                                        <input type="number" id="otherDeductions" oninput="calculateSalary()">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="salary-summary">
-                                <div class="summary-row">
-                                    <div class="summary-item gross">
-                                        <label>Gross Salary</label>
-                                        <span id="grossSalary">$0.00</span>
-                                    </div>
-                                    <div class="summary-item deduction">
-                                        <label>Total Deductions</label>
-                                        <span id="totalDeductions">$0.00</span>
-                                    </div>
-                                    <div class="summary-item net">
-                                        <label>Net Salary</label>
-                                        <span id="netSalary">$0.00</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="form-actions">
-                                <button id="btn-reset" class="btn btn-outline">Reset</button>
-                                <button id="btn-save" class="btn btn-primary">Save</button>
-                            </div>
-                        </div>
+                    <div style="display:flex; justify-content:flex-end; margin-bottom:12px;">
+                        <button id="btn-new-salary" class="btn btn-primary"><i class="fas fa-plus"></i> New Salary Calculation</button>
                     </div>
 
                     <div class="salary-history">
                         <h3>Recent Salary History</h3>
                         <div class="history-table salary-table">
-                            <table class="table table-hover">
+                            <table class="table table-hover modern-table">
                                 <thead>
                                     <tr>
                                         <th>Employee</th>
                                         <th>Period</th>
-                                        <th>Gross Salary</th>
+                                        <th>Basic</th>
+                                        <th>Allowances</th>
                                         <th>Deductions</th>
-                                        <th>Net Salary</th>
+                                        <th>Gross</th>
+                                        <th>Net</th>
                                         <th>Status</th>
+                                        <th>Action</th>
                                     </tr>
                                 </thead>
-                                                                <tbody id="history-tbody"></tbody>
+                                <tbody id="history-tbody"></tbody>
                             </table>
                         </div>
                     </div>
@@ -218,288 +73,643 @@
             </div>
         </main>
     </div>
-        <script>
-            let employees = [];
-            let monthPayrolls = [];
 
-            function ymOptions() {
-                const sel = document.getElementById('monthSelector');
-                const now = new Date();
-                sel.innerHTML = '';
-                for (let i=0;i<6;i++) {
-                    const d = new Date(now.getFullYear(), now.getMonth()-i, 1);
-                    const ym = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
-                    const opt = document.createElement('option');
-                    opt.value = ym;
-                    opt.textContent = d.toLocaleString(undefined, { month: 'long', year: 'numeric' });
-                    sel.appendChild(opt);
-                }
+    <script>
+        let employees = [];
+        let monthPayrolls = [];
+
+        function ymOptions() { /* filter removed */ }
+
+        async function loadEmployees() {
+            try {
+                const res = await fetch('/api/employees');
+                const data = await res.json();
+                employees = data;
+                // Users will type Employee ID manually now; keep employees list in memory for lookup
+            } catch (e) { console.error('Failed to load employees', e); }
+        }
+
+        async function loadMonthPayrolls() {
+            try {
+                const res = await fetch(`/api/payrolls`);
+                monthPayrolls = await res.json();
+                renderSummary();
+                renderHistory();
+            } catch (e) {
+                console.error('Failed to load payrolls', e);
+                monthPayrolls = [];
+                renderSummary();
+                renderHistory();
             }
+        }
 
-            async function loadEmployees() {
-                try {
-                    const res = await fetch('/api/employees');
-                    const data = await res.json();
-                    employees = data;
-                    // Users will type Employee ID manually now; keep employees list in memory for lookup
-                } catch (e) { console.error('Failed to load employees', e); }
-            }
+        function renderSummary() {
+            // Summary panel removed; keep function as no-op for compatibility
+        }
 
-            async function loadMonthPayrolls() {
-                const ym = document.getElementById('monthSelector').value;
-                try {
-                    const res = await fetch(`/api/payrolls/month?ym=${encodeURIComponent(ym)}`);
-                    monthPayrolls = await res.json();
-                    renderSummary();
-                    renderHistory();
-                } catch (e) {
-                    console.error('Failed to load payrolls for month', e);
-                    monthPayrolls = [];
-                    renderSummary();
-                    renderHistory();
-                }
-            }
-
-            function renderSummary() {
-                const total = monthPayrolls.length;
-                const processed = monthPayrolls.filter(p => (p.status||'').toLowerCase() === 'paid' || (p.status||'').toLowerCase() === 'processed').length;
-                const pending = total - processed;
-                document.getElementById('sum-employees').textContent = total;
-                document.getElementById('sum-processed').textContent = processed;
-                document.getElementById('sum-pending').textContent = pending;
-            }
-
-            function sumAmounts(value) {
-                if (value == null) return 0;
-                try {
-                    if (typeof value === 'string') {
-                        const str = value.trim();
-                        if (!str) return 0;
-                        if (str.startsWith('{')) {
-                            const obj = JSON.parse(str);
-                            return Object.values(obj).reduce((s, v) => s + (parseFloat(v) || 0), 0);
-                        }
-                        return parseFloat(str) || 0;
+        function sumAmounts(value) {
+            if (value == null) return 0;
+            try {
+                if (typeof value === 'string') {
+                    const str = value.trim();
+                    if (!str) return 0;
+                    if (str.startsWith('{')) {
+                        const obj = JSON.parse(str);
+                        return Object.values(obj).reduce((s, v) => s + (parseFloat(v) || 0), 0);
                     }
-                    if (typeof value === 'object') {
-                        return Object.values(value).reduce((s, v) => s + (parseFloat(v) || 0), 0);
-                    }
-                    return parseFloat(value) || 0;
-                } catch { return 0; }
-            }
-
-            function renderHistory() {
-                const tbody = document.getElementById('history-tbody');
-                tbody.innerHTML = '';
-                if (!monthPayrolls.length) {
-                    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#666;">No records</td></tr>';
-                    return;
+                    return parseFloat(str) || 0;
                 }
-                monthPayrolls.forEach(p => {
-                    const emp = p.employee || {};
-                    const empName = `${emp.firstName||''} ${emp.lastName||''}`.trim() || emp.id || '';
-                    const period = `${p.periodStart || ''} to ${p.periodEnd || ''}`;
-                    const allowancesSum = sumAmounts(p.allowances);
-                    const deductionsSum = sumAmounts(p.deductions);
-                    const gross = (parseFloat(p.basicSalary) || 0) + allowancesSum;
-                    const net = (p.netSalary != null && !isNaN(p.netSalary)) ? p.netSalary : (gross - deductionsSum);
-                    const tr = document.createElement('tr');
-                    tr.innerHTML = `
-                        <td>${empName}</td>
-                        <td>${period}</td>
-                        <td>${formatCurrency(gross)}</td>
-                        <td>${formatCurrency(deductionsSum)}</td>
-                        <td>${formatCurrency(net)}</td>
-                        <td><span class="status ${(p.status||'').toLowerCase() === 'paid' ? 'processed' : 'pending'}">${p.status||''}</span></td>`;
-                    tbody.appendChild(tr);
-                });
+                if (typeof value === 'object') {
+                    return Object.values(value).reduce((s, v) => s + (parseFloat(v) || 0), 0);
+                }
+                return parseFloat(value) || 0;
+            } catch { return 0; }
+        }
+
+        function objToList(value) {
+            if (!value) return '';
+            try {
+                const obj = typeof value === 'string' ? JSON.parse(value) : value;
+                if (obj && typeof obj === 'object') {
+                    return Object.entries(obj)
+                        .map(([k,v]) => `${k}: ${formatCurrency(parseFloat(v)||0)}`)
+                        .join('<br>');
+                }
+                return '';
+            } catch { return ''; }
+        }
+
+        function parseObj(value) {
+            if (!value) return {};
+            try {
+                return typeof value === 'string' ? JSON.parse(value) : (value || {});
+            } catch { return {}; }
+        }
+
+        function renderHistory() {
+            const tbody = document.getElementById('history-tbody');
+            tbody.innerHTML = '';
+            if (!monthPayrolls.length) {
+                tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:#666;">No records</td></tr>';
+                return;
             }
-
-            function formatCurrency(n) {
-                return new Intl.NumberFormat(undefined, { style: 'currency', currency: 'USD' }).format(n||0);
-            }
-
-            function calculateSalary() {
-                const g = (
-                    parseFloat(document.getElementById('basicSalary').value) || 0
-                ) + (
-                    parseFloat(document.getElementById('hra').value) || 0
-                ) + (
-                    parseFloat(document.getElementById('transport').value) || 0
-                ) + (
-                    parseFloat(document.getElementById('medical').value) || 0
-                ) + (
-                    (parseFloat(document.getElementById('otHours').value)||0) * (parseFloat(document.getElementById('otRate').value)||0)
-                ) + (
-                    parseFloat(document.getElementById('bonus').value) || 0
-                ) + (
-                    parseFloat(document.getElementById('otherAllowances').value) || 0
-                );
-                const d = (
-                    parseFloat(document.getElementById('pf').value) || 0
-                ) + (
-                    parseFloat(document.getElementById('esi').value) || 0
-                ) + (
-                    parseFloat(document.getElementById('tax').value) || 0
-                ) + (
-                    parseFloat(document.getElementById('profTax').value) || 0
-                ) + (
-                    parseFloat(document.getElementById('loan').value) || 0
-                ) + (
-                    parseFloat(document.getElementById('otherDeductions').value) || 0
-                );
-                document.getElementById('grossSalary').textContent = formatCurrency(g);
-                document.getElementById('totalDeductions').textContent = formatCurrency(d);
-                document.getElementById('netSalary').textContent = formatCurrency(g - d);
-            }
-
-            function resetForm() {
-                document.querySelectorAll('#salaryForm input[type=number]').forEach(i => i.value = '');
-                document.getElementById('grossSalary').textContent = '$0.00';
-                document.getElementById('totalDeductions').textContent = '$0.00';
-                document.getElementById('netSalary').textContent = '$0.00';
-                // Also reset employee input and hide the form
-                const inp = document.getElementById('employeeInput');
-                if (inp) inp.value = '';
-                // Clear read-only fields
-                document.getElementById('empName').value = '';
-                document.getElementById('empId').value = '';
-                document.getElementById('department').value = '';
-                document.getElementById('position').value = '';
-                const form = document.getElementById('salaryForm');
-                if (form) form.style.display = 'none';
-            }
-
-            function ymToRange(ym) {
-                // ym format: YYYY-MM
-                const [y, m] = ym.split('-').map(Number);
-                const start = new Date(y, m - 1, 1);
-                const end = new Date(y, m, 0); // last day of month
-                // Use local date parts to avoid UTC timezone shift
-                const toIsoLocal = (d) => {
-                    const yy = d.getFullYear();
-                    const mm = String(d.getMonth() + 1).padStart(2, '0');
-                    const dd = String(d.getDate()).padStart(2, '0');
-                    return `${yy}-${mm}-${dd}`;
-                };
-                return { start: toIsoLocal(start), end: toIsoLocal(end) };
-            }
-
-            function num(id) { return parseFloat(document.getElementById(id).value) || 0; }
-
-            function buildPayrollPayload() {
-                const ym = document.getElementById('monthSelector').value;
-                const { start, end } = ymToRange(ym);
-                const employeeId = (document.getElementById('employeeInput').value || '').trim();
-
-                const overtime = (num('otHours') * num('otRate'));
-                const allowances = {
-                    hra: num('hra'),
-                    transport: num('transport'),
-                    medical: num('medical'),
-                    overtime: overtime,
-                    bonus: num('bonus'),
-                    other: num('otherAllowances')
-                };
-                const deductions = {
-                    pf: num('pf'),
-                    esi: num('esi'),
-                    tax: num('tax'),
-                    profTax: num('profTax'),
-                    loan: num('loan'),
-                    other: num('otherDeductions')
-                };
-
-                return {
-                    employee: { id: employeeId || null },
-                    periodStart: start,
-                    periodEnd: end,
-                    basicSalary: num('basicSalary'),
-                    allowances: JSON.stringify(allowances),
-                    deductions: JSON.stringify(deductions),
-                    status: 'Pending'
-                };
-            }
-
-                    function bindButtons() {
-                        const btnLoad = document.getElementById('btn-load');
-                        if (btnLoad) btnLoad.addEventListener('click', loadMonthPayrolls);
-                        const btnBack = document.getElementById('btn-back');
-                        if (btnBack) btnBack.addEventListener('click', () => history.back());
-                        const btnReset = document.getElementById('btn-reset');
-                        if (btnReset) btnReset.addEventListener('click', resetForm);
-                        const btnSave = document.getElementById('btn-save');
-                        if (btnSave) btnSave.addEventListener('click', async () => {
-                            const employeeId = (document.getElementById('employeeInput').value || '').trim();
-                            const ym = document.getElementById('monthSelector').value;
-                            if (!ym) { alert('Please select a salary period'); return; }
-                            if (!employeeId) { alert('Please enter an Employee ID'); return; }
-                            const matched = employees.find(x => String(x.id).toLowerCase() === employeeId.toLowerCase());
-                            if (!matched) { alert('No employee found with this ID'); return; }
-                            if (!document.getElementById('basicSalary').value) { alert('Please enter Basic Salary'); return; }
-                            try {
-                                const payload = buildPayrollPayload();
-                                const res = await fetch('/api/payrolls', {
-                                    method: 'POST',
-                                    headers: { 'Content-Type': 'application/json' },
-                                    body: JSON.stringify(payload)
-                                });
-                                if (!res.ok) throw new Error('Failed to save');
-                                await res.json();
-                                alert('Saved successfully');
-                                await loadMonthPayrolls();
-                            } catch (e) {
-                                console.error(e);
-                                alert('Failed to save payroll');
-                            }
-                        });
-                        const btnCalcAll = document.getElementById('btn-calc-all');
-                        if (btnCalcAll) btnCalcAll.addEventListener('click', async () => {
-                            await loadMonthPayrolls();
-                            alert(`Calculated ${monthPayrolls.length} records`);
-                        });
-                        const btnProcess = document.getElementById('btn-process');
-                        if (btnProcess) btnProcess.addEventListener('click', async () => {
-                            const ym = document.getElementById('monthSelector').value;
-                            try {
-                                const res = await fetch(`/api/payrolls/process-month?ym=${encodeURIComponent(ym)}`, { method: 'POST' });
-                                const count = await res.json();
-                                alert(`Marked Paid: ${count}`);
-                                loadMonthPayrolls();
-                            } catch (e) { alert('Failed to process'); }
-                        });
-                        const empInput = document.getElementById('employeeInput');
-                        if (empInput) {
-                            const tryFill = () => {
-                                const id = (empInput.value || '').trim();
-                                const e = employees.find(x => String(x.id).toLowerCase() === id.toLowerCase());
-                                const form = document.getElementById('salaryForm');
-                                if (!id || !e) { 
-                                    if (form) form.style.display = 'none';
-                                    document.getElementById('empName').value = '';
-                                    document.getElementById('empId').value = '';
-                                    document.getElementById('department').value = '';
-                                    document.getElementById('position').value = '';
-                                    return; 
-                                }
-                                if (form) form.style.display = 'block';
-                                document.getElementById('empName').value = `${e.firstName||''} ${e.lastName||''}`.trim();
-                                document.getElementById('empId').value = e.id || '';
-                                document.getElementById('department').value = e.department || '';
-                                document.getElementById('position').value = e.position || '';
-                            };
-                            empInput.addEventListener('change', tryFill);
-                            empInput.addEventListener('keyup', (ev) => { if (ev.key === 'Enter') tryFill(); });
-                            empInput.addEventListener('blur', tryFill);
-                        }
-            }
-
-            document.addEventListener('DOMContentLoaded', () => {
-                ymOptions();
-                loadEmployees();
-                bindButtons();
-                calculateSalary();
+            monthPayrolls.forEach(p => {
+                const emp = p.employee || {};
+                const empName = `${emp.firstName||''} ${emp.lastName||''}`.trim() || emp.id || '';
+                const period = `${p.periodStart || ''} to ${p.periodEnd || ''}`;
+                const allowancesSum = sumAmounts(p.allowances);
+                const deductionsSum = sumAmounts(p.deductions);
+                const gross = (parseFloat(p.basicSalary) || 0) + allowancesSum;
+                const net = (p.netSalary != null && !isNaN(p.netSalary)) ? p.netSalary : (gross - deductionsSum);
+                const tr = document.createElement('tr');
+                const status = (p.status||'').toLowerCase();
+                let badge = '';
+                if (status === 'paid') badge = '<span class="badge badge-paid">PAID</span>';
+                else if (status === 'pending') badge = '<span class="badge badge-pending">PENDING</span>';
+                else badge = `<span class="badge">${p.status||''}</span>`;
+                tr.innerHTML = `
+                    <td>${empName}</td>
+                    <td>${period}</td>
+                    <td>${formatCurrency(p.basicSalary||0)}</td>
+                    <td>${objToList(p.allowances) || formatCurrency(allowancesSum)}</td>
+                    <td>${objToList(p.deductions) || formatCurrency(deductionsSum)}</td>
+                    <td>${formatCurrency(gross)}</td>
+                    <td>${formatCurrency(net)}</td>
+                    <td>${badge}</td>
+                    <td><button class="btn btn-outline btn-sm modern-edit-btn" data-id="${p.id}" onclick="openEditModal('${p.id}')">Edit</button></td>`;
+                tbody.appendChild(tr);
             });
-        </script>
+        }
+
+        // --- Create New Payroll Modal ---
+        function ensureCreateModal() {
+            if (document.getElementById('createModal')) return;
+            const modal = document.createElement('div');
+            modal.id = 'createModal';
+            modal.style.cssText = 'display:none; position:fixed; inset:0; background:rgba(0,0,0,0.4); z-index:9999;';
+            modal.innerHTML = `
+            <div style="max-width:720px; margin:60px auto; background:#fff; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,.2); overflow:hidden;">
+                <div style="padding:16px 20px; border-bottom:1px solid #eee; display:flex; align-items:center; justify-content:space-between;">
+                    <h3 style="margin:0;">New Salary Calculation</h3>
+                    <button id="createCloseBtn" class="btn btn-outline">Close</button>
+                </div>
+                <div style="padding:16px 20px; max-height:70vh; overflow:auto;">
+                    <div id="createMsg" style="display:none; margin-bottom:12px; padding:8px 12px; border-radius:6px;"></div>
+                    <form id="createForm">
+                        <div class="form-row" style="display:flex; gap:12px;">
+                            <div class="form-group" style="flex:2;">
+                                <label>Employee</label>
+                                <select id="newEmpId"></select>
+                            </div>
+                            <div class="form-group" style="flex:1;">
+                                <label>Status</label>
+                                <select id="newStatus">
+                                    <option value="Pending">Pending</option>
+                                    <option value="Paid">Paid</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row" style="display:flex; gap:12px;">
+                            <div class="form-group" style="flex:1;">
+                                <label>Period Start</label>
+                                <input type="date" id="newStart" />
+                            </div>
+                            <div class="form-group" style="flex:1;">
+                                <label>Period End</label>
+                                <input type="date" id="newEnd" />
+                            </div>
+                        </div>
+                        <div class="form-row" style="display:flex; gap:12px;">
+                            <div class="form-group" style="flex:1;">
+                                <label>Basic Salary</label>
+                                <input type="number" id="newBasic" />
+                            </div>
+                        </div>
+                        <h4>Allowances</h4>
+                        <div class="form-row" style="display:flex; gap:12px; flex-wrap:wrap;">
+                            <div class="form-group" style="flex:1; min-width:150px;">
+                                <label>HRA</label><input type="number" id="newHra" />
+                            </div>
+                            <div class="form-group" style="flex:1; min-width:150px;">
+                                <label>Transport</label><input type="number" id="newTransport" />
+                            </div>
+                            <div class="form-group" style="flex:1; min-width:150px;">
+                                <label>Medical</label><input type="number" id="newMedical" />
+                            </div>
+                            <div class="form-group" style="flex:1; min-width:150px;">
+                                <label>Overtime</label><input type="number" id="newOvertime" />
+                            </div>
+                            <div class="form-group" style="flex:1; min-width:150px;">
+                                <label>Bonus</label><input type="number" id="newBonus" />
+                            </div>
+                            <div class="form-group" style="flex:1; min-width:150px;">
+                                <label>Other</label><input type="number" id="newOtherAllow" />
+                            </div>
+                        </div>
+                        <h4>Deductions</h4>
+                        <div class="form-row" style="display:flex; gap:12px; flex-wrap:wrap;">
+                            <div class="form-group" style="flex:1; min-width:150px;">
+                                <label>PF</label><input type="number" id="newPf" />
+                            </div>
+                            <div class="form-group" style="flex:1; min-width:150px;">
+                                <label>ESI</label><input type="number" id="newEsi" />
+                            </div>
+                            <div class="form-group" style="flex:1; min-width:150px;">
+                                <label>Tax</label><input type="number" id="newTax" />
+                            </div>
+                            <div class="form-group" style="flex:1; min-width:150px;">
+                                <label>Prof. Tax</label><input type="number" id="newProfTax" />
+                            </div>
+                            <div class="form-group" style="flex:1; min-width:150px;">
+                                <label>Loan</label><input type="number" id="newLoan" />
+                            </div>
+                            <div class="form-group" style="flex:1; min-width:150px;">
+                                <label>Other</label><input type="number" id="newOtherDeduct" />
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div style="padding:12px 20px; border-top:1px solid #eee; display:flex; justify-content:flex-end; gap:8px;">
+                    <button id="createCancelBtn" class="btn btn-outline">Cancel</button>
+                    <button id="createSaveBtn" class="btn btn-primary">Create</button>
+                </div>
+            </div>`;
+            document.body.appendChild(modal);
+            document.getElementById('createCloseBtn').onclick = closeCreateModal;
+            document.getElementById('createCancelBtn').onclick = closeCreateModal;
+            document.getElementById('createSaveBtn').onclick = saveCreate;
+        }
+
+        function openCreateModal() {
+            ensureCreateModal();
+            const sel = document.getElementById('newEmpId');
+            sel.innerHTML = employees.map(e => `<option value="${e.id}">${e.id} - ${(e.firstName||'')} ${(e.lastName||'')}</option>`).join('');
+            // defaults
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth()+1).padStart(2,'0');
+            const dd = String(today.getDate()).padStart(2,'0');
+            document.getElementById('newStart').value = `${yyyy}-${mm}-01`;
+            document.getElementById('newEnd').value = `${yyyy}-${mm}-${dd}`;
+            ['newBasic','newHra','newTransport','newMedical','newOvertime','newBonus','newOtherAllow','newPf','newEsi','newTax','newProfTax','newLoan','newOtherDeduct']
+                .forEach(id => { const el = document.getElementById(id); if (el) el.value = 0; });
+            document.getElementById('newStatus').value = 'Pending';
+            document.getElementById('createMsg').style.display = 'none';
+            document.getElementById('createModal').style.display = 'block';
+        }
+
+        function closeCreateModal() {
+            const m = document.getElementById('createModal');
+            if (m) m.style.display = 'none';
+        }
+
+        function saveCreate() {
+            const payload = {
+                employee: { id: document.getElementById('newEmpId').value || null },
+                periodStart: document.getElementById('newStart').value || null,
+                periodEnd: document.getElementById('newEnd').value || null,
+                basicSalary: parseFloat(document.getElementById('newBasic').value) || 0,
+                allowances: JSON.stringify({
+                    hra: parseFloat(document.getElementById('newHra').value)||0,
+                    transport: parseFloat(document.getElementById('newTransport').value)||0,
+                    medical: parseFloat(document.getElementById('newMedical').value)||0,
+                    overtime: parseFloat(document.getElementById('newOvertime').value)||0,
+                    bonus: parseFloat(document.getElementById('newBonus').value)||0,
+                    other: parseFloat(document.getElementById('newOtherAllow').value)||0
+                }),
+                deductions: JSON.stringify({
+                    pf: parseFloat(document.getElementById('newPf').value)||0,
+                    esi: parseFloat(document.getElementById('newEsi').value)||0,
+                    tax: parseFloat(document.getElementById('newTax').value)||0,
+                    profTax: parseFloat(document.getElementById('newProfTax').value)||0,
+                    loan: parseFloat(document.getElementById('newLoan').value)||0,
+                    other: parseFloat(document.getElementById('newOtherDeduct').value)||0
+                }),
+                status: document.getElementById('newStatus').value || 'Pending'
+            };
+            const msg = document.getElementById('createMsg');
+            fetch(`/api/payrolls`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            }).then(async res => {
+                if (!res.ok) throw new Error(await res.text().catch(()=>res.statusText));
+                return res.json();
+            }).then(() => {
+                msg.textContent = 'Created successfully';
+                msg.style.cssText = 'display:block; background:#e6ffed; color:#256029; border:1px solid #b7eb8f;';
+                loadMonthPayrolls();
+                setTimeout(closeCreateModal, 700);
+            }).catch(err => {
+                msg.textContent = 'Create failed: ' + err.message;
+                msg.style.cssText = 'display:block; background:#fff1f0; color:#a8071a; border:1px solid #ffa39e;';
+            });
+        }
+
+        // --- Edit Modal ---
+        function ensureEditModal() {
+            if (document.getElementById('editModal')) return;
+            const modal = document.createElement('div');
+            modal.id = 'editModal';
+            modal.style.cssText = 'display:none; position:fixed; inset:0; background:rgba(0,0,0,0.4); z-index:9999;';
+            modal.innerHTML = `
+            <div style="max-width:720px; margin:60px auto; background:#fff; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,.2); overflow:hidden;">
+                <div style="padding:16px 20px; border-bottom:1px solid #eee; display:flex; align-items:center; justify-content:space-between;">
+                    <h3 style="margin:0;">Edit Payroll</h3>
+                    <button id="editCloseBtn" class="btn btn-outline">Close</button>
+                </div>
+                <div style="padding:16px 20px; max-height:70vh; overflow:auto;">
+                    <div id="editMsg" style="display:none; margin-bottom:12px; padding:8px 12px; border-radius:6px;"></div>
+                    <form id="editForm">
+                        <input type="hidden" id="editId" />
+                        <div class="form-row" style="display:flex; gap:12px;">
+                            <div class="form-group" style="flex:1;">
+                                <label>Employee ID</label>
+                                <input type="text" id="editEmpId" />
+                            </div>
+                            <div class="form-group" style="flex:1;">
+                                <label>Status</label>
+                                <select id="editStatus">
+                                    <option value="Pending">Pending</option>
+                                    <option value="Paid">Paid</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row" style="display:flex; gap:12px;">
+                            <div class="form-group" style="flex:1;">
+                                <label>Period Start</label>
+                                <input type="date" id="editStart" />
+                            </div>
+                            <div class="form-group" style="flex:1;">
+                                <label>Period End</label>
+                                <input type="date" id="editEnd" />
+                            </div>
+                        </div>
+                        <div class="form-row" style="display:flex; gap:12px;">
+                            <div class="form-group" style="flex:1;">
+                                <label>Basic Salary</label>
+                                <input type="number" id="editBasic" />
+                            </div>
+                        </div>
+                        <h4>Allowances</h4>
+                        <div class="form-row" style="display:flex; gap:12px; flex-wrap:wrap;">
+                            <div class="form-group" style="flex:1; min-width:150px;">
+                                <label>HRA</label><input type="number" id="editHra" />
+                            </div>
+                            <div class="form-group" style="flex:1; min-width:150px;">
+                                <label>Transport</label><input type="number" id="editTransport" />
+                            </div>
+                            <div class="form-group" style="flex:1; min-width:150px;">
+                                <label>Medical</label><input type="number" id="editMedical" />
+                            </div>
+                            <div class="form-group" style="flex:1; min-width:150px;">
+                                <label>Overtime</label><input type="number" id="editOvertime" />
+                            </div>
+                            <div class="form-group" style="flex:1; min-width:150px;">
+                                <label>Bonus</label><input type="number" id="editBonus" />
+                            </div>
+                            <div class="form-group" style="flex:1; min-width:150px;">
+                                <label>Other</label><input type="number" id="editOtherAllow" />
+                            </div>
+                        </div>
+                        <h4>Deductions</h4>
+                        <div class="form-row" style="display:flex; gap:12px; flex-wrap:wrap;">
+                            <div class="form-group" style="flex:1; min-width:150px;">
+                                <label>PF</label><input type="number" id="editPf" />
+                            </div>
+                            <div class="form-group" style="flex:1; min-width:150px;">
+                                <label>ESI</label><input type="number" id="editEsi" />
+                            </div>
+                            <div class="form-group" style="flex:1; min-width:150px;">
+                                <label>Tax</label><input type="number" id="editTax" />
+                            </div>
+                            <div class="form-group" style="flex:1; min-width:150px;">
+                                <label>Prof. Tax</label><input type="number" id="editProfTax" />
+                            </div>
+                            <div class="form-group" style="flex:1; min-width:150px;">
+                                <label>Loan</label><input type="number" id="editLoan" />
+                            </div>
+                            <div class="form-group" style="flex:1; min-width:150px;">
+                                <label>Other</label><input type="number" id="editOtherDeduct" />
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div style="padding:12px 20px; border-top:1px solid #eee; display:flex; justify-content:flex-end; gap:8px;">
+                    <button id="editCancelBtn" class="btn btn-outline">Cancel</button>
+                    <button id="editSaveBtn" class="btn btn-primary">Save Changes</button>
+                </div>
+            </div>`;
+            document.body.appendChild(modal);
+            document.getElementById('editCloseBtn').onclick = closeEditModal;
+            document.getElementById('editCancelBtn').onclick = closeEditModal;
+            document.getElementById('editSaveBtn').onclick = saveEdit;
+        }
+
+        function openEditModal(id) {
+            ensureEditModal();
+            const p = monthPayrolls.find(x => String(x.id) === String(id));
+            if (!p) return;
+            const al = parseObj(p.allowances);
+            const dd = parseObj(p.deductions);
+            document.getElementById('editId').value = p.id || '';
+            document.getElementById('editEmpId').value = (p.employee && p.employee.id) || '';
+            document.getElementById('editStatus').value = (p.status || 'Pending');
+            document.getElementById('editStart').value = (p.periodStart || '').substring(0,10);
+            document.getElementById('editEnd').value = (p.periodEnd || '').substring(0,10);
+            document.getElementById('editBasic').value = p.basicSalary || 0;
+            document.getElementById('editHra').value = al.hra || 0;
+            document.getElementById('editTransport').value = al.transport || 0;
+            document.getElementById('editMedical').value = al.medical || 0;
+            document.getElementById('editOvertime').value = al.overtime || 0;
+            document.getElementById('editBonus').value = al.bonus || 0;
+            document.getElementById('editOtherAllow').value = al.other || 0;
+            document.getElementById('editPf').value = dd.pf || 0;
+            document.getElementById('editEsi').value = dd.esi || 0;
+            document.getElementById('editTax').value = dd.tax || 0;
+            document.getElementById('editProfTax').value = dd.profTax || 0;
+            document.getElementById('editLoan').value = dd.loan || 0;
+            document.getElementById('editOtherDeduct').value = dd.other || 0;
+            document.getElementById('editMsg').style.display = 'none';
+            document.getElementById('editModal').style.display = 'block';
+        }
+
+        function closeEditModal() {
+            const m = document.getElementById('editModal');
+            if (m) m.style.display = 'none';
+        }
+
+        function saveEdit() {
+            const id = document.getElementById('editId').value;
+            const payload = {
+                employee: { id: (document.getElementById('editEmpId').value || null) },
+                periodStart: document.getElementById('editStart').value || null,
+                periodEnd: document.getElementById('editEnd').value || null,
+                basicSalary: parseFloat(document.getElementById('editBasic').value) || 0,
+                allowances: JSON.stringify({
+                    hra: parseFloat(document.getElementById('editHra').value)||0,
+                    transport: parseFloat(document.getElementById('editTransport').value)||0,
+                    medical: parseFloat(document.getElementById('editMedical').value)||0,
+                    overtime: parseFloat(document.getElementById('editOvertime').value)||0,
+                    bonus: parseFloat(document.getElementById('editBonus').value)||0,
+                    other: parseFloat(document.getElementById('editOtherAllow').value)||0
+                }),
+                deductions: JSON.stringify({
+                    pf: parseFloat(document.getElementById('editPf').value)||0,
+                    esi: parseFloat(document.getElementById('editEsi').value)||0,
+                    tax: parseFloat(document.getElementById('editTax').value)||0,
+                    profTax: parseFloat(document.getElementById('editProfTax').value)||0,
+                    loan: parseFloat(document.getElementById('editLoan').value)||0,
+                    other: parseFloat(document.getElementById('editOtherDeduct').value)||0
+                }),
+                status: document.getElementById('editStatus').value || 'Pending'
+            };
+            const msg = document.getElementById('editMsg');
+            fetch(`/api/payrolls/${id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            }).then(async res => {
+                if (!res.ok) throw new Error(await res.text().catch(()=>res.statusText));
+                return res.json();
+            }).then(() => {
+                msg.textContent = 'Updated successfully';
+                msg.style.cssText = 'display:block; background:#e6ffed; color:#256029; border:1px solid #b7eb8f;';
+                loadMonthPayrolls();
+                setTimeout(closeEditModal, 700);
+            }).catch(err => {
+                msg.textContent = 'Update failed: ' + err.message;
+                msg.style.cssText = 'display:block; background:#fff1f0; color:#a8071a; border:1px solid #ffa39e;';
+            });
+        }
+
+        function formatCurrency(n) {
+            return new Intl.NumberFormat(undefined, { style: 'currency', currency: 'USD' }).format(n||0);
+        }
+
+        function calculateSalary() {
+            const g = (
+                parseFloat(document.getElementById('basicSalary').value) || 0
+            ) + (
+                parseFloat(document.getElementById('hra').value) || 0
+            ) + (
+                parseFloat(document.getElementById('transport').value) || 0
+            ) + (
+                parseFloat(document.getElementById('medical').value) || 0
+            ) + (
+                (parseFloat(document.getElementById('otHours').value)||0) * (parseFloat(document.getElementById('otRate').value)||0)
+            ) + (
+                parseFloat(document.getElementById('bonus').value) || 0
+            ) + (
+                parseFloat(document.getElementById('otherAllowances').value) || 0
+            );
+            const d = (
+                parseFloat(document.getElementById('pf').value) || 0
+            ) + (
+                parseFloat(document.getElementById('esi').value) || 0
+            ) + (
+                parseFloat(document.getElementById('tax').value) || 0
+            ) + (
+                parseFloat(document.getElementById('profTax').value) || 0
+            ) + (
+                parseFloat(document.getElementById('loan').value) || 0
+            ) + (
+                parseFloat(document.getElementById('otherDeductions').value) || 0
+            );
+            document.getElementById('grossSalary').textContent = formatCurrency(g);
+            document.getElementById('totalDeductions').textContent = formatCurrency(d);
+            document.getElementById('netSalary').textContent = formatCurrency(g - d);
+        }
+
+        function resetForm() {
+            document.querySelectorAll('#salaryForm input[type=number]').forEach(i => i.value = '');
+            document.getElementById('grossSalary').textContent = '$0.00';
+            document.getElementById('totalDeductions').textContent = '$0.00';
+            document.getElementById('netSalary').textContent = '$0.00';
+            // Also reset employee input and hide the form
+            const inp = document.getElementById('employeeInput');
+            if (inp) inp.value = '';
+            // Clear read-only fields
+            document.getElementById('empName').value = '';
+            document.getElementById('empId').value = '';
+            document.getElementById('department').value = '';
+            document.getElementById('position').value = '';
+            const form = document.getElementById('salaryForm');
+            if (form) form.style.display = 'none';
+        }
+
+        function ymToRange(ym) {
+            // ym format: YYYY-MM
+            const [y, m] = ym.split('-').map(Number);
+            const start = new Date(y, m - 1, 1);
+            const end = new Date(y, m, 0); // last day of month
+            // Use local date parts to avoid UTC timezone shift
+            const toIsoLocal = (d) => {
+                const yy = d.getFullYear();
+                const mm = String(d.getMonth() + 1).padStart(2, '0');
+                const dd = String(d.getDate()).padStart(2, '0');
+                return `${yy}-${mm}-${dd}`;
+            };
+            return { start: toIsoLocal(start), end: toIsoLocal(end) };
+        }
+
+        function num(id) { return parseFloat(document.getElementById(id).value) || 0; }
+
+        function buildPayrollPayload() {
+            const ym = document.getElementById('monthSelector').value;
+            const { start, end } = ymToRange(ym);
+            const employeeId = (document.getElementById('employeeInput').value || '').trim();
+
+            const overtime = (num('otHours') * num('otRate'));
+            const allowances = {
+                hra: num('hra'),
+                transport: num('transport'),
+                medical: num('medical'),
+                overtime: overtime,
+                bonus: num('bonus'),
+                other: num('otherAllowances')
+            };
+            const deductions = {
+                pf: num('pf'),
+                esi: num('esi'),
+                tax: num('tax'),
+                profTax: num('profTax'),
+                loan: num('loan'),
+                other: num('otherDeductions')
+            };
+
+            return {
+                employee: { id: employeeId || null },
+                periodStart: start,
+                periodEnd: end,
+                basicSalary: num('basicSalary'),
+                allowances: JSON.stringify(allowances),
+                deductions: JSON.stringify(deductions),
+                status: 'Pending'
+            };
+        }
+
+        function bindButtons() {
+            // no filters to bind
+            const btnBack = document.getElementById('btn-back');
+            if (btnBack) btnBack.addEventListener('click', () => history.back());
+            const btnNew = document.getElementById('btn-new-salary');
+            if (btnNew) btnNew.addEventListener('click', openCreateModal);
+            const btnReset = document.getElementById('btn-reset');
+            if (btnReset) btnReset.addEventListener('click', resetForm);
+            const btnSave = document.getElementById('btn-save');
+            if (btnSave) btnSave.addEventListener('click', async () => {
+                const employeeId = (document.getElementById('employeeInput').value || '').trim();
+                const ym = document.getElementById('monthSelector').value;
+                if (!ym) { alert('Please select a salary period'); return; }
+                if (!employeeId) { alert('Please enter an Employee ID'); return; }
+                const matched = employees.find(x => String(x.id).toLowerCase() === employeeId.toLowerCase());
+                if (!matched) { alert('No employee found with this ID'); return; }
+                if (!document.getElementById('basicSalary').value) { alert('Please enter Basic Salary'); return; }
+                try {
+                    const payload = buildPayrollPayload();
+                    const res = await fetch('/api/payrolls', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!res.ok) throw new Error('Failed to save');
+                    await res.json();
+                    alert('Saved successfully');
+                    await loadMonthPayrolls();
+                } catch (e) {
+                    console.error(e);
+                    alert('Failed to save payroll');
+                }
+            });
+            const btnCalcAll = document.getElementById('btn-calc-all');
+            if (btnCalcAll) btnCalcAll.addEventListener('click', async () => {
+                await loadMonthPayrolls();
+                alert(`Calculated ${monthPayrolls.length} records`);
+            });
+            const btnProcess = document.getElementById('btn-process');
+            if (btnProcess) btnProcess.addEventListener('click', async () => {
+                const ym = document.getElementById('monthSelector').value;
+                try {
+                    const res = await fetch(`/api/payrolls/process-month?ym=${encodeURIComponent(ym)}`, { method: 'POST' });
+                    const count = await res.json();
+                    alert(`Marked Paid: ${count}`);
+                    loadMonthPayrolls();
+                } catch (e) { alert('Failed to process'); }
+            });
+            const empInput = document.getElementById('employeeInput');
+            if (empInput) {
+                const tryFill = () => {
+                    const id = (empInput.value || '').trim();
+                    const e = employees.find(x => String(x.id).toLowerCase() === id.toLowerCase());
+                    const form = document.getElementById('salaryForm');
+                    if (!id || !e) { 
+                        if (form) form.style.display = 'none';
+                        document.getElementById('empName').value = '';
+                        document.getElementById('empId').value = '';
+                        document.getElementById('department').value = '';
+                        document.getElementById('position').value = '';
+                        return; 
+                    }
+                    if (form) form.style.display = 'block';
+                    document.getElementById('empName').value = `${e.firstName||''} ${e.lastName||''}`.trim();
+                    document.getElementById('empId').value = e.id || '';
+                    document.getElementById('department').value = e.department || '';
+                    document.getElementById('position').value = e.position || '';
+                };
+                empInput.addEventListener('change', tryFill);
+                empInput.addEventListener('keyup', (ev) => { if (ev.key === 'Enter') tryFill(); });
+                empInput.addEventListener('blur', tryFill);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            ymOptions();
+            await loadEmployees();
+            bindButtons();
+            await loadMonthPayrolls();
+            // calculateSalary(); // breakdown section removed
+        });
+    </script>
 </body>
 </html>

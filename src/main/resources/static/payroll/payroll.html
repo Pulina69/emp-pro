@@ -48,6 +48,7 @@
 
                 <div id="salary" class="tab-content active">
                     <div class="salary-dashboard">
+                        <div id="status-message" style="display:none; margin-bottom:12px; padding:8px 16px; border-radius:6px; font-weight:500;"></div>
                         <div class="salary-stats">
                             <div style="margin-bottom: 16px;">
                                 <label for="statusFilter" style="font-weight: 500; margin-right: 8px;">Show:</label>
@@ -152,6 +153,7 @@
                     const deductions = parseAmount(p.deductions);
                     const net = typeof p.netSalary === 'number' ? p.netSalary : (parseFloat(p.basicSalary||0) + allowances - deductions);
                     const tr = document.createElement('tr');
+                    const statusId = `status-${p.id}`;
                     tr.innerHTML = `
                         <td>${empName}</td>
                         <td>${fmtCurrency(p.basicSalary || 0)}</td>
@@ -159,8 +161,57 @@
                         <td>—</td>
                         <td>${fmtCurrency(deductions)}</td>
                         <td>${fmtCurrency(net)}</td>
-                        <td><span class="badge">${p.status || ''}</span></td>`;
+                        <td>
+                            <select id="${statusId}" class="status-action-dropdown">
+                                <option value="Paid" ${p.status === 'Paid' ? 'selected' : ''}>Paid</option>
+                                <option value="Pending" ${p.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                            </select>
+                            <button class="update-status-btn" data-id="${p.id}" style="margin-left:6px; padding:2px 8px; border-radius:4px; border:1px solid #ccc; background:#f3f3f3; cursor:pointer;">Update</button>
+                        </td>`;
                     tbody.appendChild(tr);
+                });
+
+                // Add event listeners for update buttons
+                document.querySelectorAll('.update-status-btn').forEach(btn => {
+                    btn.addEventListener('click', async function() {
+                        const payrollId = this.getAttribute('data-id');
+                        const select = document.getElementById(`status-${payrollId}`);
+                        const newStatus = select.value;
+                        const msgDiv = document.getElementById('status-message');
+                        msgDiv.style.display = 'none';
+                        try {
+                            const res = await fetch(`/api/payrolls/${payrollId}/status`, {
+                                method: 'PUT',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ status: newStatus })
+                            });
+                            if (!res.ok) throw new Error(await res.text().catch(() => res.statusText));
+                            // Update cache and re-render
+                            const idx = payrollCache.findIndex(p => String(p.id) === String(payrollId));
+                            if (idx !== -1) payrollCache[idx].status = newStatus;
+                            const statusFilter = document.getElementById('statusFilter');
+                            if (statusFilter) {
+                                filterPayrollByStatus(statusFilter.value);
+                            } else {
+                                renderPayrollTable(payrollCache);
+                            }
+                            // Show success message
+                            msgDiv.textContent = 'Status updated successfully!';
+                            msgDiv.style.background = '#e6ffed';
+                            msgDiv.style.color = '#256029';
+                            msgDiv.style.border = '1px solid #b7eb8f';
+                            msgDiv.style.display = 'block';
+                        } catch (e) {
+                            // Show error message
+                            msgDiv.textContent = 'Failed to update status: ' + e.message;
+                            msgDiv.style.background = '#fff1f0';
+                            msgDiv.style.color = '#a8071a';
+                            msgDiv.style.border = '1px solid #ffa39e';
+                            msgDiv.style.display = 'block';
+                        }
+                        // Hide after 2.5 seconds
+                        setTimeout(() => { msgDiv.style.display = 'none'; }, 2500);
+                    });
                 });
             }
 

@@ -31,39 +31,41 @@
             </ul>
         </nav>
 
-        <main class="main-content">
+        <main class="main-content modern-dashboard-bg">
             <div class="module active">
                 <div class="module-header">
                     <h2><i class="fas fa-tachometer-alt"></i> Finance Dashboard</h2>
                     <p>Overview of payroll and financial data</p>
                 </div>
                 <div class="stats-grid">
-                    <div class="stat-card">
+                    <div class="stat-card hover-lift">
                         <div class="stat-icon"><i class="fas fa-money-check-alt"></i></div>
                         <div class="stat-info"><h3>Total Payroll (Month)</h3><p id="total-payroll" class="stat-number">$0</p></div>
                     </div>
-                    <div class="stat-card">
+                    <div class="stat-card hover-lift">
                         <div class="stat-icon"><i class="fas fa-file-invoice-dollar"></i></div>
                         <div class="stat-info"><h3>Payslips Generated</h3><p id="payslips-generated" class="stat-number">0</p></div>
                     </div>
-                    <div class="stat-card">
+                    <div class="stat-card hover-lift">
                         <div class="stat-icon"><i class="fas fa-calculator"></i></div>
                         <div class="stat-info"><h3>Pending Calculations</h3><p id="pending-calculations" class="stat-number">0</p></div>
                     </div>
-                    <div class="stat-card">
+                    <div class="stat-card hover-lift">
                         <div class="stat-icon"><i class="fas fa-chart-pie"></i></div>
                         <div class="stat-info"><h3>Department Costs (IT)</h3><p class="stat-number">—</p></div>
                     </div>
                 </div>
-                                <div class="dashboard-widgets">
-                    <div class="widget">
-                        <h3>Payroll Status</h3>
+                <div class="modern-widgets-grid">
+                    <div class="glass-card widget" style="--widget-accent: #10b981;">
+                        <h3><i class="fas fa-chart-bar"></i> Payroll Status</h3>
                         <ul class="activity-list">
-                                                        <li><i class="fas fa-info-circle"></i> Data reflects current month.</li>
+                            <li><i class="fas fa-info-circle"></i> Data reflects current month.</li>
+                            <li><i class="fas fa-calendar-check"></i> Payroll processing automated.</li>
+                            <li><i class="fas fa-shield-alt"></i> All calculations verified.</li>
                         </ul>
                     </div>
-                    <div class="widget">
-                        <h3>Salary Component Overview</h3>
+                    <div class="glass-card widget" style="--widget-accent: #3b82f6;">
+                        <h3><i class="fas fa-pie-chart"></i> Salary Component Overview</h3>
                         <ul class="reminder-list">
                             <li><i class="fas fa-hand-holding-usd"></i> Basic Salary: 60%</li>
                             <li><i class="fas fa-home"></i> HRA: 20%</li>
@@ -79,16 +81,40 @@
             function fmtCurrency(n) {
                 return new Intl.NumberFormat(undefined, { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n || 0);
             }
+            
+            function showLoading() {
+                document.getElementById('total-payroll').textContent = 'Loading...';
+                document.getElementById('payslips-generated').textContent = 'Loading...';
+                document.getElementById('pending-calculations').textContent = 'Loading...';
+            }
+            
+            function showError() {
+                document.getElementById('total-payroll').textContent = 'Error';
+                document.getElementById('payslips-generated').textContent = 'Error';
+                document.getElementById('pending-calculations').textContent = 'Error';
+            }
+            
             async function loadFinanceMetrics() {
+                showLoading();
                 try {
                     const res = await fetch('/api/finance/metrics', { credentials: 'include' });
-                    if (!res.ok) throw new Error(await res.text().catch(() => res.statusText));
+                    if (!res.ok) {
+                        const errorText = await res.text().catch(() => res.statusText);
+                        throw new Error(`HTTP ${res.status}: ${errorText}`);
+                    }
                     const m = await res.json();
                     document.getElementById('total-payroll').textContent = fmtCurrency(m.totalPayroll);
                     document.getElementById('payslips-generated').textContent = m.payslipsGenerated ?? 0;
                     document.getElementById('pending-calculations').textContent = m.pendingCalculations ?? 0;
+                    console.log('Finance metrics loaded successfully:', m);
                 } catch (e) {
-                    console.error('Failed to load finance metrics', e);
+                    console.error('Failed to load finance metrics:', e.message);
+                    showError();
+                    // Show user-friendly message
+                    const widgets = document.querySelector('.dashboard-widgets .widget .activity-list');
+                    if (widgets) {
+                        widgets.innerHTML = `<li><i class="fas fa-exclamation-triangle"></i> Unable to load finance data. Check server connection.</li>`;
+                    }
                 }
             }
             document.addEventListener('DOMContentLoaded', loadFinanceMetrics);

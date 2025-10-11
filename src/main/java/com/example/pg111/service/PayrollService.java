@@ -11,6 +11,14 @@ import com.example.pg111.repository.EmployeeRepository;
 
 @Service
 public class PayrollService {
+
+	public Payroll getPayrollById(Integer id) {
+		return payrollRepository.findById(id).orElse(null);
+	}
+
+	public Payroll savePayroll(Payroll payroll) {
+		return payrollRepository.save(payroll);
+	}
 	private final PayrollRepository payrollRepository;
 	private final EmployeeRepository employeeRepository;
 
@@ -31,6 +39,31 @@ public class PayrollService {
 		double net = basic + allowances - deductions;
 		payroll.setNetSalary(net);
 		return payrollRepository.save(payroll);
+	}
+
+	public Payroll updatePayroll(Integer id, Payroll updated, Employee employeeIfAny) {
+		Payroll existing = payrollRepository.findById(id).orElse(null);
+		if (existing == null) return null;
+
+		if (employeeIfAny != null && employeeIfAny.getId() != null) {
+			Employee e = employeeRepository.findById(employeeIfAny.getId()).orElse(null);
+			if (e != null) existing.setEmployee(e);
+		}
+
+		existing.setPeriodStart(updated.getPeriodStart());
+		existing.setPeriodEnd(updated.getPeriodEnd());
+		existing.setBasicSalary(updated.getBasicSalary());
+		existing.setAllowances(updated.getAllowances());
+		existing.setDeductions(updated.getDeductions());
+		existing.setStatus(updated.getStatus());
+
+		// Recalculate net salary
+		double basic = existing.getBasicSalary() != null ? existing.getBasicSalary() : 0.0;
+		double allowances = parseAmount(existing.getAllowances());
+		double deductions = parseAmount(existing.getDeductions());
+		existing.setNetSalary(basic + allowances - deductions);
+
+		return payrollRepository.save(existing);
 	}
 
 	public List<Payroll> findByMonth(YearMonth ym) {
