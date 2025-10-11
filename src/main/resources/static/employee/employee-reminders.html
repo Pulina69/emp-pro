@@ -41,30 +41,55 @@
                     <h2><i class="fas fa-bell"></i> My Reminders</h2>
                 </div>
 
-                <div class="reminders-tabs">
-                    <button class="tab-btn active">Upcoming</button>
-                    <button class="tab-btn">Birthdays</button>
-                    <button class="tab-btn">Contracts</button>
-                    <button class="tab-btn">Probation</button>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h3 style="margin: 0; font-size: 1.2rem; font-weight: 600;">My Reminders</h3>
+                    <button id="showReminderFormBtn" class="btn btn-primary" style="margin-left: auto;">+ Add Reminder</button>
                 </div>
-
-                <div class="tab-content" id="upcoming">
-                    <div class="reminders-list" id="remindersList"></div>
-                    <div id="remindersEmpty" class="message info" style="display:none;">No reminders found for the next 30 days.</div>
+                <!-- Modal Popup for Add Reminder -->
+                <div id="reminderModal" class="modal" style="display:none;">
+                  <div class="modal-content" style="max-width: 420px;">
+                    <div class="modal-header">
+                      <h3>Add Reminder</h3>
+                      <span class="close" id="closeReminderModal">&times;</span>
+                    </div>
+                    <form id="reminderForm" class="reminder-form">
+                        <div class="form-group">
+                            <label for="reminderTitle">Title</label>
+                            <input type="text" id="reminderTitle" name="title" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="reminderDescription">Description</label>
+                            <textarea id="reminderDescription" name="description" rows="2"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="reminderDueDate">Due Date</label>
+                            <input type="date" id="reminderDueDate" name="dueDate" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="reminderType">Type</label>
+                            <select id="reminderType" name="type">
+                                <option value="general">General</option>
+                                <option value="leave">Leave</option>
+                                <option value="review">Review</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="reminderSeverity">Severity</label>
+                            <select id="reminderSeverity" name="severity">
+                                <option value="info">Info</option>
+                                <option value="warning">Warning</option>
+                                <option value="danger">Critical</option>
+                            </select>
+                        </div>
+                        <div class="form-actions" style="display: flex; gap: 1rem;">
+                            <button type="submit" class="btn btn-success">Save</button>
+                            <button type="button" id="cancelReminderBtn" class="btn btn-outline">Cancel</button>
+                        </div>
+                    </form>
+                  </div>
                 </div>
-
-                <div class="tab-content" id="birthdays" style="display: none;">
-                    <!-- Placeholder: could be wired later to real birthday data -->
-                    <div class="message info">Birthday reminders coming soon.</div>
-                </div>
-
-                <div class="tab-content" id="contracts" style="display: none;">
-                    <div class="message info">Contract reminders coming soon.</div>
-                </div>
-
-                <div class="tab-content" id="probation" style="display: none;">
-                    <div class="message info">Probation reminders coming soon.</div>
-                </div>
+                <div class="reminders-list" id="remindersList"></div>
+                <div id="remindersEmpty" class="message info" style="display:none;">No reminders found.</div>
             </div>
         </main>
     </div>
@@ -72,9 +97,11 @@
 </body>
 </html>
 <script>
-document.addEventListener('DOMContentLoaded', async () => {
+async function loadReminders() {
     const list = document.getElementById('remindersList');
     const empty = document.getElementById('remindersEmpty');
+    list.innerHTML = '';
+    empty.style.display = 'none';
     try {
         const resp = await fetch('/api/reminders/me');
         if (!resp.ok) throw new Error('Failed to load reminders');
@@ -104,5 +131,52 @@ document.addEventListener('DOMContentLoaded', async () => {
         empty.style.display = 'block';
         empty.textContent = 'Unable to load reminders.';
     }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    loadReminders();
+    const showBtn = document.getElementById('showReminderFormBtn');
+    const modal = document.getElementById('reminderModal');
+    const form = document.getElementById('reminderForm');
+    const cancelBtn = document.getElementById('cancelReminderBtn');
+    const closeBtn = document.getElementById('closeReminderModal');
+
+    function openModal() {
+        modal.style.display = 'block';
+        document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+        modal.style.display = 'none';
+        document.body.style.overflow = '';
+    }
+    if (showBtn) showBtn.onclick = openModal;
+    if (closeBtn) closeBtn.onclick = closeModal;
+    if (cancelBtn) cancelBtn.onclick = closeModal;
+    // Close modal on outside click
+    window.onclick = function(event) {
+        if (event.target === modal) closeModal();
+    };
+    if (form) form.onsubmit = async (e) => {
+        e.preventDefault();
+        const data = {
+            title: form.reminderTitle.value,
+            description: form.reminderDescription.value,
+            dueDate: form.reminderDueDate.value,
+            type: form.reminderType.value,
+            severity: form.reminderSeverity.value
+        };
+        const resp = await fetch('/api/reminders/me', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+        if (resp.ok) {
+            form.reset();
+            closeModal();
+            loadReminders();
+        } else {
+            alert('Failed to save reminder.');
+        }
+    };
 });
 </script>

@@ -49,31 +49,8 @@
                     </div>
                 </div>
 
-                <div class="leave-tabs">
-                    <button class="tab-btn active">Pending Requests</button>
-                    <button class="tab-btn">Approved</button>
-                    <button class="tab-btn">Rejected</button>
-                    <button class="tab-btn">Leave Balances</button>
-                </div>
-
-                <div class="tab-content" id="pending">
-                    <div class="leave-requests" id="pendingList">
-                        <p>Loading...</p>
-                    </div>
-                </div>
-
-                <div class="tab-content" id="approved" style="display: none;">
-                    <div class="leave-requests" id="approvedList"></div>
-                </div>
-
-                <div class="tab-content" id="rejected" style="display: none;">
-                    <div class="leave-requests" id="rejectedList"></div>
-                </div>
-
-                <div class="tab-content" id="balances" style="display: none;">
-                    <div class="leave-balances" id="balancesList">
-                        <p>Loading...</p>
-                    </div>
+                <div class="leave-requests-list" id="leaveRequestsList">
+                    <p>Loading...</p>
                 </div>
             </div>
         </main>
@@ -100,6 +77,12 @@
                             <input type="date" id="endDate" class="form-control" />
                         </div>
                     </div>
+                    <div class="form-row">
+                        <div class="form-group" style="flex:1;">
+                            <label for="reasonInput">Reason</label>
+                            <textarea id="reasonInput" class="form-control" rows="2" placeholder="Reason for leave (optional)"></textarea>
+                        </div>
+                    </div>
                     <div class="form-actions">
                         <button id="submitLeaveBtn" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Submit</button>
                         <button id="cancelLeaveBtn" class="btn btn-secondary">Cancel</button>
@@ -109,16 +92,6 @@
             </div>
         </div>
         <script>
-        // Simple tabs toggle
-        const tabs = document.querySelectorAll('.tab-btn');
-        const contents = document.querySelectorAll('.tab-content');
-        tabs.forEach((btn, idx) => btn.addEventListener('click', () => {
-            tabs.forEach(b => b.classList.remove('active'));
-            contents.forEach(c => c.style.display = 'none');
-            btn.classList.add('active');
-            contents[idx].style.display = '';
-        }));
-
         function cardHtml(item) {
             const start = item.startDate ? new Date(item.startDate).toDateString() : '-';
             const end = item.endDate ? new Date(item.endDate).toDateString() : '-';
@@ -130,8 +103,8 @@
                     <div class="employee-info">
                         <img src="https://via.placeholder.com/50" alt="Avatar">
                         <div>
-                            <h4>My Leave</h4>
-                            <span>${item.leaveType || ''}</span>
+                            <h4>${item.leaveRequestId ? ('Leave #' + item.leaveRequestId) : 'My Leave'}</h4>
+                            <span>${item.leaveType || '-'}</span>
                         </div>
                     </div>
                     <div class="request-status">
@@ -156,10 +129,11 @@
                             <label>To Date</label>
                             <span>${end}</span>
                         </div>
+                        <div class="detail-item">
+                            <label>Reason</label>
+                            <span>${item.reason || '-'}</span>
+                        </div>
                     </div>
-                </div>
-                <div class="request-actions">
-                    <button class="btn btn-outline"><i class="fas fa-eye"></i> View Details</button>
                 </div>
             </div>`;
         }
@@ -170,24 +144,15 @@
             el.innerHTML = items.map(cardHtml).join('');
         }
 
-        function fetchLeaves(status, containerId) {
-            const url = status ? `/api/leave-requests/me?status=${encodeURIComponent(status)}` : '/api/leave-requests/me';
-            fetch(url)
+        function fetchAllLeaves() {
+            fetch('/api/leave-requests/me')
               .then(r => r.ok ? r.json() : [])
-              .then(data => renderList(containerId, data, `No ${status ? status.toLowerCase() : ''} leaves`))
-              .catch(() => renderList(containerId, [], 'Error loading leaves'));
-        }
-
-        function fetchBalances() {
-            // Placeholder: if you have an API for per-employee balances, call it here
-            document.getElementById('balancesList').innerHTML = '<p>Balances coming soon</p>';
+              .then(data => renderList('leaveRequestsList', data, 'No leave requests found'))
+              .catch(() => renderList('leaveRequestsList', [], 'Error loading leaves'));
         }
 
         document.addEventListener('DOMContentLoaded', function() {
-            fetchLeaves('Pending', 'pendingList');
-            fetchLeaves('Approved', 'approvedList');
-            fetchLeaves('Rejected', 'rejectedList');
-            fetchBalances();
+            fetchAllLeaves();
             // Modal wiring
             const modal = document.getElementById('leaveModal');
             const openBtn = document.getElementById('openLeaveModalBtn');
@@ -199,6 +164,7 @@
             const leaveTypeList = document.getElementById('leaveTypeList');
             const startInput = document.getElementById('startDate');
             const endInput = document.getElementById('endDate');
+            const reasonInput = document.getElementById('reasonInput');
             let cachedLeaveTypes = [];
 
             function showModal() { modal.style.display = 'block'; msg.style.display='none'; }
@@ -206,20 +172,21 @@
 
             openBtn.addEventListener('click', () => {
                 // populate types
-                                fetch('/api/leave-types')
-                                    .then(r => r.json())
-                                    .then(types => {
-                                        cachedLeaveTypes = Array.isArray(types) ? types : [];
-                                        leaveTypeList.innerHTML = cachedLeaveTypes
-                                            .map(t => `<option value="${t.name}"></option>`)
-                                            .join('');
-                                    }).catch(() => {
-                                        cachedLeaveTypes = [];
-                                        leaveTypeList.innerHTML = '';
-                                    });
+                fetch('/api/leave-types')
+                    .then(r => r.json())
+                    .then(types => {
+                        cachedLeaveTypes = Array.isArray(types) ? types : [];
+                        leaveTypeList.innerHTML = cachedLeaveTypes
+                            .map(t => `<option value="${t.name || t.leaveTypeName || t.leave_type_name}"></option>`)
+                            .join('');
+                    }).catch(() => {
+                        cachedLeaveTypes = [];
+                        leaveTypeList.innerHTML = '';
+                    });
                 const today = new Date().toISOString().slice(0,10);
                 startInput.value = today;
                 endInput.value = today;
+                reasonInput.value = '';
                 showModal();
             });
             closeBtn.addEventListener('click', hideModal);
@@ -231,6 +198,7 @@
                 const typeText = (leaveTypeInput.value || '').trim();
                 const startDate = startInput.value;
                 const endDate = endInput.value;
+                const reason = (reasonInput.value || '').trim();
                 if (!typeText || !startDate || !endDate) {
                     msg.textContent = 'Please enter leave type and dates.';
                     msg.classList.add('warning');
@@ -243,11 +211,11 @@
                 if (!Number.isNaN(numeric) && Number.isInteger(numeric)) {
                     leaveTypeId = numeric;
                 } else {
-                    const mt = cachedLeaveTypes.find(t => t.name && t.name.toLowerCase() === typeText.toLowerCase());
+                    const mt = cachedLeaveTypes.find(t => (t.name || t.leaveTypeName || t.leave_type_name) && (t.name || t.leaveTypeName || t.leave_type_name).toLowerCase() === typeText.toLowerCase());
                     if (mt) leaveTypeId = mt.id || mt.leaveTypeId || mt.leave_type_id;
                 }
                 // If still unknown, we'll send the typed name to backend to resolve or create
-                let body = { startDate, endDate };
+                let body = { startDate, endDate, reason };
                 if (leaveTypeId) body.leaveTypeId = leaveTypeId; else body.leaveTypeName = typeText;
                 // Basic date validation
                 if (new Date(endDate) < new Date(startDate)) {
@@ -270,10 +238,8 @@
                     msg.textContent = 'Leave request submitted!';
                     msg.classList.add('success');
                     msg.style.display = 'flex';
-                    // refresh lists
-                    fetchLeaves('Pending', 'pendingList');
-                    fetchLeaves('Approved', 'approvedList');
-                    fetchLeaves('Rejected', 'rejectedList');
+                    // refresh list
+                    fetchAllLeaves();
                     setTimeout(hideModal, 600);
                 }).catch((e) => {
                     msg.textContent = 'Failed to submit leave' + (e && e.message ? ': ' + e.message : '.');

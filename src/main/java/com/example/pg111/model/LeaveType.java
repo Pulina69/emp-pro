@@ -10,7 +10,7 @@ public class LeaveType {
 	@Column(name = "leave_type_id")
 	private Integer id;
 
-	@Column(name = "type_name", nullable = false, unique = true)
+	@Column(name = "leave_type_name", nullable = false, unique = true)
 	private String name;
 
 	@Column(name = "description")

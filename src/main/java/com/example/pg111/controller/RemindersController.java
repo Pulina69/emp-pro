@@ -14,6 +14,8 @@ import com.example.pg111.repository.ReminderRepository;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -151,5 +153,27 @@ public class RemindersController {
             for (var c: request.getCookies()) if ("employeeId".equals(c.getName())) return c.getValue();
         }
         return null;
+    }
+
+    @PostMapping("/me")
+    public Reminder createReminderForMe(HttpSession session, HttpServletRequest request,
+                                        @RequestBody java.util.Map<String, Object> body) {
+        String employeeId = resolveEmployeeId(session, request);
+        if (employeeId == null) return null;
+        Optional<Employee> empOpt = employeeRepository.findById(employeeId);
+        if (empOpt.isEmpty()) return null;
+        Reminder r = new Reminder();
+        r.setEmployee(empOpt.get());
+        r.setTitle(String.valueOf(body.getOrDefault("title", "Reminder")));
+        Object desc = body.get("description");
+        if (desc != null) r.setDescription(String.valueOf(desc));
+        Object due = body.get("dueDate");
+        if (due != null && !String.valueOf(due).isBlank()) {
+            r.setDueDate(LocalDate.parse(String.valueOf(due)));
+        }
+        Object sev = body.get("severity");
+        if (sev != null) r.setSeverity(String.valueOf(sev));
+        // status default handled in entity prePersist
+        return reminderRepository.save(r);
     }
 }

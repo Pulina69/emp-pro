@@ -1,3 +1,105 @@
+/* Modal Styles for Reminders */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: auto;
+    background: rgba(44, 62, 80, 0.18);
+    backdrop-filter: blur(2px);
+    align-items: center;
+    justify-content: center;
+}
+.modal-content {
+    background: #fff;
+    margin: 5% auto;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px 0 rgba(31,38,135,0.10);
+    padding: 2rem 2rem 1.5rem 2rem;
+    position: relative;
+    min-width: 320px;
+    max-width: 420px;
+    animation: fadeIn .2s;
+}
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+.modal-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+.close {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #888;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+.close:hover {
+    color: #e74c3c;
+}
+
+/* ================================ */
+/* Reminders Page Styles            */
+/* ================================ */
+.reminders-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1rem;
+}
+
+.reminder-card {
+    display: flex;
+    align-items: flex-start;
+    gap: .9rem;
+    padding: 1rem 1.1rem;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    border-left: 6px solid var(--rem-accent, #60a5fa);
+}
+
+.reminder-card.info    { --rem-accent: #60a5fa; }
+.reminder-card.warning { --rem-accent: #f59e0b; }
+.reminder-card.danger,
+.reminder-card.urgent  { --rem-accent: #ef4444; }
+
+.reminder-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: #475569;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 38px;
+}
+
+.reminder-info h4 {
+    margin: 0 0 .25rem 0;
+    font-size: 1rem;
+    color: #1f2937;
+}
+.reminder-info p {
+    margin: 0 0 .25rem 0;
+    color: #4b5563;
+}
+.reminder-date {
+    color: #64748b;
+    font-size: .9rem;
+}
+
+@media (max-width: 600px) {
+    .reminders-list { grid-template-columns: 1fr; }
+}
 /* Modern Dashboard Enhancements */
 .modern-dashboard-bg {
     background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);

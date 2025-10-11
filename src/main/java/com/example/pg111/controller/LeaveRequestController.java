@@ -111,6 +111,7 @@ public class LeaveRequestController {
         }
         lr.setStartDate(payload.getStartDate());
         lr.setEndDate(payload.getEndDate());
+        lr.setReason(payload.getReason());
         lr.setStatus("Pending");
 
     if (lr.getLeaveType() == null) {

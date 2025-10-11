@@ -25,6 +25,9 @@ public class LeaveRequest {
 	@Column(name = "end_date")
 	private LocalDate endDate;
 
+	@Column(name = "reason")
+	private String reason;
+
 	@Column(name = "status")
 	private String status; // Pending, Approved, Rejected
 
@@ -40,6 +43,8 @@ public class LeaveRequest {
 	public void setStartDate(LocalDate startDate) { this.startDate = startDate; }
 	public LocalDate getEndDate() { return endDate; }
 	public void setEndDate(LocalDate endDate) { this.endDate = endDate; }
+	public String getReason() { return reason; }
+	public void setReason(String reason) { this.reason = reason; }
 	public String getStatus() { return status; }
 	public void setStatus(String status) { this.status = status; }
 }
