@@ -22,10 +22,16 @@ public class FinanceController {
 
     @GetMapping("/metrics")
     public FinanceMetricsDto getMetrics() {
+        // Get current month data
         YearMonth ym = YearMonth.now();
         LocalDate start = ym.atDay(1);
         LocalDate end = ym.atEndOfMonth();
         List<Payroll> monthPayrolls = payrollRepository.findByPeriodEndBetween(start, end);
+        
+        // If no current month data, get all available payroll data for demo purposes
+        if (monthPayrolls.isEmpty()) {
+            monthPayrolls = payrollRepository.findAll();
+        }
 
         double total = monthPayrolls.stream()
                 .mapToDouble(p -> p.getNetSalary() != null ? p.getNetSalary() : 0.0)

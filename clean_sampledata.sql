@@ -120,7 +120,11 @@ INSERT INTO reminders (employee_id, title, description, due_date, severity, stat
 -- Insert sample data into 'payrolls'
 INSERT INTO payrolls (employee_id, pay_period_start, pay_period_end, basic_salary, allowances, deductions, net_salary, status) VALUES
 ('EMP004', '2024-05-01', '2024-05-31', 75000.00, '{"bonus": 500}', '{"tax": 300}', 75200.00, 'Paid'),
-('EMP005', '2024-05-01', '2024-05-31', 72000.00, '{"bonus": 400}', '{"tax": 280}', 72120.00, 'Paid');
+('EMP005', '2024-05-01', '2024-05-31', 72000.00, '{"bonus": 400}', '{"tax": 280}', 72120.00, 'Paid'),
+-- Current month payroll data
+('EMP004', '2025-10-01', '2025-10-31', 76000.00, '{"bonus": 600}', '{"tax": 320}', 76280.00, 'Pending'),
+('EMP005', '2025-10-01', '2025-10-31', 73000.00, '{"bonus": 450}', '{"tax": 290}', 73160.00, 'Paid'),
+('EMP003', '2025-10-01', '2025-10-31', 85000.00, '{"bonus": 800}', '{"tax": 400}', 85400.00, 'Paid');
 
 -- Insert sample data into 'documents'
 INSERT INTO documents (employee_id, document_type, file_path) VALUES

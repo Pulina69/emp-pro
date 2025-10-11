@@ -49,6 +49,14 @@
                 <div id="salary" class="tab-content active">
                     <div class="salary-dashboard">
                         <div class="salary-stats">
+                            <div style="margin-bottom: 16px;">
+                                <label for="statusFilter" style="font-weight: 500; margin-right: 8px;">Show:</label>
+                                <select id="statusFilter" style="padding: 4px 8px; border-radius: 6px; border: 1px solid #ccc;">
+                                    <option value="All">All</option>
+                                    <option value="Paid">Paid</option>
+                                    <option value="Pending">Pending</option>
+                                </select>
+                            </div>
                             <div class="stat-card">
                                 <h3>Total Payroll</h3>
                                 <p id="stat-total" class="amount">$0</p>
@@ -155,6 +163,15 @@
                     tbody.appendChild(tr);
                 });
             }
+
+            function filterPayrollByStatus(status) {
+                if (status === 'All') {
+                    renderPayrollTable(payrollCache);
+                } else {
+                    const filtered = payrollCache.filter(p => (p.status || '').toLowerCase() === status.toLowerCase());
+                    renderPayrollTable(filtered);
+                }
+            }
             function renderStats(items) {
                 const total = items.reduce((acc, p) => acc + (typeof p.netSalary === 'number' ? p.netSalary : 0), 0);
                 const avgBasic = items.length ? (items.reduce((acc,p)=> acc + (parseFloat(p.basicSalary)||0),0) / items.length) : 0;
@@ -191,7 +208,40 @@
                     });
                 });
             }
-                    document.addEventListener('DOMContentLoaded', () => { setupTabs(); bindHeaderButtons(); loadPayroll(); });
+                    document.addEventListener('DOMContentLoaded', () => {
+                        setupTabs();
+                        bindHeaderButtons();
+                        loadPayroll();
+                        // Add event listener for status filter
+                        const statusFilter = document.getElementById('statusFilter');
+                        if (statusFilter) {
+                            statusFilter.addEventListener('change', function() {
+                                filterPayrollByStatus(this.value);
+                            });
+                        }
+                    });
+
+                    // After loading payroll, always re-filter
+                    async function loadPayroll() {
+                        try {
+                            const res = await fetch('/api/payrolls', { credentials: 'include' });
+                            if (!res.ok) throw new Error(await res.text().catch(() => res.statusText));
+                            const data = await res.json();
+                            payrollCache = Array.isArray(data) ? data : [];
+                            const statusFilter = document.getElementById('statusFilter');
+                            if (statusFilter) {
+                                filterPayrollByStatus(statusFilter.value);
+                            } else {
+                                renderPayrollTable(payrollCache);
+                            }
+                            renderStats(payrollCache);
+                        } catch (e) {
+                            console.error('Failed to load payrolls', e);
+                            payrollCache = [];
+                            renderPayrollTable(payrollCache);
+                            renderStats(payrollCache);
+                        }
+                    }
         </script>
 </body>
 </html>
