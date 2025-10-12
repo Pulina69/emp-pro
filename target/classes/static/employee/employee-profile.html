@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Profile - Employee Management System</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- toolbar iframe -->
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-users"></i>
+                    <h1>EMS Pro</h1>
+                </div>
+                <nav class="navbar">
+                    <ul class="nav-menu">
+                        <li class="nav-item "><a href="../dashboard/employee_dashboard.html"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+                        <li class="nav-item active"><a href="../employee/employee-profile.html"><i class="fas fa-user"></i><span>My Profile</span></a></li>
+                        <li class="nav-item"><a href="../employee/employee-reminders.html"><i class="fas fa-bell"></i><span>My Reminders</span></a></li>
+                        <li class="nav-item"><a href="../attendance/leave-management.html"><i class="fas fa-calendar-alt"></i><span>My Leave</span></a></li>
+                        <li class="nav-item"><a href="../performance/performance.html"><i class="fas fa-chart-line"></i><span>My Performance</span></a></li>
+                    </ul>
+                </nav>
+
+                <div class="user-info">
+                    <a class="logout-btn" href="/logout" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
+                </div>
+            </div>
+        </header>
+
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="module active">
+                <div class="module-header">
+                    <h2><i class="fas fa-user"></i> Employee Profile</h2>
+                </div>
+
+                <div class="employee-profile">
+                    <!-- Profile header -->
+                    <div class="profile-header">
+                        <div class="profile-photo">
+                            <img src="https://via.placeholder.com/150" alt="Employee Photo">
+                        </div>
+                        <div class="profile-info">
+                            <h3 id="emp-name">Employee</h3>
+                            <p class="employee-id" id="emp-id">ID: -</p>
+                            <div class="profile-stats">
+                                <span class="status active">Active</span>
+                                <span class="tenure" id="emp-tenure">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Personal details (all available fields) -->
+                    <div class="info-section">
+                        <h4>Personal Details</h4>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <label>First Name</label>
+                                <span id="firstName">-</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Last Name</label>
+                                <span id="lastName">-</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Email</label>
+                                <span id="emailView">-</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Start Date</label>
+                                <span id="startDate">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Account Settings -->
+                    <div class="info-section">
+                        <h4>Account Settings</h4>
+                        <div class="info-grid">
+                            <!-- Change Email -->
+                            <div class="info-item full-width">
+                                <form id="emailForm">
+                                    <label for="emailInput">Email</label>
+                                    <div style="display:flex; gap:10px; align-items:center;">
+                                        <input id="emailInput" class="form-control" type="email" placeholder="Enter new email" required style="flex:1;">
+                                        <button class="btn btn-primary" type="submit">Update Email</button>
+                                    </div>
+                                    <small id="emailMsg"></small>
+                                </form>
+                            </div>
+
+                            <!-- Change Password -->
+                            <div class="info-item full-width">
+                                <form id="passwordForm">
+                                    <label>Change Password</label>
+                                    <div class="info-grid">
+                                        <div class="info-item">
+                                            <label for="currentPassword">Current Password</label>
+                                            <input id="currentPassword" class="form-control" type="password" required placeholder="Current password">
+                                        </div>
+                                        <div class="info-item">
+                                            <label for="newPassword">New Password</label>
+                                            <input id="newPassword" class="form-control" type="password" required placeholder="New password">
+                                        </div>
+                                        <div class="info-item">
+                                            <label for="confirmPassword">Confirm New Password</label>
+                                            <input id="confirmPassword" class="form-control" type="password" required placeholder="Confirm new password">
+                                        </div>
+                                        <div class="info-item">
+                                            <button class="btn btn-primary" type="submit" style="margin-top:22px;">Change Password</button>
+                                        </div>
+                                    </div>
+                                    <small id="passwordMsg"></small>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+</body>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    // Load personal details of current employee
+    fetch('/api/employees/me')
+        .then(r => { if (!r.ok) throw new Error('Failed to load profile'); return r.json(); })
+        .then(e => {
+            const fullName = [e.firstName, e.lastName].filter(Boolean).join(' ');
+            const startDate = e.startDate || '-';
+            const email = e.email || '-';
+            // Header
+            document.getElementById('emp-name').textContent = fullName || 'Employee';
+            document.getElementById('emp-id').textContent = 'ID: ' + (e.id || '-');
+            // Personal section
+            document.getElementById('firstName').textContent = e.firstName || '-';
+            document.getElementById('lastName').textContent = e.lastName || '-';
+            document.getElementById('emailView').textContent = email;
+            document.getElementById('startDate').textContent = startDate;
+            // Pre-fill email input
+            const emailInput = document.getElementById('emailInput');
+            if (emailInput && e.email) emailInput.value = e.email;
+            // Simple tenure if startDate present (years to one decimal)
+            if (e.startDate) {
+                const start = new Date(e.startDate);
+                const now = new Date();
+                const years = (now - start) / (1000*60*60*24*365.25);
+                document.getElementById('emp-tenure').textContent = `${years.toFixed(1)} years`;
+            } else {
+                document.getElementById('emp-tenure').textContent = '-';
+            }
+        })
+        .catch(() => {});
+
+    // Update email
+    document.getElementById('emailForm').addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const msg = document.getElementById('emailMsg');
+        msg.textContent = '';
+        const email = document.getElementById('emailInput').value.trim();
+        try {
+            const r = await fetch('/api/account/email', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email }) });
+            const tx = await r.text();
+            if (!r.ok) throw new Error(tx || 'Failed');
+            // If backend returned JSON, try parse
+            try { const js = JSON.parse(tx); if (js.email) { document.getElementById('emailView').textContent = js.email; } } catch {}
+            msg.style.color = 'green';
+            msg.textContent = 'Email updated';
+        } catch (e) {
+            msg.style.color = 'red';
+            msg.textContent = e.message;
+        }
+    });
+
+    // Change password
+    document.getElementById('passwordForm').addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const msg = document.getElementById('passwordMsg');
+        msg.textContent = '';
+        const currentPassword = document.getElementById('currentPassword').value;
+        const newPassword = document.getElementById('newPassword').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+        if (newPassword !== confirmPassword) {
+            msg.style.color = 'red';
+            msg.textContent = 'New passwords do not match';
+            return;
+        }
+        try {
+            const r = await fetch('/api/account/password', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ currentPassword, newPassword }) });
+            const tx = await r.text();
+            if (!r.ok) throw new Error(tx || 'Failed');
+            msg.style.color = 'green';
+            msg.textContent = 'Password changed';
+            // clear fields
+            document.getElementById('currentPassword').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+        } catch (e) {
+            msg.style.color = 'red';
+            msg.textContent = e.message;
+        }
+    });
+});
+</script>
+</html>

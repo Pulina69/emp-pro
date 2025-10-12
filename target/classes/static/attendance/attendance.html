@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Management - Employee Management System</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .attendance-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .summary-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .summary-card h2 {
+            font-size: 3rem;
+            margin: 0;
+            font-weight: bold;
+        }
+        .summary-card p {
+            margin: 10px 0 0 0;
+            font-size: 1.1rem;
+        }
+        .status {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .status.present { background-color: #d4edda; color: #155724; }
+        .status.absent { background-color: #f8d7da; color: #721c24; }
+        .status.late { background-color: #fff3cd; color: #856404; }
+        .status.on-leave { background-color: #cce5ff; color: #004085; }
+        .add-btn-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        .modal.show {
+            display: block;
+        }
+        .modal-content {
+            background-color: #fff;
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        .modal-header {
+            background-color: #667eea;
+            color: white;
+            padding: 20px;
+            border-radius: 10px 10px 0 0;
+        }
+        .modal-header h3 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+        .modal-body {
+            padding: 30px;
+        }
+        .modal-footer {
+            padding: 20px 30px;
+            text-align: right;
+            border-top: 1px solid #eee;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        .close {
+            float: right;
+            font-size: 24px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: white;
+        }
+    </style>
+
+
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-users"></i>
+                    <h1>EMS Pro</h1>
+                </div>
+                <nav class="navbar">
+                    <ul class="nav-menu">
+                        <li class="nav-item"><a href="../dashboard/hr_dashboard.html"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+                        <li class="nav-item"><a href="../employee/employee.html"><i class="fas fa-users"></i><span>Employees</span></a></li>
+                        <li class="nav-item active"><a href="../attendance/attendance.html"><i class="fas fa-clock"></i><span>Attendance</span></a></li>
+                        <li class="nav-item"><a href="../recruitment/recruitment.html"><i class="fas fa-user-plus"></i><span>Recruitment</span></a></li>
+                        <li class="nav-item"><a href="../attendance/daily-attendance.html"><i class="fas fa-calendar-alt"></i><span>Daily Attendance</span></a></li>
+                    </ul>
+                </nav>
+
+                <div class="user-info">
+                    <a class="logout-btn" href="../index.html" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="module active">
+                <div class="module-header">
+                    <h2><i class="fas fa-clock"></i> Attendance Management</h2>
+                </div>
+
+                <!-- Summary Cards -->
+                <div class="attendance-summary">
+                    <div class="summary-card">
+                        <h2 id="presentCount">-</h2>
+                        <p>Present Today</p>
+                    </div>
+                    <div class="summary-card">
+                        <h2 id="absentCount">-</h2>
+                        <p>Absent Today</p>
+                    </div>
+                </div>
+
+                <!-- Add Button Section -->
+                <div class="add-btn-section">
+                    <button class="btn btn-primary" onclick="showAddAttendanceModal()">
+                        <i class="fas fa-plus"></i> Add New Attendance
+                    </button>
+                </div>
+
+                <!-- Attendance Table -->
+                <div class="attendance-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Date</th>
+                                <th>Check In</th>
+                                <th>Check Out</th>
+                                <th>Hours Worked</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td colspan="7">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Attendance Modal -->
+    <div class="modal" id="attendanceModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="attendanceModalTitle">Add Attendance</h3>
+                <button class="close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="attendanceForm">
+                    <input type="hidden" id="attendanceId">
+                    <div class="form-group">
+                        <label for="employeeId">Employee</label>
+                        <select id="employeeId" required>
+                            <option value="">Select Employee</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="attendanceDate">Date</label>
+                        <input type="date" id="attendanceDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="checkInTime">Check In Time</label>
+                        <input type="time" id="checkInTime" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="checkOutTime">Check Out Time</label>
+                        <input type="time" id="checkOutTime">
+                    </div>
+                    <div class="form-group">
+                        <label for="status">Status</label>
+                        <select id="status" required>
+                            <option value="">Select Status</option>
+                            <option value="Present">Present</option>
+                            <option value="Absent">Absent</option>
+                            <option value="Late">Late</option>
+                            <option value="On Leave">On Leave</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveAttendance()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        let allEmployees = [];
+        document.addEventListener('DOMContentLoaded', function() {
+            closeModal();
+            document.getElementById('attendanceDate').value = new Date().toISOString().split('T')[0];
+            loadEmployeesForDropdown();
+            loadAttendanceRecords();
+        });
+
+        function loadEmployeesForDropdown() {
+            fetch('/api/employees')
+                .then(res => res.json())
+                .then(data => {
+                    allEmployees = data;
+                    const select = document.getElementById('employeeId');
+                    select.innerHTML = '<option value="">Select Employee</option>' +
+                        allEmployees.map(emp => `<option value="${emp.id}">${emp.firstName} ${emp.lastName}</option>`).join('');
+                })
+                .catch(() => {
+                    const select = document.getElementById('employeeId');
+                    select.innerHTML = '<option value="">No employees found</option>';
+                });
+        }
+
+
+
+        function loadAttendanceRecords() {
+            const tbody = document.querySelector('.attendance-table tbody');
+            tbody.innerHTML = '<tr><td colspan="7">Loading...</td></tr>';
+            
+            fetch('/api/attendance')
+                .then(res => res.json())
+                .then(data => {
+                    if (!Array.isArray(data) || data.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="7">No attendance records found.</td></tr>';
+                        return;
+                    }
+                    
+                    tbody.innerHTML = data.map(att => {
+                        const empName = att.employee ? 
+                            `${att.employee.firstName || ''} ${att.employee.lastName || ''}`.trim() : 
+                            att.employeeId || '-';
+                        const date = att.date || '-';
+                        const checkIn = att.checkInTime || '-';
+                        const checkOut = att.checkOutTime || '-';
+                        const hours = att.hoursWorked != null ? att.hoursWorked : '-';
+                        const status = att.status || '-';
+                        
+                        return `<tr>
+                            <td>${empName}</td>
+                            <td>${date}</td>
+                            <td>${checkIn}</td>
+                            <td>${checkOut}</td>
+                            <td>${hours}</td>
+                            <td><span class="status ${status.toLowerCase().replace(/\s+/g, '-')}">${status}</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-primary" onclick="editAttendance(${att.id})">Edit</button>
+                                <button class="btn btn-sm btn-danger" onclick="deleteAttendance(${att.id})">Delete</button>
+                            </td>
+                        </tr>`;
+                    }).join('');
+                    
+                    // Update summary after loading records
+                    updateSummaryFromData(data);
+                })
+                .catch(error => {
+                    tbody.innerHTML = '<tr><td colspan="7" style="color:red">Error loading attendance records</td></tr>';
+                    console.error('Error loading attendance:', error);
+                    document.getElementById('presentCount').textContent = '-';
+                    document.getElementById('absentCount').textContent = '-';
+                });
+        }
+
+        function updateSummaryFromData(data) {
+            const today = new Date().toISOString().split('T')[0];
+            const todayAttendance = data.filter(att => att.date === today);
+            const present = todayAttendance.filter(att => att.status === 'Present').length;
+            const absent = todayAttendance.filter(att => att.status === 'Absent' || att.status === 'On Leave').length;
+            
+            document.getElementById('presentCount').textContent = present;
+            document.getElementById('absentCount').textContent = absent;
+        }
+
+        function showAddAttendanceModal() {
+            document.getElementById('attendanceModalTitle').textContent = 'Add New Attendance';
+            document.getElementById('attendanceForm').reset();
+            document.getElementById('attendanceId').value = '';
+            document.getElementById('attendanceDate').value = new Date().toISOString().split('T')[0];
+            loadEmployeesForDropdown();
+            document.getElementById('attendanceModal').style.display = 'block';
+        }
+
+        function editAttendance(id) {
+            fetch(`/api/attendance/${id}`)
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById('attendanceModalTitle').textContent = 'Edit Attendance';
+                    document.getElementById('attendanceId').value = data.id;
+                    loadEmployeesForDropdown();
+                    setTimeout(() => {
+                        document.getElementById('employeeId').value = data.employee && data.employee.id ? data.employee.id : (data.employeeId || '');
+                    }, 200);
+                    document.getElementById('attendanceDate').value = data.date || '';
+                    document.getElementById('checkInTime').value = data.checkInTime || '';
+                    document.getElementById('checkOutTime').value = data.checkOutTime || '';
+                    document.getElementById('status').value = data.status || '';
+                    document.getElementById('attendanceModal').style.display = 'block';
+                })
+                .catch(error => {
+                    alert('Error loading attendance record: ' + error.message);
+                });
+        }
+
+        function saveAttendance() {
+            const id = document.getElementById('attendanceId').value;
+            const employeeId = document.getElementById('employeeId').value;
+            const formData = {
+                employee: { id: employeeId },
+                date: document.getElementById('attendanceDate').value,
+                checkInTime: document.getElementById('checkInTime').value,
+                checkOutTime: document.getElementById('checkOutTime').value,
+                status: document.getElementById('status').value
+            };
+
+            const url = id ? `/api/attendance/${id}` : '/api/attendance';
+            const method = id ? 'PUT' : 'POST';
+
+            fetch(url, {
+                method: method,
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData)
+            })
+            .then(res => {
+                if (res.ok) {
+                    closeModal();
+                    loadAttendanceRecords();
+                    alert('Attendance saved successfully!');
+                } else {
+                    return res.text().then(text => {
+                        throw new Error(text);
+                    });
+                }
+            })
+            .catch(error => {
+                alert('Error saving attendance: ' + error.message);
+            });
+        }
+
+        function deleteAttendance(id) {
+            if (confirm('Are you sure you want to delete this attendance record?')) {
+                fetch(`/api/attendance/${id}`, {
+                    method: 'DELETE'
+                })
+                .then(res => {
+                    if (res.ok) {
+                        loadAttendanceRecords();
+                        alert('Attendance record deleted successfully!');
+                    } else {
+                        return res.text().then(text => {
+                            throw new Error(text);
+                        });
+                    }
+                })
+                .catch(error => {
+                    alert('Error deleting attendance: ' + error.message);
+                });
+            }
+        }
+        function closeModal() {
+            document.getElementById('attendanceModal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('attendanceModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>

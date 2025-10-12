@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payslip Generation - Employee Management System</title>
+    <link rel="stylesheet" href="../styles.css">
+    <!-- html2pdf.js for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- toolbar iframe -->
+
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-users"></i>
+                    <h1>EMS Pro</h1>
+                </div>
+                <nav class="navbar">
+                    <ul class="nav-menu">
+                        <li class="nav-item"><a href="../dashboard/finance_dashboard.html"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+                        <li class="nav-item"><a href="payroll.html"><i class="fas fa-money-bill-wave"></i><span>Payroll</span></a></li>
+                        <li class="nav-item"><a href="salary-calculation.html"><i class="fas fa-calculator"></i><span>Salary Calculation</span></a></li>
+                        <li class="nav-item active"><a href="payslip-generation.html"><i class="fas fa-receipt"></i><span>Payslip Generation</span></a></li>
+                    </ul>
+                </nav>
+                <div class="user-info">
+                    <a class="logout-btn" href="../index.html" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="module active">
+                <div class="module-header">
+                    <h2><i class="fas fa-file-invoice-dollar"></i> Payslip Generation</h2>
+                    <div class="header-actions"></div>
+                </div>
+
+                <div class="payslip-generator">
+                    <div class="generator-section">
+                        <div class="payslip-header-section">
+                            <h3>All Employee Payrolls</h3>
+                            <p>Download payslips for all employees</p>
+                        </div>
+
+                        <div id="payslipList" class="payslip-list"></div>
+                    </div>
+
+                    <div class="payslip-preview display-none" id="payslipPreview">
+                        <div class="preview-header">
+                            <h3>Payslip Preview</h3>
+                            <button class="close-preview">&times;</button>
+                        </div>
+                        <div class="payslip-document">
+                            <div class="payslip-header">
+                                <div class="company-info">
+                                    <h2>EMS Pro Company</h2>
+                                    <p>123 Business Street, City, State 12345</p>
+                                    <p>Phone: (555) 123-4567 | Email: hr@emspro.com</p>
+                                </div>
+                                <div class="payslip-period">
+                                    <h3>PAYSLIP</h3>
+                                    <p id="previewPeriod">Period: —</p>
+                                </div>
+                            </div>
+
+                            <div class="employee-info-section">
+                                <div class="info-column">
+                                    <h4>Employee Information</h4>
+                                    <div class="info-row">
+                                        <span class="label">Name:</span>
+                                        <span id="previewName">—</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="label">Employee ID:</span>
+                                        <span id="previewEmpId">—</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="label">Department:</span>
+                                        <span id="previewDept">—</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="label">Position:</span>
+                                        <span id="previewPosition">—</span>
+                                    </div>
+                                </div>
+                                <div class="info-column">
+                                    <h4>Pay Information</h4>
+                                    <div class="info-row">
+                                        <span class="label">Pay Period:</span>
+                                        <span id="previewPayPeriod">—</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="label">Pay Date:</span>
+                                        <span id="previewPayDate">—</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="label">Working Days:</span>
+                                        <span id="previewWorkingDays">—</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="label">Days Present:</span>
+                                        <span id="previewDaysPresent">—</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="salary-breakdown">
+                                <div class="earnings-section">
+                                    <h4>Earnings</h4>
+                                    <table class="salary-table">
+                                        <tbody id="earningsTbody"></tbody>
+                                        <tfoot>
+                                            <tr class="total-row">
+                                                <td><strong>Total Earnings</strong></td>
+                                                <td id="earningsTotal"><strong>$0.00</strong></td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+
+                                <div class="deductions-section">
+                                    <h4>Deductions</h4>
+                                    <table class="salary-table">
+                                        <tbody id="deductionsTbody"></tbody>
+                                        <tfoot>
+                                            <tr class="total-row">
+                                                <td><strong>Total Deductions</strong></td>
+                                                <td id="deductionsTotal"><strong>$0.00</strong></td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="net-salary-section">
+                                <div class="net-pay">
+                                    <span class="label">Net Salary:</span>
+                                    <span id="previewNetAmount" class="amount">$0.00</span>
+                                </div>
+                                <div class="amount-words">
+                                    <span id="previewAmountWords">Amount in Words: —</span>
+                                </div>
+                            </div>
+
+                            <div class="payslip-footer">
+                                <p>This is a computer-generated payslip and does not require a signature.</p>
+                                <div class="contact-info">
+                                    <p>For any queries regarding this payslip, please contact HR at hr@emspro.com</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="preview-actions">
+                            <button class="btn btn-primary" id="btn-download-pdf">
+                                <i class="fas fa-download"></i> Download PDF
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>
+        let EMPLOYEES = [];
+        let PAYROLLS = [];
+        let CURRENT = null; // currently previewed payroll
+
+        function formatCurrency(n) {
+            return new Intl.NumberFormat(undefined, { style: 'currency', currency: 'USD' }).format(n || 0);
+        }
+
+        function sumAmounts(value) {
+            if (value == null) return 0;
+            try {
+                if (typeof value === 'string') {
+                    const str = value.trim();
+                    if (!str) return 0;
+                    if (str.startsWith('{')) {
+                        const obj = JSON.parse(str);
+                        return Object.values(obj).reduce((s, v) => s + (parseFloat(v) || 0), 0);
+                    }
+                    return parseFloat(str) || 0;
+                }
+                if (typeof value === 'object') {
+                    return Object.values(value).reduce((s, v) => s + (parseFloat(v) || 0), 0);
+                }
+                return parseFloat(value) || 0;
+            } catch { return 0; }
+        }
+
+        async function loadEmployees() {
+            try {
+                const res = await fetch('/api/employees');
+                EMPLOYEES = await res.json();
+            } catch (e) { console.error('Failed to load employees', e); EMPLOYEES = []; }
+        }
+
+        async function loadAllPayrolls() {
+            try {
+                const res = await fetch('/api/payrolls');
+                PAYROLLS = await res.json();
+            } catch (e) { console.error('Failed to load payrolls', e); PAYROLLS = []; }
+        }
+
+        function renderPayslipList() {
+            const container = document.getElementById('payslipList');
+            container.innerHTML = '';
+            if (!PAYROLLS.length) {
+                container.innerHTML = '<div style="padding:1rem;color:#666;">No payroll records found.</div>';
+                return;
+            }
+            
+            PAYROLLS.forEach(p => {
+                const emp = p.employee || {};
+                const matchEmp = EMPLOYEES.find(e => String(e.id) === String(emp.id)) || {};
+                const name = `${emp.firstName || matchEmp.firstName || ''} ${emp.lastName || matchEmp.lastName || ''}`.trim() || emp.id || '';
+                const allowances = sumAmounts(p.allowances);
+                const deductions = sumAmounts(p.deductions);
+                const basic = parseFloat(p.basicSalary) || 0;
+                const gross = basic + allowances;
+                const net = (p.netSalary != null && !isNaN(p.netSalary)) ? p.netSalary : (gross - deductions);
+                const status = (p.status || '').toLowerCase();
+
+                const item = document.createElement('div');
+                item.className = 'payslip-item' + (status === 'paid' ? '' : ' pending');
+                item.innerHTML = `
+                    <div class="payslip-info">
+                        <div class="employee-details">
+                            <img src="https://via.placeholder.com/50" alt="Avatar">
+                            <div>
+                                <h4>${name || '—'}</h4>
+                                <span>${emp.id || '—'} - ${matchEmp.position || '—'}</span>
+                                <span>${matchEmp.department || '—'} Department</span>
+                            </div>
+                        </div>
+                        <div class="salary-summary">
+                            <div class="salary-item">
+                                <label>Gross Salary</label>
+                                <span>${formatCurrency(gross)}</span>
+                            </div>
+                            <div class="salary-item">
+                                <label>Deductions</label>
+                                <span>${formatCurrency(deductions)}</span>
+                            </div>
+                            <div class="salary-item net">
+                                <label>Net Salary</label>
+                                <span>${formatCurrency(net)}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="payslip-actions">
+                        <button class="btn btn-primary btn-download"><i class="fas fa-download"></i> Download</button>
+                    </div>`;
+
+                item.querySelector('.btn-download').addEventListener('click', async () => {
+                    // Use a callback to ensure PDF export only after preview is fully populated
+                    openPreview(p, async () => {
+                        const preview = document.getElementById('payslipPreview');
+                        // Small delay to ensure paint
+                        await new Promise(r => setTimeout(r, 100));
+                        // Build filename: payslip-EMPLOYEENAME-YYYYMM.pdf
+                        const emp = p.employee || {};
+                        const matchEmp = EMPLOYEES.find(e => String(e.id) === String(emp.id)) || {};
+                        const name = `${emp.firstName || matchEmp.firstName || ''}_${emp.lastName || matchEmp.lastName || ''}`.replace(/\s+/g, '_') || emp.id || 'employee';
+                        const period = (() => {
+                            const start = p.periodStart ? new Date(p.periodStart) : new Date();
+                            return `${start.getFullYear()}${String(start.getMonth() + 1).padStart(2, '0')}`;
+                        })();
+                        const filename = `payslip-${name}-${period}.pdf`;
+                        const opt = {
+                            margin:       0.3,
+                            filename:     filename,
+                            image:        { type: 'jpeg', quality: 0.98 },
+                            html2canvas:  { scale: 2 },
+                            jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' }
+                        };
+                        await html2pdf().set(opt).from(preview).save();
+                        // Hide the preview after export
+                        preview.style.display = 'none';
+                    });
+                });
+                container.appendChild(item);
+            });
+        }
+
+        function getPayrollPeriod(p) {
+            // Use payroll period dates or default to current month
+            const start = p.periodStart ? new Date(p.periodStart) : new Date();
+            const end = p.periodEnd ? new Date(p.periodEnd) : new Date();
+            const toIsoLocal = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+            return { start: toIsoLocal(start), end: toIsoLocal(end), startDate: start, endDate: end };
+        }
+
+        // Accepts an optional callback to run after DOM is updated
+        function openPreview(p, afterRender) {
+            CURRENT = p;
+            const emp = p.employee || {};
+            const matchEmp = EMPLOYEES.find(e => String(e.id) === String(emp.id)) || {};
+            const name = `${emp.firstName || matchEmp.firstName || ''} ${emp.lastName || matchEmp.lastName || ''}`.trim() || emp.id || '';
+            const { start, end, startDate, endDate } = getPayrollPeriod(p);
+
+            document.getElementById('previewPeriod').textContent = `Period: ${startDate.toLocaleString(undefined, { month: 'long', year: 'numeric' })}`;
+            document.getElementById('previewName').textContent = name || '—';
+            document.getElementById('previewEmpId').textContent = emp.id || '—';
+            document.getElementById('previewDept').textContent = matchEmp.department || '—';
+            document.getElementById('previewPosition').textContent = matchEmp.position || '—';
+            document.getElementById('previewPayPeriod').textContent = `${start} - ${end}`;
+            const payDate = new Date(endDate.getFullYear(), endDate.getMonth(), endDate.getDate() + 1);
+            document.getElementById('previewPayDate').textContent = payDate.toLocaleDateString();
+            document.getElementById('previewWorkingDays').textContent = '—';
+            document.getElementById('previewDaysPresent').textContent = '—';
+
+            // Build earnings and deductions tables
+            const earningsTbody = document.getElementById('earningsTbody');
+            const deductionsTbody = document.getElementById('deductionsTbody');
+            earningsTbody.innerHTML = '';
+            deductionsTbody.innerHTML = '';
+
+            const allowances = (typeof p.allowances === 'string' && p.allowances.trim().startsWith('{')) ? JSON.parse(p.allowances) : p.allowances || {};
+            const deductions = (typeof p.deductions === 'string' && p.deductions.trim().startsWith('{')) ? JSON.parse(p.deductions) : p.deductions || {};
+
+            const pushRow = (tbody, label, amount) => {
+                if ((parseFloat(amount) || 0) === 0) return;
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td>${label}</td><td>${formatCurrency(parseFloat(amount) || 0)}</td>`;
+                tbody.appendChild(tr);
+            };
+
+            // Earnings
+            pushRow(earningsTbody, 'Basic Salary', p.basicSalary);
+            const labels = { hra: 'House Rent Allowance', transport: 'Transport Allowance', medical: 'Medical Allowance', overtime: 'Overtime Pay', bonus: 'Performance Bonus', other: 'Other Allowances' };
+            Object.keys(labels).forEach(k => pushRow(earningsTbody, labels[k], allowances?.[k] || 0));
+            const earningsTotal = (parseFloat(p.basicSalary) || 0) + sumAmounts(allowances);
+            document.getElementById('earningsTotal').innerHTML = `<strong>${formatCurrency(earningsTotal)}</strong>`;
+
+            // Deductions
+            const dlabels = { pf: 'Provident Fund', esi: 'ESI', tax: 'Income Tax (TDS)', profTax: 'Professional Tax', loan: 'Loan Deduction', other: 'Other Deductions' };
+            Object.keys(dlabels).forEach(k => pushRow(deductionsTbody, dlabels[k], deductions?.[k] || 0));
+            const deductionsTotal = sumAmounts(deductions);
+            document.getElementById('deductionsTotal').innerHTML = `<strong>${formatCurrency(deductionsTotal)}</strong>`;
+
+            const net = (p.netSalary != null && !isNaN(p.netSalary)) ? p.netSalary : (earningsTotal - deductionsTotal);
+            document.getElementById('previewNetAmount').textContent = formatCurrency(net);
+            document.getElementById('previewAmountWords').textContent = `Amount: ${formatCurrency(net)}`;
+
+            const preview = document.getElementById('payslipPreview');
+            preview.style.display = 'block';
+            const close = preview.querySelector('.close-preview');
+            close.onclick = () => { preview.style.display = 'none'; };
+
+            // If a callback is provided, run it after DOM updates
+            if (typeof afterRender === 'function') {
+                // Use requestAnimationFrame to ensure DOM is painted
+                requestAnimationFrame(() => afterRender());
+            }
+        }
+
+        function bindHeader() { /* header buttons removed */ }
+
+        function bindPreviewActions() {
+            const btnDownload = document.getElementById('btn-download-pdf');
+            if (btnDownload) btnDownload.addEventListener('click', async () => {
+                const preview = document.getElementById('payslipPreview');
+                preview.style.display = 'block';
+                await new Promise(r => requestAnimationFrame(() => r()));
+                await new Promise(r => setTimeout(r, 100));
+                // Use html2pdf to generate PDF from the preview section only
+                const opt = {
+                    margin:       0.3,
+                    filename:     'payslip.pdf',
+                    image:        { type: 'jpeg', quality: 0.98 },
+                    html2canvas:  { scale: 2 },
+                    jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' }
+                };
+                html2pdf().set(opt).from(preview).save();
+            });
+        }
+
+        async function bootstrap() {
+            await loadEmployees();
+            bindHeader();
+            bindPreviewActions();
+            // Hide preview after printing completes
+            window.addEventListener('afterprint', () => {
+                const preview = document.getElementById('payslipPreview');
+                if (preview) preview.style.display = 'none';
+            });
+            // Load all payrolls and render
+            await loadAllPayrolls();
+            renderPayslipList();
+        }
+
+        document.addEventListener('DOMContentLoaded', bootstrap);
+    </script>
+</body>
+</html>

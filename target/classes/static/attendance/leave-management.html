@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave Management - Employee Management System</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- toolbar iframe -->
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-users"></i>
+                    <h1>EMS Pro</h1>
+                </div>
+                <nav class="navbar">
+                    <ul class="nav-menu">
+                        <li class="nav-item "><a href="../dashboard/employee_dashboard.html"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+                        <li class="nav-item"><a href="../employee/employee-profile.html"><i class="fas fa-user"></i><span>My Profile</span></a></li>
+                        <li class="nav-item"><a href="../employee/employee-reminders.html"><i class="fas fa-bell"></i><span>My Reminders</span></a></li>
+                        <li class="nav-item active"><a href="../attendance/leave-management.html"><i class="fas fa-calendar-alt"></i><span>My Leave</span></a></li>
+                        <li class="nav-item"><a href="../performance/performance.html"><i class="fas fa-chart-line"></i><span>My Performance</span></a></li>
+                    </ul>
+                </nav>
+                <div class="user-info">
+                    <a class="logout-btn" href="../index.html" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
+                </div>
+            </div>
+        </header>
+
+
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="module active">
+                <div class="module-header">
+                    <h2><i class="fas fa-calendar-alt"></i> Leave Management</h2>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button id="openLeaveModalBtn" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Add Leave Request
+                        </button>
+                    </div>
+                </div>
+
+                <div class="leave-requests-list" id="leaveRequestsList">
+                    <p>Loading...</p>
+                </div>
+            </div>
+        </main>
+        <!-- Add Leave Modal -->
+        <div id="leaveModal" class="modal" style="display:none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Create Leave Request</h3>
+                    <span id="closeLeaveModal" class="close">&times;</span>
+                </div>
+                <div class="employee-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="leaveTypeInput">Leave Type</label>
+                            <input id="leaveTypeInput" class="form-control" list="leaveTypeList" placeholder="Start typing (e.g., Annual, Sick)" />
+                            <datalist id="leaveTypeList"></datalist>
+                        </div>
+                        <div class="form-group">
+                            <label for="startDate">Start Date</label>
+                            <input type="date" id="startDate" class="form-control" />
+                        </div>
+                        <div class="form-group">
+                            <label for="endDate">End Date</label>
+                            <input type="date" id="endDate" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group" style="flex:1;">
+                            <label for="reasonInput">Reason</label>
+                            <textarea id="reasonInput" class="form-control" rows="2" placeholder="Reason for leave (optional)"></textarea>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button id="submitLeaveBtn" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Submit</button>
+                        <button id="cancelLeaveBtn" class="btn btn-secondary">Cancel</button>
+                    </div>
+                    <div id="leaveFormMsg" class="message" style="display:none;"></div>
+                </div>
+            </div>
+        </div>
+        <script>
+        function cardHtml(item) {
+            const start = item.startDate ? new Date(item.startDate).toDateString() : '-';
+            const end = item.endDate ? new Date(item.endDate).toDateString() : '-';
+            const days = (item.startDate && item.endDate) ? Math.max(1, Math.ceil((new Date(item.endDate) - new Date(item.startDate)) / (1000*60*60*24))+1) : '';
+            const statusCls = item.status ? item.status.toLowerCase() : '';
+            return `
+            <div class="leave-request-card ${statusCls}">
+                <div class="request-header">
+                    <div class="employee-info">
+                        <img src="https://via.placeholder.com/50" alt="Avatar">
+                        <div>
+                            <h4>${item.leaveRequestId ? ('Leave #' + item.leaveRequestId) : 'My Leave'}</h4>
+                            <span>${item.leaveType || '-'}</span>
+                        </div>
+                    </div>
+                    <div class="request-status">
+                        <span class="status ${statusCls}">${item.status || ''}</span>
+                    </div>
+                </div>
+                <div class="request-details">
+                    <div class="detail-row">
+                        <div class="detail-item">
+                            <label>Leave Type</label>
+                            <span>${item.leaveType || '-'}</span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Duration</label>
+                            <span>${days ? days + ' days' : '-'}</span>
+                        </div>
+                        <div class="detail-item">
+                            <label>From Date</label>
+                            <span>${start}</span>
+                        </div>
+                        <div class="detail-item">
+                            <label>To Date</label>
+                            <span>${end}</span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Reason</label>
+                            <span>${item.reason || '-'}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        function renderList(containerId, items, emptyText) {
+            const el = document.getElementById(containerId);
+            if (!items || items.length === 0) { el.innerHTML = `<p>${emptyText}</p>`; return; }
+            el.innerHTML = items.map(cardHtml).join('');
+        }
+
+        function fetchAllLeaves() {
+            fetch('/api/leave-requests/me')
+              .then(r => r.ok ? r.json() : [])
+              .then(data => renderList('leaveRequestsList', data, 'No leave requests found'))
+              .catch(() => renderList('leaveRequestsList', [], 'Error loading leaves'));
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            fetchAllLeaves();
+            // Modal wiring
+            const modal = document.getElementById('leaveModal');
+            const openBtn = document.getElementById('openLeaveModalBtn');
+            const closeBtn = document.getElementById('closeLeaveModal');
+            const cancelBtn = document.getElementById('cancelLeaveBtn');
+            const submitBtn = document.getElementById('submitLeaveBtn');
+            const msg = document.getElementById('leaveFormMsg');
+            const leaveTypeInput = document.getElementById('leaveTypeInput');
+            const leaveTypeList = document.getElementById('leaveTypeList');
+            const startInput = document.getElementById('startDate');
+            const endInput = document.getElementById('endDate');
+            const reasonInput = document.getElementById('reasonInput');
+            let cachedLeaveTypes = [];
+
+            function showModal() { modal.style.display = 'block'; msg.style.display='none'; }
+            function hideModal() { modal.style.display = 'none'; }
+
+            openBtn.addEventListener('click', () => {
+                // populate types
+                fetch('/api/leave-types')
+                    .then(r => r.json())
+                    .then(types => {
+                        cachedLeaveTypes = Array.isArray(types) ? types : [];
+                        leaveTypeList.innerHTML = cachedLeaveTypes
+                            .map(t => `<option value="${t.name || t.leaveTypeName || t.leave_type_name}"></option>`)
+                            .join('');
+                    }).catch(() => {
+                        cachedLeaveTypes = [];
+                        leaveTypeList.innerHTML = '';
+                    });
+                const today = new Date().toISOString().slice(0,10);
+                startInput.value = today;
+                endInput.value = today;
+                reasonInput.value = '';
+                showModal();
+            });
+            closeBtn.addEventListener('click', hideModal);
+            cancelBtn.addEventListener('click', (e) => { e.preventDefault(); hideModal(); });
+
+            submitBtn.addEventListener('click', () => {
+                msg.className = 'message';
+                msg.style.display = 'none';
+                const typeText = (leaveTypeInput.value || '').trim();
+                const startDate = startInput.value;
+                const endDate = endInput.value;
+                const reason = (reasonInput.value || '').trim();
+                if (!typeText || !startDate || !endDate) {
+                    msg.textContent = 'Please enter leave type and dates.';
+                    msg.classList.add('warning');
+                    msg.style.display = 'flex';
+                    return;
+                }
+                // Map typed name to id; allow numeric id fallback
+                let leaveTypeId = undefined;
+                const numeric = Number(typeText);
+                if (!Number.isNaN(numeric) && Number.isInteger(numeric)) {
+                    leaveTypeId = numeric;
+                } else {
+                    const mt = cachedLeaveTypes.find(t => (t.name || t.leaveTypeName || t.leave_type_name) && (t.name || t.leaveTypeName || t.leave_type_name).toLowerCase() === typeText.toLowerCase());
+                    if (mt) leaveTypeId = mt.id || mt.leaveTypeId || mt.leave_type_id;
+                }
+                // If still unknown, we'll send the typed name to backend to resolve or create
+                let body = { startDate, endDate, reason };
+                if (leaveTypeId) body.leaveTypeId = leaveTypeId; else body.leaveTypeName = typeText;
+                // Basic date validation
+                if (new Date(endDate) < new Date(startDate)) {
+                    msg.textContent = 'End date cannot be before start date.';
+                    msg.classList.add('warning');
+                    msg.style.display = 'flex';
+                    return;
+                }
+                fetch('/api/leave-requests/me', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                }).then(async r => {
+                    if (!r.ok) {
+                        let txt = await r.text().catch(() => '');
+                        throw new Error(txt || ('Request failed: ' + r.status));
+                    }
+                    return r.json();
+                }).then(() => {
+                    msg.textContent = 'Leave request submitted!';
+                    msg.classList.add('success');
+                    msg.style.display = 'flex';
+                    // refresh list
+                    fetchAllLeaves();
+                    setTimeout(hideModal, 600);
+                }).catch((e) => {
+                    msg.textContent = 'Failed to submit leave' + (e && e.message ? ': ' + e.message : '.');
+                    msg.classList.add('error');
+                    msg.style.display = 'flex';
+                });
+            });
+        });
+        </script>
+    </div>
+</body>
+</html>

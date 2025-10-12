@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Reminders - Employee Management System</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- toolbar iframe -->
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-users"></i>
+                    <h1>EMS Pro</h1>
+                </div>
+                <nav class="navbar">
+                    <ul class="nav-menu">
+                        <li class="nav-item "><a href="../dashboard/employee_dashboard.html"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+                        <li class="nav-item"><a href="../employee/employee-profile.html"><i class="fas fa-user"></i><span>My Profile</span></a></li>
+                        <li class="nav-item active"><a href="../employee/employee-reminders.html"><i class="fas fa-bell"></i><span>My Reminders</span></a></li>
+                        <li class="nav-item"><a href="../attendance/leave-management.html"><i class="fas fa-calendar-alt"></i><span>My Leave</span></a></li>
+                        <li class="nav-item"><a href="../performance/performance.html"><i class="fas fa-chart-line"></i><span>My Performance</span></a></li>
+                    </ul>
+                </nav>
+
+                <div class="user-info">
+                    <a class="logout-btn" href="/logout" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
+                </div>
+            </div>
+        </header>
+
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="module active">
+                <div class="module-header">
+                    <h2><i class="fas fa-bell"></i> My Reminders</h2>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h3 style="margin: 0; font-size: 1.2rem; font-weight: 600;">My Reminders</h3>
+                    <button id="showReminderFormBtn" class="btn btn-primary" style="margin-left: auto;">+ Add Reminder</button>
+                </div>
+                <!-- Modal Popup for Add Reminder -->
+                <div id="reminderModal" class="modal" style="display:none;">
+                  <div class="modal-content" style="max-width: 420px;">
+                    <div class="modal-header">
+                      <h3>Add Reminder</h3>
+                      <span class="close" id="closeReminderModal">&times;</span>
+                    </div>
+                    <form id="reminderForm" class="reminder-form">
+                        <div class="form-group">
+                            <label for="reminderTitle">Title</label>
+                            <input type="text" id="reminderTitle" name="title" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="reminderDescription">Description</label>
+                            <textarea id="reminderDescription" name="description" rows="2"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="reminderDueDate">Due Date</label>
+                            <input type="date" id="reminderDueDate" name="dueDate" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="reminderType">Type</label>
+                            <select id="reminderType" name="type">
+                                <option value="general">General</option>
+                                <option value="leave">Leave</option>
+                                <option value="review">Review</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="reminderSeverity">Severity</label>
+                            <select id="reminderSeverity" name="severity">
+                                <option value="info">Info</option>
+                                <option value="warning">Warning</option>
+                                <option value="danger">Critical</option>
+                            </select>
+                        </div>
+                        <div class="form-actions" style="display: flex; gap: 1rem;">
+                            <button type="submit" class="btn btn-success">Save</button>
+                            <button type="button" id="cancelReminderBtn" class="btn btn-outline">Cancel</button>
+                        </div>
+                    </form>
+                  </div>
+                </div>
+                <div class="reminders-list" id="remindersList"></div>
+                <div id="remindersEmpty" class="message info" style="display:none;">No reminders found.</div>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>
+<script>
+async function loadReminders() {
+    const list = document.getElementById('remindersList');
+    const empty = document.getElementById('remindersEmpty');
+    list.innerHTML = '';
+    empty.style.display = 'none';
+    try {
+        const resp = await fetch('/api/reminders/me');
+        if (!resp.ok) throw new Error('Failed to load reminders');
+        const items = await resp.json();
+        if (!items || items.length === 0) {
+            empty.style.display = 'block';
+            return;
+        }
+        items.forEach(item => {
+            const card = document.createElement('div');
+            card.className = `reminder-card ${item.severity||'info'}`;
+            const icon = item.type === 'leave' ? 'fas fa-suitcase' : (item.type === 'review' ? 'fas fa-user-clock' : 'fas fa-bell');
+            const due = item.dueDate ? new Date(item.dueDate).toLocaleDateString() : '-';
+            card.innerHTML = `
+                <div class="reminder-icon">
+                    <i class="${icon}"></i>
+                </div>
+                <div class="reminder-info">
+                    <h4>${item.title || 'Reminder'}</h4>
+                    <p>${item.description || ''}</p>
+                    <span class="reminder-date">Due: ${due}</span>
+                </div>
+            `;
+            list.appendChild(card);
+        });
+    } catch (e) {
+        empty.style.display = 'block';
+        empty.textContent = 'Unable to load reminders.';
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    loadReminders();
+    const showBtn = document.getElementById('showReminderFormBtn');
+    const modal = document.getElementById('reminderModal');
+    const form = document.getElementById('reminderForm');
+    const cancelBtn = document.getElementById('cancelReminderBtn');
+    const closeBtn = document.getElementById('closeReminderModal');
+
+    function openModal() {
+        modal.style.display = 'block';
+        document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+        modal.style.display = 'none';
+        document.body.style.overflow = '';
+    }
+    if (showBtn) showBtn.onclick = openModal;
+    if (closeBtn) closeBtn.onclick = closeModal;
+    if (cancelBtn) cancelBtn.onclick = closeModal;
+    // Close modal on outside click
+    window.onclick = function(event) {
+        if (event.target === modal) closeModal();
+    };
+    if (form) form.onsubmit = async (e) => {
+        e.preventDefault();
+        const data = {
+            title: form.reminderTitle.value,
+            description: form.reminderDescription.value,
+            dueDate: form.reminderDueDate.value,
+            type: form.reminderType.value,
+            severity: form.reminderSeverity.value
+        };
+        const resp = await fetch('/api/reminders/me', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+        if (resp.ok) {
+            form.reset();
+            closeModal();
+            loadReminders();
+        } else {
+            alert('Failed to save reminder.');
+        }
+    };
+});
+</script>

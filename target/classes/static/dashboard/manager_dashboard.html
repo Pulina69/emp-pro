@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manager Dashboard - Employee Management System</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- toolbar iframe -->
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-users"></i>
+                    <h1>EMS Pro</h1>
+                </div>
+                <nav class="navbar">
+                    <ul class="nav-menu">
+                        <li class="nav-item active"><a href="../dashboard/manager_dashboard.html"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+                        <li class="nav-item"><a href="../performance/kpi-tracking.html"><i class="fas fa-users"></i><span>KPI Tracking</span></a></li>
+                        <li class="nav-item"><a href="../performance/performance-reviews.html"><i class="fas fa-clock"></i><span>Performance Reviews</span></a></li>
+                        <li class="nav-item"><a href="../recruitment/application-tracking.html"><i class="fas fa-chart-line"></i><span>Application Tracking</span></a></li>
+                        <li class="nav-item"><a href="../recruitment/interview-scheduling.html"><i class="fas fa-users"></i><span>Interview Scheduling</span></a></li>
+                        <li class="nav-item"><a href="../recruitment/onboarding-checklist.html"><i class="fas fa-users"></i><span>Onboarding Checklist</span></a></li>
+                        <li class="nav-item"><a href="../recruitment/job-posting.html"><i class="fas fa-users"></i><span>Job Posting</span></a></li>
+                    </ul>
+                </nav>
+                <div class="user-info">
+                    <a class="logout-btn" href="/logout" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="module active">
+                <div class="module-header">
+                    <h2><i class="fas fa-tachometer-alt"></i> Manager Dashboard</h2>
+                    <p>Overview of your team's activities</p>
+                </div>
+                <div class="tab-nav">
+                    <button class="tab-btn" id="tab-dashboard">Dashboard</button>
+                    <button class="tab-btn" id="tab-leaves">Leave Requests</button>
+                </div>
+                <div id="dashboardTab">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-user-clock"></i></div>
+                            <div class="stat-info"><h3>Present Today</h3><p class="stat-number" id="presentToday">—</p></div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-user-times"></i></div>
+                            <div class="stat-info"><h3>Absent</h3><p class="stat-number" id="absentToday">—</p></div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-plane-departure"></i></div>
+                            <div class="stat-info"><h3>Leave</h3><p class="stat-number" id="leaveToday">—</p></div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                            <div class="stat-info"><h3>Late</h3><p class="stat-number" id="lateToday">—</p></div>
+                        </div>
+                    </div>
+                    <div class="dashboard-widgets">
+                        <div class="widget">
+                            <h3>Team Attendance</h3>
+                            <ul class="activity-list" id="teamAttendanceList"></ul>
+                        </div>
+                        <div class="widget">
+                            <h3>Upcoming Performance Reviews</h3>
+                            <ul class="reminder-list" id="upcomingReviewsList"></ul>
+                        </div>
+                    </div>
+                </div>
+                <div id="leavesTab" class="leaves-tab" style="display:none;">
+                    <div class="widget">
+                        <h3>All Leave Requests</h3>
+                        <div class="overflow-x-auto">
+                        <table class="modern-table min-w-700">
+                            <thead>
+                                <tr>
+                                    <th>Employee</th>
+                                    <th>Type</th>
+                                    <th>From</th>
+                                    <th>To</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="leaveRequestsTbody">
+                                <tr><td colspan="6" class="table-loading">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>
+    (async function(){
+        // Helper
+        const $ = (id) => document.getElementById(id);
+        const todayStr = new Date().toISOString().slice(0,10);
+
+        // Welcome label from session
+        try {
+            const sres = await fetch('/api/session/me');
+            if (sres.ok) {
+                const s = await sres.json();
+                const u = s?.session?.username || s?.cookies?.username;
+                const r = s?.session?.role;
+                // welcome message removed
+            }
+        } catch (_) {}
+
+        // Load KPIs
+        try {
+            // Present, Absent, Leave, Late today
+            const attRes = await fetch(`/api/attendance/day?date=${todayStr}`);
+            if (attRes.ok) {
+                const list = await attRes.json();
+                const present = (list || []).filter(a => (a.status||'').toLowerCase()==='present').length;
+                const absent = (list || []).filter(a => (a.status||'').toLowerCase()==='absent').length;
+                const leave = (list || []).filter(a => (a.status||'').toLowerCase()==='leave').length;
+                const late = (list || []).filter(a => (a.status||'').toLowerCase()==='late').length;
+                $('presentToday').textContent = present;
+                $('absentToday').textContent = absent;
+                $('leaveToday').textContent = leave;
+                $('lateToday').textContent = late;
+            }
+
+            // (Pending leaves and reviews removed)
+        } catch (e) { console.warn('Manager KPIs load failed', e); }
+
+        // Team attendance list (show non-present employees today)
+        try {
+            const res = await fetch(`/api/attendance/day/with-absent?date=${todayStr}`);
+            if (res.ok) {
+                const list = await res.json();
+                const items = (list||[])
+                    .filter(a => (a.status||'').toLowerCase() !== 'present')
+                    .slice(0, 8)
+                    .map(a => {
+                        const emp = a.employee || {};
+                        const name = [emp.firstName, emp.lastName].filter(Boolean).join(' ') || emp.id || 'Employee';
+                        const status = (a.status || 'Unknown');
+                        const icon = status.toLowerCase()==='absent' ? 'fa-user-times text-danger' : 'fa-sign-out-alt text-warning';
+                        return `<li><i class="fas ${icon}"></i> ${name} is ${status}.</li>`;
+                    }).join('');
+                $('teamAttendanceList').innerHTML = items || '<li>No absences today.</li>';
+            }
+        } catch (e) { console.warn('Attendance list failed', e); }
+
+        // Upcoming performance reviews (next 30 days)
+        try {
+            const res = await fetch('/api/performance-reviews');
+            if (res.ok) {
+                const list = await res.json();
+                const now = new Date();
+                const in30 = new Date(Date.now() + 30*24*3600*1000);
+                const upcoming = (list||[])
+                    .filter(r => r.reviewDate)
+                    .filter(r => {
+                        const d = new Date(r.reviewDate);
+                        return d >= now && d <= in30;
+                    })
+                    .sort((a,b)=> new Date(a.reviewDate) - new Date(b.reviewDate))
+                    .slice(0,8)
+                    .map(r => {
+                        const emp = r.employee || {};
+                        const name = [emp.firstName, emp.lastName].filter(Boolean).join(' ') || emp.id || 'Employee';
+                        const d = new Date(r.reviewDate).toLocaleDateString();
+                        return `<li><i class="fas fa-user-tie"></i> ${name} - Performance Review - ${d}</li>`;
+                    }).join('');
+                $('upcomingReviewsList').innerHTML = upcoming || '<li>No reviews in the next 30 days.</li>';
+            }
+        } catch (e) { console.warn('Upcoming reviews failed', e); }
+        // Tab switching
+        const dashboardTab = document.getElementById('dashboardTab');
+        const leavesTab = document.getElementById('leavesTab');
+        document.getElementById('tab-dashboard').onclick = function() {
+            dashboardTab.style.display = '';
+            leavesTab.style.display = 'none';
+            this.style.background = '#2563eb';
+            this.style.color = '#fff';
+            document.getElementById('tab-leaves').style.background = '#e5e7eb';
+            document.getElementById('tab-leaves').style.color = '#222';
+        };
+        document.getElementById('tab-leaves').onclick = function() {
+            dashboardTab.style.display = 'none';
+            leavesTab.style.display = '';
+            this.style.background = '#2563eb';
+            this.style.color = '#fff';
+            document.getElementById('tab-dashboard').style.background = '#e5e7eb';
+            document.getElementById('tab-dashboard').style.color = '#222';
+            loadLeaveRequests();
+        };
+
+        // Load leave requests and render table
+        async function loadLeaveRequests() {
+            const tbody = document.getElementById('leaveRequestsTbody');
+            tbody.innerHTML = '<tr><td colspan="6" class="table-loading">Loading...</td></tr>';
+            try {
+                const res = await fetch('/api/leave-requests');
+                if (!res.ok) throw new Error('Failed to fetch');
+                const list = await res.json();
+                if (!Array.isArray(list) || !list.length) {
+                    tbody.innerHTML = '<tr><td colspan="6" class="table-empty">No leave requests found.</td></tr>';
+                    return;
+                }
+                tbody.innerHTML = '';
+                list.forEach(l => {
+                    const emp = l.employee || {};
+                    const name = [emp.firstName, emp.lastName].filter(Boolean).join(' ') || emp.id || 'Employee';
+                    const type = l.type || '-';
+                    const from = l.fromDate ? new Date(l.fromDate).toLocaleDateString() : '-';
+                    const to = l.toDate ? new Date(l.toDate).toLocaleDateString() : '-';
+                    const status = (l.status || '').toLowerCase();
+                    let actionCell = '';
+                    if (status === 'pending') {
+                        actionCell = `<select class="leave-action" data-id="${l.id}">
+                            <option value="">Select</option>
+                            <option value="approved">Approve</option>
+                            <option value="rejected">Reject</option>
+                        </select>
+                        <button class="update-leave-btn ml-8" data-id="${l.id}">Update</button>`;
+                    } else {
+                        actionCell = `<span class="table-status">${l.status}</span>`;
+                    }
+                    tbody.innerHTML += `<tr>
+                        <td>${name}</td>
+                        <td>${type}</td>
+                        <td>${from}</td>
+                        <td>${to}</td>
+                        <td>${l.status}</td>
+                        <td>${actionCell}</td>
+                    </tr>`;
+                });
+                // Add event listeners for update buttons
+                Array.from(document.getElementsByClassName('update-leave-btn')).forEach(btn => {
+                    btn.onclick = async function() {
+                        const id = this.getAttribute('data-id');
+                        const select = document.querySelector(`select.leave-action[data-id='${id}']`);
+                        const value = select.value;
+                        if (!value) { alert('Please select an action.'); return; }
+                        this.disabled = true;
+                        try {
+                            const resp = await fetch(`/api/leave-requests/${id}/status`, {
+                                method: 'PUT',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ status: value })
+                            });
+                            if (!resp.ok) throw new Error('Update failed');
+                            loadLeaveRequests();
+                        } catch (e) {
+                            alert('Failed to update leave status.');
+                        } finally {
+                            this.disabled = false;
+                        }
+                    };
+                });
+            } catch (e) {
+                tbody.innerHTML = '<tr><td colspan="6" class="table-error">' +
+                    '<i class="fas fa-exclamation-triangle mr-8"></i>Failed to load leave requests.</td></tr>';
+            }
+        }
+    })();
+    </script>
+</body>
+</html>

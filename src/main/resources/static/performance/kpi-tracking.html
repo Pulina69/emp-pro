@@ -47,15 +47,10 @@
                 </div>
 
                 <div class="kpi-filters">
-                    <div class="filter-row">
-                        <select id="employeeFilter"><option value="">My KPIs</option></select>
-                        <select id="periodFilter"><option value="">All Periods</option></select>
-                        <button id="applyFilters" class="btn btn-outline">Apply Filters</button>
-                    </div>
-                    <div id="kpiError" class="text-muted" style="color:#b00; margin-top:.25rem;"></div>
+                    <div id="kpiError" class="kpi-error text-muted"></div>
                 </div>
 
-                <div id="kpiContainer" class="kpi-dashboard"></div>
+                <div class="kpi-cards-grid" id="kpiContainer"></div>
 
                 <!-- Add KPI Modal -->
                 <div id="addKpiModal" class="kpi-modal display-none">
@@ -86,17 +81,13 @@
                                 <button type="button" id="btn-cancel-kpi" class="btn btn-outline">Cancel</button>
                                 <button type="submit" class="btn btn-primary">Save KPI</button>
                             </div>
-                            <p id="kpiMsg" class="text-muted" style="margin-top:.5rem;"></p>
+                            <p id="kpiMsg" class="kpi-msg text-muted"></p>
                         </form>
                     </div>
                 </div>
 
-                <div class="team-performance-summary">
-                    <h3>My KPIs</h3>
-                    <ul id="myKpiList" class="reminder-list"></ul>
-                </div>
 
-                <div class="goal-tracking" style="display:none;"></div>
+                <div class="goal-tracking d-none"></div>
             </div>
         </main>
     </div>
@@ -122,59 +113,26 @@
             if (me?.id) currentEmployeeId = me.id;
         } catch {}
 
-        // Populate employee filter and modal employee select
+        // Populate modal employee select only
         try {
             const res = await fetch('/api/employees');
             if (res.ok) {
                 const emps = await res.json();
-                const sel = $('employeeFilter');
-                sel.innerHTML = '<option value="">My KPIs</option>' +
-                    (emps||[]).map(e=>`<option value="${e.id}">${[e.firstName,e.lastName].filter(Boolean).join(' ') || e.id}</option>`).join('');
-                // Default to current employee if available
-                if (currentEmployeeId) sel.value = currentEmployeeId;
                 const sel2 = $('kpiEmployeeId');
                 if (sel2) {
                     sel2.innerHTML = (emps||[]).map(e=>`<option value="${e.id}">${[e.firstName,e.lastName].filter(Boolean).join(' ') || e.id}</option>`).join('');
-                    // default to selected filter or current user
-                    const chosen = $('employeeFilter')?.value || currentEmployeeId;
-                    if (chosen) sel2.value = chosen;
+                    if (currentEmployeeId) sel2.value = currentEmployeeId;
                 }
             }
         } catch {}
 
-        // Load KPIs
+        // Load all KPIs (no filtering)
         async function loadKpis(){
-            const empId = $('employeeFilter').value;
             let data = [];
-            if (!empId) {
-                try {
-                    data = await fetch('/api/kpis/me').then(r=>r.ok?r.json():[]);
-                } catch { data = []; }
-                // Fallback: if empty and we know current employee, filter all by that id
-                if ((!data || data.length===0) && currentEmployeeId) {
-                    try {
-                        const all = await fetch('/api/kpis').then(r=>r.ok?r.json():[]);
-                        data = (all||[]).filter(k=>k.employee && k.employee.id===currentEmployeeId);
-                    } catch { data = []; }
-                }
-            } else {
-                // fetch all and filter client-side by employee.id (no dedicated endpoint yet)
+            try {
                 data = await fetch('/api/kpis').then(r=>r.ok?r.json():[]);
-                data = (data||[]).filter(k=>k.employee && k.employee.id===empId);
-            }
-            // Populate period filter from data
-            const periodSel = $('periodFilter');
-            if (periodSel) {
-                const prev = periodSel.value;
-                const periods = Array.from(new Set((data||[]).map(k=>k.reviewPeriod).filter(Boolean))).sort();
-                periodSel.innerHTML = '<option value="">All Periods</option>' + periods.map(p=>`<option value="${p}">${p}</option>`).join('');
-                if (prev && periods.includes(prev)) periodSel.value = prev;
-            }
-            // Apply period filter if selected
-            const pf = $('periodFilter')?.value;
-            if (pf) data = (data||[]).filter(k=> (k.reviewPeriod||'') === pf);
+            } catch { data = []; }
             renderKpis(data);
-            renderMyList(data);
         }
 
         function pct(actual, target){
@@ -221,7 +179,7 @@
                         </div>
                         <div class="kpi-progress">
                             <div class="progress-bar">
-                                <div class="progress-fill ${cls}" style="width: ${width}%"></div>
+                                <div class="progress-fill ${cls}" style="--progress-width:${width}%;"></div>
                             </div>
                             <span class="progress-text">${it.actual||'-'} (Target: ${it.target||'-'})</span>
                         </div>
@@ -248,18 +206,8 @@
             cont.innerHTML = cards || '<div class="empty-state">No KPIs found.</div>';
         }
 
-        function renderMyList(kpis){
-            const ul = $('myKpiList');
-            if (!ul) return;
-            ul.innerHTML = (kpis||[]).map(k=>{
-                const name = k?.employee ? [k.employee.firstName,k.employee.lastName].filter(Boolean).join(' ') || k.employee.id : 'Employee';
-                return `<li><i class="fas fa-bullseye"></i> ${name}: ${k.name||'KPI'} — Actual ${k.actual||'-'} vs Target ${k.target||'-'} (${k.reviewPeriod||'-'})</li>`;
-            }).join('') || '<li>No KPI records.</li>';
-        }
 
-    $('applyFilters').addEventListener('click', loadKpis);
-    $('employeeFilter').addEventListener('change', loadKpis);
-    $('periodFilter').addEventListener('change', loadKpis);
+    // (filtering removed)
         await loadKpis();
 
         // Add KPI modal wiring
@@ -284,7 +232,7 @@
 
         form?.addEventListener('submit', async (e)=>{
             e.preventDefault();
-            if (msg) msg.textContent = 'Saving...';
+            if (msg) msg.textContent = '';
             const payload = {
                 employee: { id: $('kpiEmployeeId').value.trim() },
                 name: $('kpiName').value.trim(),
@@ -294,6 +242,17 @@
             };
             if (!payload.employee.id || !payload.name || !payload.target || !payload.actual || !payload.reviewPeriod){
                 if (msg) msg.textContent = 'All fields are required.'; return;
+            }
+            // Validation: numbers only and actual <= target
+            const targetNum = parseFloat(payload.target);
+            const actualNum = parseFloat(payload.actual);
+            if (isNaN(targetNum) || isNaN(actualNum)) {
+                msg.textContent = 'Target and Actual must be numbers.';
+                return;
+            }
+            if (actualNum > targetNum) {
+                msg.textContent = 'Actual must be less than or equal to Target.';
+                return;
             }
             try {
                 const res = await fetch('/api/kpis', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });

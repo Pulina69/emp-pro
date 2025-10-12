@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management - Employee Management System</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- toolbar uses iframe, no JS needed here -->
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-users"></i>
+                    <h1>EMS Pro</h1>
+                </div>
+                <nav class="navbar">
+                    <ul class="nav-menu">
+                        <li class="nav-item "><a href="../dashboard/hr_dashboard.html"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+                        <li class="nav-item active"><a href="../employee/employee.html"><i class="fas fa-users"></i><span>Employees</span></a></li>
+                        <li class="nav-item"><a href="../attendance/attendance.html"><i class="fas fa-clock"></i><span>Attendance</span></a></li>
+                        <li class="nav-item"><a href="../recruitment/recruitment.html"><i class="fas fa-user-plus"></i><span>Recruitment</span></a></li>
+                        <li class="nav-item"><a href="../attendance/daily-attendance.html"><i class="fas fa-calendar-alt"></i><span>Daily Attendance</span></a></li>
+                    </ul>
+                </nav>
+                <div class="user-info">
+                    <a class="logout-btn" href="../index.html" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
+                </div>
+            </div>
+        </header>
+
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Employee Management Module -->
+            <div class="module active">
+                <div class="module-header">
+                    <h2><i class="fas fa-users"></i> Employee Management</h2>
+                    <a href="add-employee.html" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Add Employee
+                    </a>
+                </div>
+
+                <div class="search-section">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search by name .." id="employeeSearch">
+                    </div>
+                    <div class="filter-buttons">
+                        <button class="btn btn-outline" id="filterAll">All</button>
+                        <button class="btn btn-outline" id="filterActive">Active</button>
+                        <button class="btn btn-outline" id="filterInactive">Inactive</button>
+                    </div>
+                </div>
+
+                <div class="employee-grid" id="employeeGrid">
+                    <div>Loading...</div>
+                </div>
+
+<script>
+// Fetch and render employees from backend, enable search and filter
+let allEmployees = [];
+let currentStatus = 'all'; // all, active, inactive
+const grid = document.getElementById('employeeGrid');
+const searchInput = document.getElementById('employeeSearch');
+const filterAllBtn = document.getElementById('filterAll');
+const filterActiveBtn = document.getElementById('filterActive');
+const filterInactiveBtn = document.getElementById('filterInactive');
+
+function renderEmployees(employees) {
+    if (!Array.isArray(employees) || employees.length === 0) {
+        grid.innerHTML = '<div>No employees found.</div>';
+        return;
+    }
+    grid.innerHTML = employees.map(emp => `
+        <div class="employee-card">
+            <div class="employee-avatar">
+                <i class="fas fa-user-circle"></i>
+            </div>
+            <div class="employee-info">
+                <h3>${emp.firstName || ''} ${emp.lastName || ''}</h3>
+                <p>${emp.email || ''}</p>
+                <p>ID: ${emp.id || ''}</p>
+                <p>Dept: ${emp.department ? emp.department.departmentName : ''}</p>
+                <p>Status: ${emp.status ? emp.status : ''}</p>
+            </div>
+            <div class="employee-actions">
+                <button class="btn btn-danger delete-warning" onclick="deleteEmployee('${emp.id}', '${emp.firstName || ''} ${emp.lastName || ''}')">
+                    <i class="fas fa-trash"></i> Delete
+                </button>
+            </div>
+        </div>
+    `).join('');
+}
+
+async function loadEmployees() {
+    try {
+        const res = await fetch('/api/employees');
+        if (!res.ok) throw new Error('Failed to load employees');
+        allEmployees = await res.json();
+        filterAndRender();
+    } catch (e) {
+        grid.innerHTML = '<div style="color:red">Error loading employees</div>';
+        console.error(e);
+    }
+}
+
+function filterAndRender() {
+    const query = searchInput.value.trim().toLowerCase();
+    let filtered = allEmployees;
+    if (currentStatus === 'active') {
+        filtered = filtered.filter(emp => (emp.status || '').toLowerCase() === 'active');
+    } else if (currentStatus === 'inactive') {
+        filtered = filtered.filter(emp => (emp.status || '').toLowerCase() === 'inactive');
+    }
+    if (query) {
+        filtered = filtered.filter(emp => {
+            const name = `${emp.firstName || ''} ${emp.lastName || ''}`.toLowerCase();
+            const id = (emp.id || '').toString().toLowerCase();
+            return name.includes(query) || id.includes(query);
+        });
+    }
+    renderEmployees(filtered);
+}
+
+searchInput.addEventListener('input', filterAndRender);
+filterAllBtn.addEventListener('click', function() {
+    currentStatus = 'all';
+    filterAndRender();
+});
+filterActiveBtn.addEventListener('click', function() {
+    currentStatus = 'active';
+    filterAndRender();
+});
+filterInactiveBtn.addEventListener('click', function() {
+    currentStatus = 'inactive';
+    filterAndRender();
+});
+
+// Delete employee function - delete from employee table only
+async function deleteEmployee(employeeId, employeeName) {
+    if (!confirm(`Are you sure you want to permanently delete ${employeeName} and all associated data? This cannot be undone.`)) {
+        return;
+    }
+    try {
+        // Use simple delete to avoid transaction rollback issues
+        const response = await fetch(`/api/employees/${employeeId}/simple`, {
+            method: 'DELETE',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        });
+        
+        if (!response.ok) {
+            const errorText = await response.text();
+            throw new Error(`Delete failed: ${errorText}`);
+        }
+        
+        // Reload employee list to reflect database changes
+        await loadEmployees();
+        
+        alert(`Employee ${employeeName} (${employeeId}) was deleted successfully.`);
+        
+    } catch (error) {
+        console.error('Delete error:', error);
+        alert(`Failed to delete employee: ${error.message}`);
+        
+        // Still reload to check if anything changed
+        await loadEmployees();
+    }
+}
+
+// Initial load
+loadEmployees();
+</script>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Backup & Recovery - Employee Management System</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+        <!-- toolbar iframe -->
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-users"></i>
+                    <h1>EMS Pro</h1>
+                </div>
+                <nav class="navbar">
+                    <ul class="nav-menu">
+                        <li class="nav-item"><a href="../dashboard/it_dashboard.html"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+                        <li class="nav-item"><a href="system.html"><i class="fas fa-cog"></i><span>System</span></a></li>
+                        <li class="nav-item"><a href="user-management.html"><i class="fas fa-users-cog"></i><span>User Management</span></a></li>
+                        <li class="nav-item active"><a href="data-backup.html"><i class="fas fa-database"></i><span>Data Backup</span></a></li>
+                    </ul>
+                </nav>
+
+                <div class="user-info">
+                    <a class="logout-btn" href="../index.html" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="module active">
+                <div class="module-header">
+                    <h2><i class="fas fa-database"></i> Data Backup & Recovery</h2>
+                    <div class="header-actions">
+                        <button class="btn btn-primary" id="backupNowBtn">
+                            <i class="fas fa-save"></i> Backup Now
+                        </button>
+                    </div>
+                </div>
+                <div class="tab-content active" id="backup">
+                    <div class="backup-list-section">
+                        <h3>Available Backups</h3>
+                        <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Backup File</th>
+                                    <th>Type</th>
+                                    <th>Size</th>
+                                    <th>Date</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="backupListBody">
+                                <tr><td colspan="5" style="text-align:center;">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                        </div>
+                    </div>
+<script>
+// Fetch and display backup files
+async function loadBackups() {
+    const tbody = document.getElementById('backupListBody');
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">Loading...</td></tr>';
+    try {
+        const res = await fetch('/api/backup/list');
+        if (!res.ok) throw new Error('Failed to fetch backups');
+        const backups = await res.json();
+        if (!Array.isArray(backups) || backups.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">No backups found</td></tr>';
+            return;
+        }
+        tbody.innerHTML = '';
+        backups.forEach(b => {
+            const tr = document.createElement('tr');
+            const type = b.filename.endsWith('.zip') ? 'CSV' : (b.filename.endsWith('.bak') ? 'Full' : 'Other');
+            const size = b.sizeBytes ? humanFileSize(b.sizeBytes) : '';
+            tr.innerHTML = `
+                <td>${b.filename}</td>
+                <td>${type}</td>
+                <td>${size}</td>
+                <td>${b.date}</td>
+                <td>
+                    <button class="btn btn-success btn-sm" onclick="importBackup('${b.filename}')"><i class="fas fa-upload"></i> Import</button>
+                    <button class="btn btn-primary btn-sm" onclick="downloadBackup('${b.filename}')"><i class="fas fa-download"></i> Download</button>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        });
+
+        // Helper to format bytes
+        function humanFileSize(bytes) {
+            if (bytes === 0) return '0 B';
+            const k = 1024;
+            const sizes = ['B', 'KB', 'MB', 'GB', 'TB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+    } catch (e) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">Error loading backups</td></tr>';
+    }
+}
+
+// Trigger backup creation
+document.getElementById('backupNowBtn').onclick = async function() {
+    this.disabled = true;
+    this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Backing up...';
+    try {
+        const res = await fetch('/api/backup/create', { method: 'POST' });
+        if (!res.ok) throw new Error('Backup failed');
+        alert('Backup created successfully!');
+        loadBackups();
+    } catch (e) {
+        alert('Backup failed: ' + e.message);
+    }
+    this.disabled = false;
+    this.innerHTML = '<i class="fas fa-save"></i> Backup Now';
+};
+
+// Import (restore) a backup
+async function importBackup(filename) {
+    if (!confirm('Are you sure you want to import this backup? This will overwrite current data.')) return;
+    try {
+        const res = await fetch('/api/backup/import?file=' + encodeURIComponent(filename), { method: 'POST' });
+        if (!res.ok) throw new Error('Import failed');
+        alert('Backup imported successfully!');
+    } catch (e) {
+        alert('Import failed: ' + e.message);
+    }
+}
+
+// Download backup file
+function downloadBackup(filename) {
+    window.location.href = '/api/backup/download?file=' + encodeURIComponent(filename);
+}
+
+// Initial load
+loadBackups();
+</script>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

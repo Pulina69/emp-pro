@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KPI Tracking - Employee Management System</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- toolbar iframe -->
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-users"></i>
+                    <h1>EMS Pro</h1>
+                </div>
+                <!-- Navigation -->
+                <nav class="navbar">
+                    <ul class="nav-menu">
+                        <li class="nav-item"><a href="../dashboard/manager_dashboard.html"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+                        <li class="nav-item active"><a href="../performance/kpi-tracking.html"><i class="fas fa-users"></i><span>KPI Tracking</span></a></li>
+                        <li class="nav-item"><a href="../performance/performance-reviews.html"><i class="fas fa-clock"></i><span>Performance Reviews</span></a></li>
+                        <li class="nav-item"><a href="../recruitment/application-tracking.html"><i class="fas fa-chart-line"></i><span>Application Tracking</span></a></li>
+                        <li class="nav-item"><a href="../recruitment/interview-scheduling.html"><i class="fas fa-users"></i><span>Interview Scheduling</span></a></li>
+                        <li class="nav-item"><a href="../recruitment/onboarding-checklist.html"><i class="fas fa-users"></i><span>Onboarding Checklist</span></a></li>
+                        <li class="nav-item"><a href="../recruitment/job-posting.html"><i class="fas fa-users"></i><span>Job Posting</span></a></li>
+                    </ul>
+                </nav>
+                <div class="user-info">
+                    <a class="logout-btn" href="/logout" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
+                </div>
+            </div>
+        </header>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="module active">
+                <div class="module-header">
+                    <h2><i class="fas fa-chart-line"></i> KPI Tracking & Goal Management</h2>
+                    <div class="header-actions">
+                        <button id="btn-add-kpi" class="btn btn-primary"><i class="fas fa-plus"></i> Add KPI</button>
+                    </div>
+                </div>
+
+                <div class="kpi-filters">
+                    <div id="kpiError" class="kpi-error text-muted"></div>
+                </div>
+
+                <div class="kpi-cards-grid" id="kpiContainer"></div>
+
+                <!-- Add KPI Modal -->
+                <div id="addKpiModal" class="kpi-modal display-none">
+                    <div class="modal-content">
+                        <h3>Add KPI</h3>
+                        <form id="addKpiForm">
+                            <div class="form-row">
+                                <label for="kpiEmployeeId">Employee</label>
+                                <select id="kpiEmployeeId" required></select>
+                            </div>
+                            <div class="form-row">
+                                <label for="kpiName">KPI Name</label>
+                                <input id="kpiName" type="text" placeholder="e.g., Project Delivery On-time" required />
+                            </div>
+                            <div class="form-row">
+                                <label for="kpiTarget">Target</label>
+                                <input id="kpiTarget" type="text" placeholder="e.g., 95 or 120000" required />
+                            </div>
+                            <div class="form-row">
+                                <label for="kpiActual">Actual</label>
+                                <input id="kpiActual" type="text" placeholder="e.g., 92 or 115400" required />
+                            </div>
+                            <div class="form-row">
+                                <label for="kpiPeriod">Review Period</label>
+                                <input id="kpiPeriod" type="text" placeholder="e.g., 2025-Q3" required />
+                            </div>
+                            <div class="modal-actions">
+                                <button type="button" id="btn-cancel-kpi" class="btn btn-outline">Cancel</button>
+                                <button type="submit" class="btn btn-primary">Save KPI</button>
+                            </div>
+                            <p id="kpiMsg" class="kpi-msg text-muted"></p>
+                        </form>
+                    </div>
+                </div>
+
+
+                <div class="goal-tracking d-none"></div>
+            </div>
+        </main>
+    </div>
+    <script>
+    (async function(){
+        const $ = (id)=>document.getElementById(id);
+        let currentEmployeeId = null;
+
+        // Welcome from session & attempt to resolve employee id from session
+        try {
+            const s = await fetch('/api/session/me').then(r=>r.ok?r.json():null);
+            const u = s?.session?.username || s?.cookies?.username;
+            const r = s?.session?.role;
+            if (!currentEmployeeId) {
+                currentEmployeeId = s?.session?.employeeId || s?.cookies?.employeeId || null;
+            }
+            // welcome message removed
+        } catch {}
+
+        // Resolve current employee id (for defaults)
+        try {
+            const me = await fetch('/api/employees/me').then(r=>r.ok?r.json():null);
+            if (me?.id) currentEmployeeId = me.id;
+        } catch {}
+
+        // Populate modal employee select only
+        try {
+            const res = await fetch('/api/employees');
+            if (res.ok) {
+                const emps = await res.json();
+                const sel2 = $('kpiEmployeeId');
+                if (sel2) {
+                    sel2.innerHTML = (emps||[]).map(e=>`<option value="${e.id}">${[e.firstName,e.lastName].filter(Boolean).join(' ') || e.id}</option>`).join('');
+                    if (currentEmployeeId) sel2.value = currentEmployeeId;
+                }
+            }
+        } catch {}
+
+        // Load all KPIs (no filtering)
+        async function loadKpis(){
+            let data = [];
+            try {
+                data = await fetch('/api/kpis').then(r=>r.ok?r.json():[]);
+            } catch { data = []; }
+            renderKpis(data);
+        }
+
+        function pct(actual, target){
+            const a = parseFloat((actual||'').toString().replace('%',''));
+            const t = parseFloat((target||'').toString().replace('%',''));
+            if (!isFinite(a) || !isFinite(t) || t===0) return null;
+            return Math.round((a/t)*100);
+        }
+
+        function bandClass(p){
+            if (p==null) return '';
+            if (p>=110) return 'excellent';
+            if (p>=90) return 'good';
+            if (p>=75) return 'average';
+            return 'poor';
+        }
+
+        function renderKpis(kpis){
+            const cont = $('kpiContainer');
+            if (!cont) return;
+            // Group by employee
+            const groups = {};
+            (kpis||[]).forEach(k=>{
+                const emp = k.employee||{};
+                const key = emp.id || 'unknown';
+                if (!groups[key]) groups[key] = { emp, items: [] };
+                groups[key].items.push(k);
+            });
+            const cards = Object.values(groups).map(g=>{
+                const name = [g.emp.firstName, g.emp.lastName].filter(Boolean).join(' ') || g.emp.id || 'Employee';
+                // overall score as avg of pct(actual/target)
+                const scores = g.items.map(it=>pct(it.actual, it.target)).filter(x=>x!=null);
+                const avg = scores.length? Math.round(scores.reduce((a,b)=>a+b,0)/scores.length): null;
+                const band = bandClass(avg);
+                const list = g.items.map(it=>{
+                    const p = pct(it.actual, it.target);
+                    const cls = bandClass(p);
+                    const width = p==null? 0: Math.max(0, Math.min(100, p));
+                    return `
+                    <div class="kpi-item">
+                        <div class="kpi-info">
+                            <h4>${it.name||'KPI'}</h4>
+                            <span class="kpi-description">Period: ${it.reviewPeriod||'-'}</span>
+                        </div>
+                        <div class="kpi-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill ${cls}" style="--progress-width:${width}%;"></div>
+                            </div>
+                            <span class="progress-text">${it.actual||'-'} (Target: ${it.target||'-'})</span>
+                        </div>
+                    </div>`;
+                }).join('');
+                return `
+                <div class="employee-kpi-card">
+                    <div class="employee-header">
+                        <div class="employee-info">
+                            <img src="https://via.placeholder.com/60" alt="Avatar">
+                            <div>
+                                <h3>${name}</h3>
+                                <span>${g.emp.id||''}</span>
+                            </div>
+                        </div>
+                        <div class="overall-score">
+                            <div class="score-circle"><span class="score">${avg==null?'—':avg+'%'}</span></div>
+                            <span class="score-label">Overall Performance</span>
+                        </div>
+                    </div>
+                    <div class="kpi-list">${list||'<div class="message">No KPIs</div>'}</div>
+                </div>`;
+            }).join('');
+            cont.innerHTML = cards || '<div class="empty-state">No KPIs found.</div>';
+        }
+
+
+    // (filtering removed)
+        await loadKpis();
+
+        // Add KPI modal wiring
+        const modal = $('addKpiModal');
+        const btnOpen = $('btn-add-kpi');
+        const btnCancel = $('btn-cancel-kpi');
+        const form = $('addKpiForm');
+        const msg = $('kpiMsg');
+
+        function openModal(){
+            if(msg) msg.textContent='';
+            if(form) form.reset();
+            // default employee selection
+            const chosen = $('employeeFilter')?.value || currentEmployeeId;
+            if (chosen && $('kpiEmployeeId')) $('kpiEmployeeId').value = chosen;
+            if(modal) modal.style.display='flex';
+        }
+        function closeModal(){ if(modal) modal.style.display='none'; }
+        btnOpen?.addEventListener('click', openModal);
+        btnCancel?.addEventListener('click', closeModal);
+        modal?.addEventListener('click', (e)=>{ if(e.target===modal) closeModal(); });
+
+        form?.addEventListener('submit', async (e)=>{
+            e.preventDefault();
+            if (msg) msg.textContent = '';
+            const payload = {
+                employee: { id: $('kpiEmployeeId').value.trim() },
+                name: $('kpiName').value.trim(),
+                target: $('kpiTarget').value.trim(),
+                actual: $('kpiActual').value.trim(),
+                reviewPeriod: $('kpiPeriod').value.trim()
+            };
+            if (!payload.employee.id || !payload.name || !payload.target || !payload.actual || !payload.reviewPeriod){
+                if (msg) msg.textContent = 'All fields are required.'; return;
+            }
+            // Validation: numbers only and actual <= target
+            const targetNum = parseFloat(payload.target);
+            const actualNum = parseFloat(payload.actual);
+            if (isNaN(targetNum) || isNaN(actualNum)) {
+                msg.textContent = 'Target and Actual must be numbers.';
+                return;
+            }
+            if (actualNum > targetNum) {
+                msg.textContent = 'Actual must be less than or equal to Target.';
+                return;
+            }
+            try {
+                const res = await fetch('/api/kpis', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+                if (!res.ok){ const text = await res.text(); if (msg) msg.textContent = `Failed: ${text||res.status}`; return; }
+                if (msg) msg.textContent = 'KPI saved.';
+                setTimeout(async ()=>{ closeModal(); await loadKpis(); }, 400);
+            } catch (err){ if (msg) msg.textContent = 'Error: '+err.message; }
+        });
+    })();
+    </script>
+
+
+</body>
+</html>
