@@ -17,21 +17,22 @@
                     <i class="fas fa-users"></i>
                     <h1>EMS Pro</h1>
                 </div>
+                <!-- Navigation -->
+                <nav class="navbar">
+                    <ul class="nav-menu">
+                        <li class="nav-item"><a href="../dashboard/finance_dashboard.html"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+                        <li class="nav-item active"><a href="payroll.html"><i class="fas fa-money-bill-wave"></i><span>Payroll</span></a></li>
+                        <li class="nav-item"><a href="salary-calculation.html"><i class="fas fa-calculator"></i><span>Salary Calculation</span></a></li>
+                        <li class="nav-item"><a href="payslip-generation.html"><i class="fas fa-receipt"></i><span>Payslip Generation</span></a></li>
+                    </ul>
+                </nav>
+
                 <div class="user-info">
                     <a class="logout-btn" href="../index.html" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
                 </div>
             </div>
         </header>
 
-        <!-- Navigation -->
-        <nav class="sidebar">
-            <ul class="nav-menu">
-                <li class="nav-item"><a href="../dashboard/finance_dashboard.html"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
-                <li class="nav-item active"><a href="payroll.html"><i class="fas fa-money-bill-wave"></i><span>Payroll</span></a></li>
-                <li class="nav-item"><a href="salary-calculation.html"><i class="fas fa-calculator"></i><span>Salary Calculation</span></a></li>
-                <li class="nav-item"><a href="payslip-generation.html"><i class="fas fa-receipt"></i><span>Payslip Generation</span></a></li>
-            </ul>
-        </nav>
 
         <!-- Main Content -->
         <main class="main-content">
@@ -97,7 +98,8 @@
             </div>
         </main>
     </div>
-            <script>
+
+    <script>
                 let payrollCache = [];
             function fmtCurrency(n) {
                 try { return new Intl.NumberFormat(undefined, { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n || 0); } catch { return '$' + (n||0); }
@@ -162,11 +164,13 @@
                         <td>${fmtCurrency(deductions)}</td>
                         <td>${fmtCurrency(net)}</td>
                         <td>
-                            <select id="${statusId}" class="status-action-dropdown">
-                                <option value="Paid" ${p.status === 'Paid' ? 'selected' : ''}>Paid</option>
-                                <option value="Pending" ${p.status === 'Pending' ? 'selected' : ''}>Pending</option>
-                            </select>
-                            <button class="update-status-btn" data-id="${p.id}" style="margin-left:6px; padding:2px 8px; border-radius:4px; border:1px solid #ccc; background:#f3f3f3; cursor:pointer;">Update</button>
+                            <div class="payroll-actions">
+                                <select id="${statusId}" class="status-action-dropdown">
+                                    <option value="Paid" ${p.status === 'Paid' ? 'selected' : ''}>Paid</option>
+                                    <option value="Pending" ${p.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                                </select>
+                                <button class="update-status-btn" data-id="${p.id}">Update</button>
+                            </div>
                         </td>`;
                     tbody.appendChild(tr);
                 });
