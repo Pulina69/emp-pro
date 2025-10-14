@@ -48,7 +48,7 @@
                     <div class="glass-card widget">
                         <h3><i class="fas fa-target"></i> Key Performance Indicators</h3>
                         <div id="kpi-cards" class="kpi-cards-modern"></div>
-                        <div id="kpi-empty" class="empty-state" style="display:none;">
+                        <div id="kpi-empty" class="empty-state d-none">
                             <p><i class="fas fa-chart-bar"></i> No KPIs found.</p>
                         </div>
                     </div>
@@ -57,7 +57,7 @@
                     <div class="glass-card widget">
                         <h3><i class="fas fa-star"></i> My Performance Reviews</h3>
                         <div id="review-list" class="review-list-modern"></div>
-                        <div id="review-empty" class="empty-state" style="display:none;">
+                        <div id="review-empty" class="empty-state d-none">
                             <p><i class="fas fa-clipboard-list"></i> No reviews yet.</p>
                         </div>
                     </div>
@@ -95,7 +95,7 @@
                         </div>
                         <div class="kpi-metrics">
                             <div class="progress-circle-wrapper">
-                                <div class="progress-circle" style="--progress: ${p ?? 0}%">
+                                <div class="progress-circle" data-progress="${p ?? 0}">
                                     <span class="progress-text">${p ?? '-'}%</span>
                                 </div>
                             </div>

@@ -5,6 +5,99 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Interview Scheduling - Employee Management System</title>
     <link rel="stylesheet" href="../styles.css">
+    <style>
+    /* Modern modal form styles */
+    #scheduleModal .modal-content {
+        background: #fff;
+        padding: 2rem 2.5rem;
+        border-radius: 12px;
+        max-width: 420px;
+        width: 100%;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 1.2rem;
+    }
+    #scheduleModal h3 {
+        margin-top: 0;
+        margin-bottom: 1.2rem;
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: #2d3a4a;
+        letter-spacing: 0.01em;
+    }
+    #scheduleModal .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+        margin-bottom: 0.7rem;
+    }
+    #scheduleModal label {
+        font-size: 0.98rem;
+        color: #2d3a4a;
+        font-weight: 500;
+        margin-bottom: 0.1rem;
+    }
+    #scheduleModal .form-control {
+        padding: 0.5rem 0.7rem;
+        border: 1px solid #cfd8dc;
+        border-radius: 5px;
+        font-size: 1rem;
+        background: #f8fafc;
+        transition: border 0.2s;
+        outline: none;
+    }
+    #scheduleModal .form-control:focus {
+        border: 1.5px solid #2d8659;
+        background: #fff;
+    }
+    #scheduleModal select.form-control {
+        appearance: none;
+        background: #f8fafc url('data:image/svg+xml;utf8,<svg fill="gray" height="16" viewBox="0 0 20 20" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M7.293 7.293a1 1 0 011.414 0L10 8.586l1.293-1.293a1 1 0 111.414 1.414l-2 2a1 1 0 01-1.414 0l-2-2a1 1 0 010-1.414z"/></svg>') no-repeat right 0.7rem center/1rem 1rem;
+    }
+    #scheduleModal button[type="submit"] {
+        margin-top: 1.2rem;
+        font-size: 1.08rem;
+        font-weight: 600;
+        padding: 0.7rem 0;
+        border-radius: 6px;
+    }
+    #scheduleModal #closeModal {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        color: #888;
+        cursor: pointer;
+        transition: color 0.2s;
+    }
+    #scheduleModal #closeModal:hover {
+        color: #c0392b;
+    }
+    #scheduleModal .autocomplete-suggestions {
+        border-radius: 0 0 6px 6px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        border: 1px solid #cfd8dc;
+        border-top: none;
+        max-height: 180px;
+        overflow-y: auto;
+        z-index: 20;
+    }
+    #scheduleModal .autocomplete-item {
+        padding: 0.5rem 0.7rem;
+        cursor: pointer;
+        font-size: 0.98rem;
+        color: #2d3a4a;
+        background: #fff;
+        transition: background 0.15s;
+    }
+    #scheduleModal .autocomplete-item:hover {
+        background: #e0f2f1;
+    }
+    </style>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <!-- toolbar iframe -->
 </head>
@@ -34,69 +127,64 @@
             </div>
         </header>
 
-        <!-- Main Content -->
-        <main class="main-content">
-            <div class="module active">
-                <div class="module-header">
-                    <h2><i class="fas fa-calendar-check"></i> Interview Scheduling & Management</h2>
-                    <div class="header-actions">
-                        <button id="btnBack" class="btn btn-secondary">
-                            <i class="fas fa-arrow-left"></i> Back
-                        </button>
-                        <button id="btnSchedule" class="btn btn-primary">
-                            <i class="fas fa-calendar-plus"></i> Schedule Interview
-                        </button>
-                        <button id="btnCalendar" class="btn btn-success" title="Coming soon" disabled>
-                            <i class="fas fa-calendar-alt"></i> Calendar View
-                        </button>
-                    </div>
+        <!-- Main Content: Show all interviews as a table -->
+        <main>
+            <div class="interview-table-container">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+                    <h2>All Interviews</h2>
+                    <button class="btn btn-primary" id="btnNewSchedule"><i class="fas fa-plus"></i> New Schedule</button>
                 </div>
-
-                <div class="interview-tabs">
-                    <button class="tab-btn active">Today's Interviews</button>
-                    <button class="tab-btn">Upcoming</button>
-                    <button class="tab-btn">Completed</button>
-                    <button class="tab-btn">Feedback Pending</button>
-                </div>
-
-                <div class="tab-content" id="today">
-                    <div class="today-schedule">
-                        <div class="date-header">
-                            <h3 id="todayTitle">Today</h3>
-                            <div class="day-summary" id="todaySummary"></div>
-                        </div>
-                        <div class="timeline" id="timelineToday"><div>Loading...</div></div>
-                    </div>
-                </div>
-
-                <div class="tab-content" id="upcoming" style="display: none;">
-                    <div class="upcoming-interviews">
-                        <div id="upcomingList"><div>Loading...</div></div>
-                    </div>
-                </div>
-
-                <div class="tab-content" id="completed" style="display: none;">
-                    <div class="completed-interviews">
-                        <div class="filter-bar">
-                            <select id="periodFilter">
-                                <option value="week">This Week</option>
-                                <option value="month">This Month</option>
-                                <option value="quarter">This Quarter</option>
+                <table class="modern-table" id="interviewTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Candidate</th>
+                            <th>Position</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Type</th>
+                            <th>Interviewer</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="interviewTableBody">
+                        <tr><td colspan="9">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <!-- Modal for new schedule -->
+            <div id="scheduleModal" class="modal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.3);align-items:center;justify-content:center;z-index:2000;">
+                <div class="modal-content" style="background:#fff;padding:2rem 2.5rem;border-radius:8px;max-width:400px;width:100%;box-shadow:0 8px 32px rgba(0,0,0,0.18);position:relative;">
+                    <button id="closeModal" style="position:absolute;top:10px;right:10px;background:none;border:none;font-size:1.2rem;cursor:pointer;">&times;</button>
+                    <h3>Schedule New Interview</h3>
+                    <form id="scheduleForm">
+                        <div class="form-group">
+                            <label>Candidate</label>
+                            <select name="applicationId" id="applicationSelect" required class="form-control">
+                                <option value="">Select candidate...</option>
                             </select>
-                            <select id="positionFilter">
-                                <option value="">All Positions</option>
-                            </select>
-                            <button id="btnGenerateReport" class="btn btn-outline">Generate Report</button>
                         </div>
-
-                        <div class="completed-list" id="completedList"><div>Loading...</div></div>
-                    </div>
-                </div>
-
-                <div class="tab-content" id="feedback" style="display: none;">
-                    <div class="feedback-pending">
-                        <div class="pending-list" id="feedbackList"><div>Loading...</div></div>
-                    </div>
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" name="date" required class="form-control" />
+                        </div>
+                        <div class="form-group">
+                            <label>Time</label>
+                            <input type="time" name="time" required class="form-control" />
+                        </div>
+                        <div class="form-group">
+                            <label>Type</label>
+                            <input type="text" name="type" required class="form-control" placeholder="e.g. Technical, HR" />
+                        </div>
+                        <div class="form-group">
+                            <label>Interviewer</label>
+                            <select name="interviewerId" id="interviewerSelect" required class="form-control">
+                                <option value="">Select interviewer...</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:1rem;">Add Interview</button>
+                    </form>
                 </div>
             </div>
         </main>
@@ -119,8 +207,13 @@
         const el = document.getElementById('toast');
         el.style.background = type === 'error' ? '#c0392b' : (type === 'success' ? '#2d8659' : '#222');
         el.textContent = msg;
-        el.style.opacity='1'; el.style.transform='translateY(0)';
-        clearTimeout(window.__tt); window.__tt=setTimeout(()=>{el.style.opacity='0'; el.style.transform='translateY(10px)';}, 2200);
+        el.style.opacity = '1';
+        el.style.transform = 'translateY(0)';
+        if(window.__tt) clearTimeout(window.__tt);
+        window.__tt = setTimeout(()=>{
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(10px)';
+        }, 2200);
     }
 
     // Utilities
@@ -132,54 +225,58 @@
     let interviews = [];
 
     async function loadInterviews(){
-        const todayTitle = document.getElementById('todayTitle');
-        todayTitle.textContent = `Today - ${new Date().toLocaleDateString()}`;
         try{
             const r = await fetch('/api/interviews');
             if(!r.ok) throw new Error();
             const data = await r.json();
             interviews = Array.isArray(data) ? data : [];
-            renderAll();
+            renderInterviewTable();
         }catch(e){
             console.error('Failed to load interviews', e);
-            ['timelineToday','upcomingList','completedList','feedbackList'].forEach(id=>{
-                const el = document.getElementById(id); if(el) el.innerHTML = '<div style="color:red">Error loading interviews</div>';
-            });
+            const tEl = document.getElementById('interviewTableBody');
+            if(tEl) tEl.innerHTML = '<tr><td colspan="9" style="color:red">Error loading interviews</td></tr>';
             showToast('Error loading interviews','error');
         }
     }
 
-    function renderAll(){
-        const now = new Date();
-        const hasDate = (i)=> !!i.interviewDate;
-        const upcoming = interviews.filter(i=> hasDate(i) && new Date(i.interviewDate) > now);
-        const completed = interviews.filter(i=> hasDate(i) && new Date(i.interviewDate) < now);
-        const today = interviews.filter(i=> hasDate(i) && isSameDay(i.interviewDate, now));
-        const feedbackPending = completed.filter(i=> !i.feedback || !String(i.feedback).trim());
-
-        // Today timeline
-        const tEl = document.getElementById('timelineToday');
-        if(today.length === 0){ tEl.innerHTML = '<div>No interviews today.</div>'; }
-        else {
-            const items = [...today].sort((a,b)=> new Date(a.interviewDate) - new Date(b.interviewDate)).map(i=> buildTimelineItem(i)).join('');
-            tEl.innerHTML = items;
+    function renderInterviewTable(){
+        const tbody = document.getElementById('interviewTableBody');
+        if(!interviews || interviews.length === 0){
+            tbody.innerHTML = '<tr><td colspan="9">No interviews found.</td></tr>';
+            return;
         }
-        document.getElementById('todaySummary').innerHTML = `<span>${today.length} interviews scheduled</span>`;
+        tbody.innerHTML = interviews.map(i => buildInterviewRow(i)).join('');
+    }
 
-        // Upcoming
-        const up = document.getElementById('upcomingList');
-        if(upcoming.length===0) up.innerHTML = '<div>No upcoming interviews.</div>';
-        else up.innerHTML = upcoming.sort((a,b)=> new Date(a.interviewDate) - new Date(b.interviewDate)).map(i=> buildUpcomingCard(i)).join('');
-
-        // Completed
-        const comp = document.getElementById('completedList');
-        if(completed.length===0) comp.innerHTML = '<div>No completed interviews yet.</div>';
-        else comp.innerHTML = completed.sort((a,b)=> new Date(b.interviewDate) - new Date(a.interviewDate)).map(i=> buildCompletedCard(i)).join('');
-
-        // Feedback pending
-        const fp = document.getElementById('feedbackList');
-        if(feedbackPending.length===0) fp.innerHTML = '<div>All feedback submitted.</div>';
-        else fp.innerHTML = feedbackPending.map(i=> buildFeedbackCard(i)).join('');
+    function buildInterviewRow(i){
+        const app = i.application || {};
+        let cand = '';
+        if (app.firstName || app.lastName) {
+            cand = [app.firstName, app.lastName].filter(Boolean).join(' ');
+        } else {
+            cand = app.candidateName || app.username || '';
+        }
+        const title = jobTitle(app);
+        const interviewer = personName(i.interviewer);
+        const statusCls = new Date(i.interviewDate) < new Date() ? 'Completed' : 'Upcoming';
+        return `
+        <tr>
+            <td>${i.id || ''}</td>
+            <td>${cand}</td>
+            <td>${title}</td>
+            <td>${fmtDate(i.interviewDate)}</td>
+            <td>${fmtTime(i.interviewDate)}</td>
+            <td>${i.type || ''}</td>
+            <td>${interviewer}</td>
+            <td>${statusCls}</td>
+            <td>
+                <button class="btn btn-outline" onclick="viewFeedback(${i.id})"><i class="fas fa-comments"></i></button>
+                <button class="btn btn-outline" onclick="sendReminder(${i.id})"><i class="fas fa-bell"></i></button>
+                <button class="btn btn-outline" onclick="reschedule(${i.id})"><i class="fas fa-calendar-alt"></i></button>
+                <button class="btn btn-primary" onclick="provideFeedback(${i.id})"><i class="fas fa-edit"></i></button>
+                <button class="btn btn-outline" onclick="editInterview(${i.id})"><i class="fas fa-pen"></i> Edit</button>
+            </td>
+        </tr>`;
     }
 
     function personName(p){ if(!p) return ''; return [p.firstName, p.lastName].filter(Boolean).join(' ') || p.username || ''; }
@@ -302,43 +399,158 @@
     function viewFeedback(id){ const i = interviews.find(x=>String(x.id)===String(id)); if(!i || !i.feedback) { showToast('No feedback yet'); return; } alert(i.feedback); }
     function joinInterview(id){ showToast('Join link not configured'); }
     function sendReminder(id){ showToast('Reminder sent','success'); }
-    async function scheduleNew(){
-        const appId = prompt('Application ID to schedule for:');
-        const date = prompt('Interview date (YYYY-MM-DD):');
-        const time = prompt('Interview time (HH:MM, 24h):');
-        if(!appId || !date || !time) return;
+    async function scheduleNew(formData){
+        const appId = formData.get('applicationId');
+        const date = formData.get('date');
+        const time = formData.get('time');
+        const type = formData.get('type');
+        const interviewerId = formData.get('interviewerId');
+        if(!appId || !date || !time || !type || !interviewerId) {
+            showToast('Please fill all required fields', 'error');
+            return;
+        }
         try{
-            const r = await fetch('/api/interviews/schedule', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ applicationId: Number(appId), interviewDate: `${date}T${time}:00` })});
-            if(!r.ok) throw new Error();
+            const payload = {
+                applicationId: Number(appId),
+                interviewDate: `${date}T${time}:00`,
+                type,
+                interviewerId: interviewerId
+            };
+            const r = await fetch('/api/interviews/schedule', {
+                method:'POST',
+                headers:{'Content-Type':'application/json'},
+                body: JSON.stringify(payload)
+            });
+            if(!r.ok) {
+                let msg = 'Failed to schedule interview';
+                try { msg = (await r.json()).message || msg; } catch {}
+                showToast(msg, 'error');
+                return;
+            }
             showToast('Interview scheduled','success');
             await loadInterviews();
-        }catch{ showToast('Failed to schedule interview','error'); }
+        }catch(e){ showToast('Failed to schedule interview','error'); }
     }
 
-    // Tabs
-    function setupTabs(){
-        const btns = Array.from(document.querySelectorAll('.interview-tabs .tab-btn'));
-        const tabs = Array.from(document.querySelectorAll('.tab-content'));
-        btns.forEach((b, idx)=> b.addEventListener('click',()=>{
-            btns.forEach(x=>x.classList.remove('active')); b.classList.add('active');
-            tabs.forEach((t, i)=> t.style.display = i===idx ? '' : 'none');
-        }));
-        // Show the first tab by default
-        if (btns.length > 0) {
-            btns[0].click();
-        } else if (tabs.length > 0) {
-            tabs[0].style.display = '';
+
+    let editingInterviewId = null;
+
+    async function loadApplicationsForSelect() {
+        try {
+            const res = await fetch('/api/applications');
+            if (!res.ok) throw new Error();
+            const apps = await res.json();
+            const select = document.getElementById('applicationSelect');
+            select.innerHTML = '<option value="">Select candidate...</option>' +
+                apps.map(app => `<option value="${app.id}">${app.candidateName} (${app.job && app.job.title ? app.job.title : ''})</option>`).join('');
+        } catch {
+            const select = document.getElementById('applicationSelect');
+            if(select) select.innerHTML = '<option value="">No candidates found</option>';
         }
     }
 
+    async function loadInterviewersForSelect() {
+        try {
+            const res = await fetch('/api/employees');
+            if (!res.ok) throw new Error();
+            const data = await res.json();
+            const select = document.getElementById('interviewerSelect');
+            select.innerHTML = '<option value="">Select interviewer...</option>' +
+                data.map(emp => `<option value="${emp.id}">${emp.firstName} ${emp.lastName}</option>`).join('');
+        } catch {}
+    }
+
     document.addEventListener('DOMContentLoaded', ()=>{
-        setupTabs();
         loadSessionUser();
         loadInterviews();
-        document.getElementById('btnSchedule').addEventListener('click', scheduleNew);
-        document.getElementById('btnBack').addEventListener('click', ()=> history.back());
-        document.getElementById('btnGenerateReport')?.addEventListener('click', ()=> showToast('Report generation coming soon'));
+        loadApplicationsForSelect();
+        loadInterviewersForSelect();
+        // Modal logic
+        const modal = document.getElementById('scheduleModal');
+        const btn = document.getElementById('btnNewSchedule');
+        const closeBtn = document.getElementById('closeModal');
+        const form = document.getElementById('scheduleForm');
+        btn.onclick = ()=>{ 
+            editingInterviewId = null;
+            form.reset();
+            loadApplicationsForSelect();
+            loadInterviewersForSelect();
+            modal.style.display = 'flex'; 
+        };
+        closeBtn.onclick = ()=>{ modal.style.display = 'none'; };
+        modal.onclick = (e)=>{ if(e.target === modal) modal.style.display = 'none'; };
+        form.onsubmit = async (e)=>{
+            e.preventDefault();
+            if(editingInterviewId) {
+                await updateInterview(editingInterviewId, new FormData(form));
+            } else {
+                await scheduleNew(new FormData(form));
+            }
+            modal.style.display = 'none';
+            form.reset();
+            editingInterviewId = null;
+        };
     });
+
+    async function editInterview(id) {
+        const interview = interviews.find(x => x.id === id);
+        if(!interview) return;
+        const modal = document.getElementById('scheduleModal');
+        const form = document.getElementById('scheduleForm');
+        // Fill form fields
+        await loadApplicationsForSelect();
+        await loadInterviewersForSelect();
+        form.applicationId.value = interview.application?.id || '';
+        if(interview.interviewDate) {
+            const dt = new Date(interview.interviewDate);
+            form.date.value = dt.toISOString().slice(0,10);
+            form.time.value = dt.toTimeString().slice(0,5);
+        } else {
+            form.date.value = '';
+            form.time.value = '';
+        }
+        form.type.value = interview.type || '';
+        form.interviewerId.value = interview.interviewer?.id || '';
+        editingInterviewId = id;
+        modal.style.display = 'flex';
+    }
+
+    async function updateInterview(id, formData) {
+        // Build payload
+        const appId = formData.get('applicationId');
+        const date = formData.get('date');
+        const time = formData.get('time');
+        const type = formData.get('type');
+        const interviewerId = formData.get('interviewerId');
+        if(!appId || !date || !time || !type || !interviewerId) {
+            showToast('Please fill all required fields', 'error');
+            return;
+        }
+        const payload = {
+            id,
+            applicationId: Number(appId),
+            interviewerId: interviewerId,
+            interviewDate: `${date}T${time}:00`,
+            type
+        };
+        try {
+            const r = await fetch(`/api/interviews/${id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            if(!r.ok) {
+                let msg = 'Failed to update interview';
+                try { msg = (await r.json()).message || msg; } catch {}
+                showToast(msg, 'error');
+                return;
+            }
+            showToast('Interview updated','success');
+            await loadInterviews();
+        } catch {
+            showToast('Failed to update interview','error');
+        }
+    }
     </script>
 </body>
 </html>

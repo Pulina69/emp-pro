@@ -1,3 +1,4 @@
+
 package com.example.pg111.controller;
 
 import com.example.pg111.model.Interview;
@@ -14,6 +15,12 @@ public class InterviewController {
         this.interviewService = interviewService;
     }
 
+    @PutMapping("/{id}")
+    public Interview updateInterview(@PathVariable Integer id, @RequestBody Interview updated) {
+        updated.setId(id);
+        return interviewService.updateInterview(updated);
+    }
+
     @GetMapping
     public List<Interview> getAllInterviews() {
         return interviewService.getAllInterviews();
@@ -26,7 +33,7 @@ public class InterviewController {
 
     @PostMapping("/schedule")
     public Interview scheduleInterview(@RequestBody ScheduleInterviewRequest req) {
-        return interviewService.scheduleInterview(req.getApplicationId(), req.getInterviewDate());
+        return interviewService.scheduleInterview(req.getApplicationId(), req.getInterviewDate(), req.getInterviewerId());
     }
 
     @PostMapping("/{id}/reschedule")
@@ -42,10 +49,13 @@ public class InterviewController {
     public static class ScheduleInterviewRequest {
         private Integer applicationId;
         private java.time.LocalDateTime interviewDate;
+        private String interviewerId;
         public Integer getApplicationId() { return applicationId; }
         public void setApplicationId(Integer applicationId) { this.applicationId = applicationId; }
         public java.time.LocalDateTime getInterviewDate() { return interviewDate; }
         public void setInterviewDate(java.time.LocalDateTime interviewDate) { this.interviewDate = interviewDate; }
+        public String getInterviewerId() { return interviewerId; }
+        public void setInterviewerId(String interviewerId) { this.interviewerId = interviewerId; }
     }
     public static class RescheduleInterviewRequest {
         private java.time.LocalDateTime interviewDate;

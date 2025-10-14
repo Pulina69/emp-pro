@@ -38,6 +38,7 @@
         <!-- Main Content -->
         <main class="main-content">
             <div class="module active">
+
                 <div class="module-header">
                     <h2><i class="fas fa-user-check"></i> Application Tracking System</h2>
                     <div class="header-actions">
@@ -47,75 +48,25 @@
                     </div>
                 </div>
 
-                <div class="application-filters">
-                    <div class="filter-row">
-                        <select id="jobFilter">
-                            <option value="">All Jobs</option>
-                        </select>
-                        <select id="statusFilter">
-                            <option value="">All Status</option>
-                            <option value="new">New/Applied</option>
-                            <option value="screening">Screening/Shortlisted</option>
-                            <option value="interview">Interview</option>
-                            <option value="offer">Offer</option>
-                            <option value="hired">Hired</option>
-                            <option value="rejected">Rejected</option>
-                        </select>
-                        <input type="text" placeholder="Search candidates..." id="searchCandidate">
-                        <button id="applyFiltersBtn" class="btn btn-outline">Apply Filters</button>
-                    </div>
-                </div>
 
-                <div class="kanban-board">
-                    <div class="kanban-column">
-                        <div class="column-header">
-                            <h3>New Applications</h3>
-                            <span class="count" id="count-new">0</span>
-                        </div>
-                        <div class="applications-list" id="col-new">
-                            <div>Loading...</div>
-                        </div>
-                    </div>
 
-                    <div class="kanban-column">
-                        <div class="column-header">
-                            <h3>Screening</h3>
-                            <span class="count" id="count-screening">0</span>
-                        </div>
-                        <div class="applications-list" id="col-screening"></div>
-                    </div>
-
-                    <div class="kanban-column">
-                        <div class="column-header">
-                            <h3>Interview</h3>
-                            <span class="count" id="count-interview">0</span>
-                        </div>
-                        <div class="applications-list" id="col-interview"></div>
-                    </div>
-
-                    <div class="kanban-column">
-                        <div class="column-header">
-                            <h3>Offer Stage</h3>
-                            <span class="count" id="count-offer">0</span>
-                        </div>
-                        <div class="applications-list" id="col-offer"></div>
-                    </div>
-
-                    <div class="kanban-column">
-                        <div class="column-header">
-                            <h3>Hired</h3>
-                            <span class="count" id="count-hired">0</span>
-                        </div>
-                        <div class="applications-list" id="col-hired"></div>
-                    </div>
-
-                    <div class="kanban-column">
-                        <div class="column-header">
-                            <h3>Rejected</h3>
-                            <span class="count" id="count-rejected">0</span>
-                        </div>
-                        <div class="applications-list" id="col-rejected"></div>
-                    </div>
+                <div class="responsive-table-wrapper">
+                  <table class="table table-hover" id="applicationsTable">
+                    <thead>
+                      <tr>
+                        <th>Candidate</th>
+                        <th>Email</th>
+                        <th>Job</th>
+                        <th>Applied Date</th>
+                        <th>Status</th>
+                        <th>Skills</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="applicationsTableBody">
+                      <tr><td colspan="7" class="text-center">Loading...</td></tr>
+                    </tbody>
+                  </table>
                 </div>
 
                 <div class="recruitment-analytics">
@@ -200,98 +151,62 @@
         return 'new';
     }
 
-    function buildCard(app) {
+    function buildTableRow(app) {
         const jobTitle = app.job ? (app.job.title || app.job.name || app.job.id || '') : '';
         const skills = (app.skills || '').split(',').map(s => s.trim()).filter(Boolean).slice(0,5);
         const statusKey = normalizeStatus(app.status);
-        const css = statusKey === 'new' ? 'new' : statusKey;
         return `
-        <div class="application-card ${css}" data-id="${app.id}">
-            <div class="candidate-info">
-                <img src="https://via.placeholder.com/50" alt="Avatar">
-                <div>
-                    <h4>${app.candidateName || ''}</h4>
-                    <span class="position">${jobTitle}</span>
-                    <span class="application-date">Applied: ${formatDate(app.applicationDate)}</span>
-                </div>
-            </div>
-            ${skills.length ? `<div class="candidate-skills">${skills.map(s => `<span class="skill-tag">${s}</span>`).join('')}</div>` : ''}
-            <div class="card-actions">
-                ${app.resumePath ? `<a class="btn-icon" href="${app.resumePath}" target="_blank" title="View Resume"><i class="fas fa-file-alt"></i></a>` : '<button class="btn-icon" title="No resume"><i class="fas fa-file-alt"></i></button>'}
-                <button class="btn-icon" title="Shortlist" onclick="shortlistApp(${app.id})"><i class="fas fa-check"></i></button>
-                <button class="btn-icon" title="Reject" onclick="rejectApp(${app.id})"><i class="fas fa-times"></i></button>
-            </div>
-        </div>`;
+            <tr data-id="${app.id}">
+                <td>
+                    <div style="display:flex;align-items:center;gap:0.5rem;">
+                        <img src="https://via.placeholder.com/36" alt="Avatar" style="border-radius:50%;width:36px;height:36px;">
+                        <div>
+                            <div style="font-weight:600;">${app.candidateName || ''}</div>
+                        </div>
+                    </div>
+                </td>
+                <td>${app.candidateEmail || ''}</td>
+                <td>${jobTitle}</td>
+                <td>${formatDate(app.applicationDate)}</td>
+                <td><span class="status-badge status-${statusKey}">${statusKey.charAt(0).toUpperCase() + statusKey.slice(1)}</span></td>
+                <td>${skills.length ? skills.map(s => `<span class="skill-tag">${s}</span>`).join(' ') : ''}</td>
+                <td>
+                    ${app.resumePath ? `<a class="btn-icon" href="${app.resumePath}" target="_blank" title="View Resume"><i class="fas fa-file-alt"></i></a>` : '<button class="btn-icon" title="No resume"><i class="fas fa-file-alt"></i></button>'}
+                    <button class="btn-icon" title="Shortlist" onclick="shortlistApp(${app.id})"><i class="fas fa-check"></i></button>
+                    <button class="btn-icon" title="Reject" onclick="rejectApp(${app.id})"><i class="fas fa-times"></i></button>
+                </td>
+            </tr>
+        ';
     }
 
+    // Filtering removed: always return all applications
     function applyFilters(apps) {
-        const jobId = document.getElementById('jobFilter').value;
-        const status = document.getElementById('statusFilter').value;
-        const q = document.getElementById('searchCandidate').value.trim().toLowerCase();
-        return apps.filter(a => {
-            const byJob = !jobId || (a.job && String(a.job.id) === String(jobId));
-            const byStatus = !status || normalizeStatus(a.status) === status;
-            const bySearch = !q ||
-                (a.candidateName && a.candidateName.toLowerCase().includes(q)) ||
-                (a.candidateEmail && a.candidateEmail.toLowerCase().includes(q)) ||
-                (a.job && ((a.job.title && a.job.title.toLowerCase().includes(q)) || (a.job.name && a.job.name.toLowerCase().includes(q))));
-            return byJob && byStatus && bySearch;
-        });
+        return apps;
     }
 
     function render(apps) {
-        const cols = {
-            new: document.getElementById('col-new'),
-            screening: document.getElementById('col-screening'),
-            interview: document.getElementById('col-interview'),
-            offer: document.getElementById('col-offer'),
-            hired: document.getElementById('col-hired'),
-            rejected: document.getElementById('col-rejected')
-        };
-        Object.values(cols).forEach(c => c.innerHTML = '');
-
-        const counts = { new:0, screening:0, interview:0, offer:0, hired:0, rejected:0 };
+        const tableBody = document.getElementById('applicationsTableBody');
         const filtered = applyFilters(apps);
-        const selectedStatus = document.getElementById('statusFilter').value;
         if (!filtered.length) {
-            // Show helpful empty state in the most relevant column
-            const targetCol = selectedStatus && cols[selectedStatus] ? cols[selectedStatus] : cols.new;
-            targetCol.innerHTML = '<div>No applications found.</div>';
+            tableBody.innerHTML = '<tr><td colspan="7" class="text-center">No applications found.</td></tr>';
+        } else {
+            tableBody.innerHTML = filtered.map(buildTableRow).join('');
         }
-        filtered.forEach(a => {
-            const k = normalizeStatus(a.status);
-            if (!cols[k]) return; // skip unknown
-            counts[k]++;
-            cols[k].insertAdjacentHTML('beforeend', buildCard(a));
-        });
-        document.getElementById('count-new').textContent = String(counts.new);
-        document.getElementById('count-screening').textContent = String(counts.screening);
-        document.getElementById('count-interview').textContent = String(counts.interview);
-        document.getElementById('count-offer').textContent = String(counts.offer);
-        document.getElementById('count-hired').textContent = String(counts.hired);
-        document.getElementById('count-rejected').textContent = String(counts.rejected);
-
-        // analytics
-        document.getElementById('stat-total').textContent = String(apps.length);
-        document.getElementById('stat-interview').textContent = String(apps.filter(a => normalizeStatus(a.status) === 'interview').length);
-        document.getElementById('stat-offers').textContent = String(apps.filter(a => normalizeStatus(a.status) === 'offer').length);
-        document.getElementById('stat-hired').textContent = String(apps.filter(a => normalizeStatus(a.status) === 'hired').length);
+        // Optionally update analytics if you have them elsewhere
     }
 
+    // No job filter UI, so just fetch jobs if needed for other logic
     async function loadJobs() {
         try {
             const res = await fetch('/api/jobs');
             if (!res.ok) throw new Error();
             allJobs = await res.json();
-            const jf = document.getElementById('jobFilter');
-            const opts = (Array.isArray(allJobs) ? allJobs : []).map(j => `<option value="${j.id}">${j.title || j.name || j.id}</option>`).join('');
-            jf.insertAdjacentHTML('beforeend', opts);
-        } catch {}
+        } catch (e) {}
     }
 
     async function loadApplications() {
-        const col = document.getElementById('col-new');
-        col.innerHTML = '<div>Loading...</div>';
+        const tableBody = document.getElementById('applicationsTableBody');
+        tableBody.innerHTML = '<tr><td colspan="7" class="text-center">Loading...</td></tr>';
         try {
             const res = await fetch('/api/applications');
             if (!res.ok) throw new Error('Failed to load applications');
@@ -299,9 +214,7 @@
             allApplications = Array.isArray(data) ? data : [];
             render(allApplications);
         } catch (e) {
-            Object.values({
-                new: 'col-new', screening: 'col-screening', interview: 'col-interview', offer: 'col-offer', hired: 'col-hired'
-            }).forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = '<div style="color:red">Error loading applications</div>'; });
+            tableBody.innerHTML = '<tr><td colspan="7" class="text-center" style="color:red">Error loading applications</td></tr>';
             showToast('Error loading applications', 'error');
         }
     }
@@ -309,28 +222,30 @@
     // Actions
     async function shortlistApp(id) {
         try {
-            const res = await fetch(`/api/applications/${id}/shortlist`, { method: 'POST' });
+            const res = await fetch('/api/applications/' + id + '/shortlist', { method: 'POST' });
             if (!res.ok) throw new Error();
             showToast('Application shortlisted', 'success');
             await loadApplications();
-        } catch {
+        } catch (e) {
             showToast('Failed to shortlist', 'error');
         }
     }
     async function rejectApp(id) {
         if (!confirm('Reject this application?')) return;
         try {
-            const res = await fetch(`/api/applications/${id}/reject`, { method: 'POST' });
+            const res = await fetch('/api/applications/' + id + '/reject', { method: 'POST' });
             if (!res.ok) throw new Error();
             showToast('Application rejected', 'success');
             await loadApplications();
-        } catch {
+        } catch (e) {
             showToast('Failed to reject', 'error');
         }
     }
     window.shortlistApp = shortlistApp;
     window.rejectApp = rejectApp;
 
+
+    function escape(v) { return '"' + String(v).replace(/"/g,'""') + '"'; }
     function exportCSV() {
         const rows = applyFilters(allApplications).map(a => ({
             id: a.id,
@@ -343,14 +258,15 @@
             skills: (a.skills || '').replace(/\n|\r/g, ' ').trim()
         }));
         const headers = Object.keys(rows[0] || {id:'',candidateName:'',candidateEmail:'',jobId:'',jobTitle:'',applicationDate:'',status:'',skills:''});
-        const escape = v => `"${String(v).replace(/"/g,'""')}"`;
-        const lines = [headers.join(','), ...rows.map(r => headers.map(h => escape(r[h] ?? '')).join(','))];
+        const lines = [headers.join(',')].concat(rows.map(function(r) {
+            return headers.map(function(h) { return escape(r[h] || ''); }).join(',');
+        }));
         const blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         const ts = new Date().toISOString().slice(0,19).replace(/[:T]/g,'-');
         a.href = url;
-        a.download = `applications_${ts}.csv`;
+        a.download = 'applications_' + ts + '.csv';
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -358,19 +274,14 @@
         showToast('Exported CSV', 'success');
     }
 
-    // Events
-    document.getElementById('applyFiltersBtn').addEventListener('click', () => render(allApplications));
-    document.getElementById('statusFilter').addEventListener('change', () => render(allApplications));
-    document.getElementById('jobFilter').addEventListener('change', () => render(allApplications));
-    document.getElementById('searchCandidate').addEventListener('input', () => render(allApplications));
-    document.getElementById('btnExport').addEventListener('click', exportCSV);
-
-    // Init
+    // Init and Events
     document.addEventListener('DOMContentLoaded', () => {
         loadSessionUser();
         loadJobs();
         loadApplications();
+        document.getElementById('btnExport').addEventListener('click', exportCSV);
     });
-    </script>
+
+</script>
 </body>
-</html>
+</html

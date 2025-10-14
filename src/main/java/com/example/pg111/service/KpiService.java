@@ -25,4 +25,8 @@ public class KpiService {
     public List<Kpi> getKpisByEmployee(Employee employee) {
         return kpiRepository.findByEmployee(employee);
     }
+
+    public void deleteKpi(Integer id) {
+        kpiRepository.deleteById(id);
+    }
 }

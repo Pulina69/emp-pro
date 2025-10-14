@@ -1,5 +1,7 @@
 package com.example.pg111.controller;
 
+
+
 import com.example.pg111.model.Employee;
 import com.example.pg111.model.Kpi;
 import com.example.pg111.repository.EmployeeRepository;
@@ -24,6 +26,10 @@ public class KpiController {
         this.kpiService = kpiService;
         this.employeeRepository = employeeRepository;
         this.userRepository = userRepository;
+    }
+    @DeleteMapping("/{id}")
+    public void deleteKpi(@PathVariable Integer id) {
+        kpiService.deleteKpi(id);
     }
 
     @GetMapping

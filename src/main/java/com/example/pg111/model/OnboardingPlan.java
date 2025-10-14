@@ -16,6 +16,7 @@ public class OnboardingPlan {
     private Integer id;
 
     @Column(name = "plan_name", nullable = false)
+    // validation removed
     private String planName;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -24,37 +25,48 @@ public class OnboardingPlan {
     private Application application; // optional, not serialized to avoid lazy issues
 
     @Column(name = "candidate_name", nullable = false)
+    // validation removed
     private String candidateName;
 
     @Column(name = "position", nullable = false)
+    // validation removed
     private String position;
 
     @Column(name = "department")
+    // validation removed
     private String department;
 
     @Column(name = "manager")
+    // validation removed
     private String manager;
 
     @Column(name = "start_date", nullable = false)
+    // validation removed
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
     private LocalDate startDate;
 
     @Column(name = "duration_days", nullable = false)
+    // validation removed
     private Integer durationDays;
 
     @Column(name = "location")
+    // validation removed
     private String location;
 
     @Column(name = "email")
+    // validation removed
     private String email;
 
     @Column(name = "phone")
+    // validation removed
     private String phone;
 
     @Column(name = "status", nullable = false)
+    // validation removed
     private String status;
 
     @Column(name = "notes")
+    // validation removed
     private String notes;
 
     @Column(name = "created_at")

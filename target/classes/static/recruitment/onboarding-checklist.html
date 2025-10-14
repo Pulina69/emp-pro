@@ -1,3 +1,216 @@
+    <style>
+    /* ...existing styles... */
+    .table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        margin-top: 1.2rem;
+    }
+    table.plans {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        font-size: 1rem;
+        margin-bottom: 0;
+        box-shadow: none;
+    }
+    table.plans th, table.plans td {
+        border: 1px solid #e0e6ed;
+        padding: 0.65rem 0.7rem;
+        text-align: left;
+        vertical-align: middle;
+    }
+    table.plans th {
+        background: #f6f8fa;
+        font-weight: 600;
+        position: sticky;
+        top: 0;
+        z-index: 1;
+    }
+    table.plans tbody tr:nth-child(even) {
+        background: #f9fafb;
+    }
+    table.plans tbody tr:hover {
+        background: #e6f7ff;
+    }
+    .plans-status {
+        margin-bottom: 0.5rem;
+        font-size: 1rem;
+    }
+    </style>
+    <style>
+    /* Modal overlay and content styling */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0; top: 0; width: 100vw; height: 100vh;
+        background: rgba(0,0,0,0.25);
+        align-items: center; justify-content: center;
+    }
+    .modal.show { display: flex; }
+    .modal-content {
+        background: #fff;
+        border-radius: 10px;
+        max-width: 480px;
+        width: 100%;
+        padding: 2rem 2.5rem;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+        position: relative;
+        animation: modalIn .18s cubic-bezier(.4,0,.2,1);
+    }
+    @keyframes modalIn {
+        from { transform: translateY(40px) scale(.98); opacity: 0; }
+        to { transform: none; opacity: 1; }
+    }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.2rem; }
+    .close-modal { background: none; border: none; font-size: 1.5rem; color: #888; cursor: pointer; transition: color 0.2s; }
+    .close-modal:hover { color: #c0392b; }
+    .form-grid > div, .form-grid > .full { margin-bottom: 1rem; }
+    .form-grid label { font-weight: 500; margin-bottom: 0.2rem; display: block; }
+    .form-grid input, .form-grid select, .form-grid textarea {
+        width: 100%; padding: 0.5rem 0.7rem; border: 1px solid #cfd8dc; border-radius: 5px; font-size: 1rem; background: #f8fafc; transition: border 0.2s; outline: none;
+    }
+    .form-grid input:focus, .form-grid select:focus, .form-grid textarea:focus { border: 1.5px solid #2d8659; background: #fff; }
+    .modal-actions { display: flex; gap: 1rem; justify-content: flex-end; }
+
+    /* Center main content vertically and horizontally */
+    body, html {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+    }
+    .container {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+    .main-content {
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding-top: 40px;
+    }
+    .module.active {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+        padding: 2.5rem 2.5rem 2rem 2.5rem;
+        margin-top: 32px;
+    }
+    .module-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1.5rem;
+    }
+    .header-actions {
+        display: flex;
+        align-items: center;
+    }
+    </style>
+    <style>
+    /* Modal overlay and content styling */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0; top: 0; width: 100vw; height: 100vh;
+        background: rgba(0,0,0,0.25);
+        align-items: center; justify-content: center;
+    }
+    .modal.show { display: flex; }
+    .modal-content {
+        background: #fff;
+        border-radius: 10px;
+        max-width: 480px;
+        width: 100%;
+        padding: 2rem 2.5rem;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+        position: relative;
+        animation: modalIn .18s cubic-bezier(.4,0,.2,1);
+    }
+    @keyframes modalIn {
+        from { transform: translateY(40px) scale(.98); opacity: 0; }
+        to { transform: none; opacity: 1; }
+    }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.2rem; }
+    .close-modal { background: none; border: none; font-size: 1.5rem; color: #888; cursor: pointer; transition: color 0.2s; }
+    .close-modal:hover { color: #c0392b; }
+    .form-grid > div, .form-grid > .full { margin-bottom: 1rem; }
+    .form-grid label { font-weight: 500; margin-bottom: 0.2rem; display: block; }
+    .form-grid input, .form-grid select, .form-grid textarea {
+        width: 100%; padding: 0.5rem 0.7rem; border: 1px solid #cfd8dc; border-radius: 5px; font-size: 1rem; background: #f8fafc; transition: border 0.2s; outline: none;
+    }
+    .form-grid input:focus, .form-grid select:focus, .form-grid textarea:focus { border: 1.5px solid #2d8659; background: #fff; }
+    .modal-actions { display: flex; gap: 1rem; justify-content: flex-end; }
+    </style>
+<script>
+// Modal popup logic for onboarding plan
+document.addEventListener('DOMContentLoaded', function() {
+    // Function to load onboarding plans and render table
+    async function loadOnboardingPlans() {
+        try {
+            const res = await fetch('/api/onboarding-plans');
+            if (!res.ok) throw new Error('API response not ok');
+            const plans = await res.json();
+            console.log('Fetched onboarding plans:', plans);
+            const tbody = document.getElementById('plansTableBody');
+            const plansCount = document.getElementById('plansCount');
+            if (!plans || plans.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="13" style="text-align:center;color:#6b7280">No plans yet. Click \\"Create Onboarding Plan\\" to add one.</td></tr>';
+                plansCount.textContent = '0';
+                document.getElementById('plansTableBody').insertAdjacentHTML('beforebegin', '<div id="plansErrorMsg" style="color:#c0392b;text-align:center"></div>');
+                document.getElementById('plansErrorMsg').textContent = 'No onboarding plans found in the database.';
+                return;
+            }
+            if (document.getElementById('plansErrorMsg')) document.getElementById('plansErrorMsg').remove();
+            tbody.innerHTML = plans.map(plan => `
+                <tr>
+                    <td>${plan.planName || ''}</td>
+                    <td>${plan.status || ''}</td>
+                    <td>${plan.candidateName || ''}</td>
+                    <td>${plan.position || ''}</td>
+                    <td>${plan.department || ''}</td>
+                    <td>${plan.manager || ''}</td>
+                    <td>${plan.startDate || ''}</td>
+                    <td>${plan.durationDays || ''}</td>
+                    <td>${plan.location || ''}</td>
+                    <td>${plan.email || ''}</td>
+                    <td>${plan.phone || ''}</td>
+                    <td>${plan.notes || ''}</td>
+                    <td></td>
+                </tr>
+            `).join('');
+            plansCount.textContent = plans.length;
+        } catch (err) {
+            console.error('Error loading onboarding plans:', err);
+            document.getElementById('plansTableBody').innerHTML = '<tr><td colspan="13" style="text-align:center;color:#c0392b">Error loading plans: ' + err + '</td></tr>';
+            document.getElementById('plansCount').textContent = '0';
+            if (!document.getElementById('plansErrorMsg')) {
+                document.getElementById('plansTableBody').insertAdjacentHTML('beforebegin', '<div id="plansErrorMsg" style="color:#c0392b;text-align:center"></div>');
+            }
+            document.getElementById('plansErrorMsg').textContent = 'Error loading onboarding plans: ' + err;
+        }
+    }
+
+    const modal = document.getElementById('planModal');
+    const openBtn = document.getElementById('openPlanModalBtn');
+    const closeBtn = document.getElementById('closePlanModal');
+    const cancelBtn = document.getElementById('cancelPlanBtn');
+    const form = document.getElementById('planForm');
+    function showModal() { modal.classList.add('show'); }
+    function hideModal() { modal.classList.remove('show'); }
+    openBtn?.addEventListener('click', showModal);
+    closeBtn?.addEventListener('click', hideModal);
+    cancelBtn?.addEventListener('click', hideModal);
+    modal?.addEventListener('click', (e)=>{ if(e.target === modal) hideModal(); });
+});
+</script>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -69,8 +282,10 @@
                                 </select>
                             </div>
                             <div>
-                                <label for="candidateName">Candidate Name</label>
-                                <input type="text" id="candidateName" name="candidateName" placeholder="Jane Doe" required>
+                                <label for="candidateId">Candidate</label>
+                                <select id="candidateId" name="candidateId" required>
+                                    <option value="">Select candidate...</option>
+                                </select>
                             </div>
                             <div>
                                 <label for="position">Position</label>
@@ -81,9 +296,92 @@
                                 <input type="text" id="department" name="department" placeholder="IT / Engineering">
                             </div>
                             <div>
-                                <label for="manager">Manager</label>
-                                <input type="text" id="manager" name="manager" placeholder="John Smith">
+                                <label for="managerId">Manager</label>
+                                <select id="managerId" name="managerId">
+                                    <option value="">Select manager...</option>
+                                </select>
                             </div>
+<script>
+// Modal popup logic for onboarding plan
+document.addEventListener('DOMContentLoaded', function() {
+    const modal = document.getElementById('planModal');
+    const openBtn = document.getElementById('openPlanModalBtn');
+    const closeBtn = document.getElementById('closePlanModal');
+    const cancelBtn = document.getElementById('cancelPlanBtn');
+    const form = document.getElementById('planForm');
+    function showModal() { modal.classList.add('show'); loadDropdowns(); }
+    function hideModal() { modal.classList.remove('show'); }
+    openBtn?.addEventListener('click', showModal);
+    closeBtn?.addEventListener('click', hideModal);
+    cancelBtn?.addEventListener('click', hideModal);
+    modal?.addEventListener('click', (e)=>{ if(e.target === modal) hideModal(); });
+
+    async function loadDropdowns() {
+        // Populate candidate dropdown from /api/applications (job applicants)
+        try {
+            const res = await fetch('/api/applications');
+            if (!res.ok) throw new Error();
+            const applications = await res.json();
+            const candidateSelect = document.getElementById('candidateId');
+            candidateSelect.innerHTML = '<option value="">Select candidate...</option>' +
+                applications.map(app => `<option value="${app.id}">${app.candidateName} (${app.job && app.job.title ? app.job.title : ''})</option>`).join('');
+        } catch {
+            document.getElementById('candidateId').innerHTML = '<option value="">No candidates found</option>';
+        }
+        // Populate manager dropdown from /api/employees
+        try {
+            const res = await fetch('/api/employees');
+            if (!res.ok) throw new Error();
+            const employees = await res.json();
+            const managerSelect = document.getElementById('managerId');
+            managerSelect.innerHTML = '<option value="">Select manager...</option>' +
+                employees.map(e => `<option value="${e.id}">${e.firstName} ${e.lastName}</option>`).join('');
+        } catch {
+            document.getElementById('managerId').innerHTML = '<option value="">No managers found</option>';
+        }
+    }
+
+    // Handle onboarding plan form submission
+    form?.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const formData = new FormData(form);
+        const plan = {
+            planName: formData.get('planName'),
+            status: formData.get('status'),
+            position: formData.get('position'),
+            department: formData.get('department'),
+            startDate: formData.get('startDate'),
+            durationDays: formData.get('durationDays'),
+            location: formData.get('location'),
+            email: formData.get('email'),
+            phone: formData.get('phone'),
+            notes: formData.get('notes')
+        };
+        const candidateId = formData.get('candidateId');
+        const managerId = formData.get('managerId');
+        try {
+            const res = await fetch(`/api/onboarding-plans?candidateId=${encodeURIComponent(candidateId)}&managerId=${encodeURIComponent(managerId)}`,
+                {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(plan)
+                }
+            );
+            if (!res.ok) throw new Error('Failed to save onboarding plan');
+            hideModal();
+            form.reset();
+            await loadOnboardingPlans();
+            alert('Onboarding plan saved successfully!');
+        } catch (err) {
+            alert('Error saving onboarding plan.');
+        }
+    // Load plans on page load
+    loadOnboardingPlans();
+    // Reload plans on button click
+    document.getElementById('reloadPlansBtn')?.addEventListener('click', loadOnboardingPlans);
+    });
+});
+</script>
                             <div>
                                 <label for="startDate">Start Date</label>
                                 <input type="date" id="startDate" name="startDate" required>
@@ -116,463 +414,35 @@
                     </div>
                 </div>
 
-                <div class="onboarding-tabs">
-                    <button class="tab-btn active">Active Onboarding</button>
-                    <button class="tab-btn">Upcoming Hires</button>
-                    <button class="tab-btn">Completed</button>
-                    <button class="tab-btn">Templates</button>
+                <!-- Onboarding Plans Table -->
+                <div class="plans-status">
+                    Plans: <span id="plansCount">0</span>
+                    <button class="btn btn-outline" id="reloadPlansBtn" style="margin-left:8px;padding:2px 8px"><i class="fas fa-rotate-right"></i> Reload</button>
                 </div>
-
-                <div class="tab-content" id="active">
-                    <!-- Onboarding Plans Table -->
-                    <div class="plans-status">
-                        Plans: <span id="plansCount">0</span>
-                        <button class="btn btn-outline" id="reloadPlansBtn" style="margin-left:8px;padding:2px 8px"><i class="fas fa-rotate-right"></i> Reload</button>
-                    </div>
-                    <div class="table-wrapper">
-                        <table class="plans" id="onboardingPlansTable">
-                            <thead>
-                                <tr>
-                                    <th>Plan</th>
-                                    <th>Status</th>
-                                    <th>Candidate</th>
-                                    <th>Position</th>
-                                    <th>Department</th>
-                                    <th>Manager</th>
-                                    <th>Start Date</th>
-                                    <th>Duration</th>
-                                    <th>Location</th>
-                                    <th>Email</th>
-                                    <th>Phone</th>
-                                    <th>Notes</th>
-                                    <th>Action</th>
-                                </tr>
-                            </thead>
-                            <tbody id="plansTableBody">
-                                <tr><td colspan="13" style="text-align:center;color:#6b7280">No plans yet. Click "Create Onboarding Plan" to add one.</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <div class="active-onboarding" id="activeOnboarding">
-                        <div>Loading...</div>
-                    </div>
+                <div class="table-wrapper">
+                    <table class="plans" id="onboardingPlansTable">
+                        <thead>
+                            <tr>
+                                <th>Plan</th>
+                                <th>Status</th>
+                                <th>Candidate</th>
+                                <th>Position</th>
+                                <th>Department</th>
+                                <th>Manager</th>
+                                <th>Start Date</th>
+                                <th>Duration</th>
+                                <th>Location</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Notes</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="plansTableBody">
+                            <tr><td colspan="13" style="text-align:center;color:#6b7280">No plans yet. Click \"Create Onboarding Plan\" to add one.</td></tr>
+                        </tbody>
+                    </table>
                 </div>
-
-                <div class="tab-content" id="upcoming" style="display: none;">
-                    <div class="upcoming-hires" id="upcomingHires"><div>Loading...</div></div>
-                </div>
-
-                <div class="tab-content" id="completed" style="display: none;">
-                    <div class="completed-onboarding">
-                        <div class="completed-summary">
-                            <div class="summary-stats" id="completedStats">
-                                <div>Loading...</div>
-                            </div>
-                        </div>
-                        <div class="completed-list" id="completedList"><div>Loading...</div></div>
-                    </div>
-                </div>
-
-                <div class="tab-content" id="templates" style="display: none;">
-                    <div class="onboarding-templates">
-                        <div class="template-grid">
-                            <div class="template-card">
-                                <div class="template-header">
-                                    <h4>Standard Employee Onboarding</h4>
-                                    <span class="template-type">Default</span>
-                                </div>
-                                <div class="template-details">
-                                    <p>Comprehensive 30-day onboarding program for all new employees including orientation, training, and integration activities.</p>
-                                    <div class="template-stats">
-                                        <span>25 tasks</span>
-                                        <span>4 phases</span>
-                                        <span>30 days</span>
-                                    </div>
-                                </div>
-                                <div class="template-actions">
-                                    <button class="btn btn-outline">
-                                        <i class="fas fa-eye"></i> Preview
-                                    </button>
-                                    <button class="btn btn-primary">
-                                        <i class="fas fa-plus"></i> Use Template
-                                    </button>
-                                    <button class="btn btn-secondary">
-                                        <i class="fas fa-edit"></i> Edit
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div class="template-card">
-                                <div class="template-header">
-                                    <h4>IT Department Onboarding</h4>
-                                    <span class="template-type">Department-Specific</span>
-                                </div>
-                                <div class="template-details">
-                                    <p>Specialized onboarding for IT roles including technical setup, security protocols, and development environment configuration.</p>
-                                    <div class="template-stats">
-                                        <span>30 tasks</span>
-                                        <span>5 phases</span>
-                                        <span>21 days</span>
-                                    </div>
-                                </div>
-                                <div class="template-actions">
-                                    <button class="btn btn-outline">
-                                        <i class="fas fa-eye"></i> Preview
-                                    </button>
-                                    <button class="btn btn-primary">
-                                        <i class="fas fa-plus"></i> Use Template
-                                    </button>
-                                    <button class="btn btn-secondary">
-                                        <i class="fas fa-edit"></i> Edit
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div class="template-card">
-                                <div class="template-header">
-                                    <h4>Remote Employee Onboarding</h4>
-                                    <span class="template-type">Remote-Specific</span>
-                                </div>
-                                <div class="template-details">
-                                    <p>Adapted onboarding process for remote employees with virtual meetings, online training, and digital integration activities.</p>
-                                    <div class="template-stats">
-                                        <span>22 tasks</span>
-                                        <span>4 phases</span>
-                                        <span>28 days</span>
-                                    </div>
-                                </div>
-                                <div class="template-actions">
-                                    <button class="btn btn-outline">
-                                        <i class="fas fa-eye"></i> Preview
-                                    </button>
-                                    <button class="btn btn-primary">
-                                        <i class="fas fa-plus"></i> Use Template
-                                    </button>
-                                    <button class="btn btn-secondary">
-                                        <i class="fas fa-edit"></i> Edit
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div class="template-card create-new">
-                                <div class="create-template">
-                                    <i class="fas fa-plus-circle"></i>
-                                    <h4>Create New Template</h4>
-                                    <p>Build a custom onboarding template tailored to your specific needs</p>
-                                    <button class="btn btn-primary">
-                                        <i class="fas fa-plus"></i> Create Template
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </main>
-    </div>
-<script>
-// Utilities
-const fmt = (d)=> d ? new Date(d).toLocaleDateString() : '';
-const daysUntil = (d)=> { if(!d) return ''; const diff = Math.ceil((new Date(d) - new Date())/86400000); return diff>=0? `${diff} days to start` : `${Math.abs(diff)} days since`; };
-
-function cardActive(emp){
-    const pct = emp.progressPercent ?? 0;
-    return `
-    <div class="onboarding-card ${pct>=75?'in-progress':(pct>=25?'early-stage':'pending')}">
-        <div class="employee-header">
-            <div class="employee-info">
-                <img src="https://via.placeholder.com/60" alt="Avatar">
-                <div>
-                    <h3>${emp.name || ''}</h3>
-                    <span class="position">${emp.position || ''}</span>
-                    <span class="start-date">Started: ${fmt(emp.startDate)}</span>
-                </div>
-            </div>
-            <div class="onboarding-progress">
-                <div class="progress-circle"><div class="circle-progress-75"><span>${pct}%</span></div></div>
-                <span class="progress-label">${emp.dayLabel || ''}</span>
-            </div>
-        </div>
-        <div class="onboarding-actions">
-            <button class="btn btn-outline"><i class="fas fa-edit"></i> Update Progress</button>
-            <button class="btn btn-primary"><i class="fas fa-bell"></i> Send Reminder</button>
-            <button class="btn btn-success"><i class="fas fa-calendar"></i> Schedule Check-in</button>
-        </div>
-    </div>`;
-}
-
-function cardUpcoming(offer){
-    const app = offer.application || {}; const job = app.job || {}; const cand = app.candidateName || '';
-    const sd = offer.startDate ? fmt(offer.startDate) : 'TBD';
-    return `
-    <div class="hire-card">
-        <div class="hire-info">
-            <img src="https://via.placeholder.com/60" alt="Avatar">
-            <div>
-                <h3>${cand}</h3>
-                <span class="position">${job.title || job.name || ''}</span>
-                <span class="start-date">Start Date: ${sd}</span>
-            </div>
-        </div>
-        <div class="prep-status">
-            <div class="prep-progress">
-                <div class="progress-bar"><div class="progress-fill" style="width: 50%"></div></div>
-                <span>Prep in progress</span>
-            </div>
-            <div class="days-remaining"><span>${offer.startDate?daysUntil(offer.startDate):''}</span></div>
-        </div>
-        <div class="hire-actions">
-            <button class="btn btn-outline"><i class="fas fa-list"></i> View Prep List</button>
-            <button class="btn btn-primary"><i class="fas fa-play"></i> Start Onboarding</button>
-        </div>
-    </div>`;
-}
-
-function cardCompleted(emp){
-    return `
-    <div class="completed-card">
-        <div class="completion-info">
-            <img src="https://via.placeholder.com/50" alt="Avatar">
-            <div>
-                <h4>${emp.name || ''}</h4>
-                <span>${emp.position || ''}</span>
-                <span class="completion-date">Completed: ${fmt(emp.completedDate)}</span>
-            </div>
-        </div>
-        <div class="completion-actions">
-            <button class="btn btn-outline"><i class="fas fa-file-alt"></i> View Report</button>
-            <button class="btn btn-primary"><i class="fas fa-user"></i> View Employee</button>
-        </div>
-    </div>`;
-}
-
-async function loadUpcoming(){
-    const el = document.getElementById('upcomingHires');
-    el.innerHTML = '<div>Loading...</div>';
-    try{
-        if(location.protocol === 'file:'){
-            el.innerHTML = '<div style="color:#b91c1c;background:#fef2f2;padding:10px;border-radius:8px">Open this page via the app server (http://localhost:8080/recruitment/onboarding-checklist.html). API calls cannot run from file://</div>';
-            return;
-        }
-        const r = await fetch('/api/offers');
-        if(!r.ok) throw new Error('Failed to load offers');
-        const offers = await r.json();
-        const list = Array.isArray(offers)?offers:[];
-        // Show Pending or Accepted as upcoming; startDate optional
-        const upcoming = list.filter(o=>{
-            const s = (o.status||'').toLowerCase();
-            return s==='accepted' || s==='pending';
-        });
-        // Sort: with startDate ascending first, then without
-        upcoming.sort((a,b)=>{
-            const da = a.startDate ? new Date(a.startDate).getTime() : Infinity;
-            const db = b.startDate ? new Date(b.startDate).getTime() : Infinity;
-            return da - db;
-        });
-        el.innerHTML = upcoming.length ? upcoming.map(cardUpcoming).join('') : '<div>No upcoming hires.</div>';
-    }catch(e){
-        console.error('loadUpcoming error:', e);
-        el.innerHTML = '<div style="color:#b91c1c;background:#fef2f2;padding:10px;border-radius:8px">Error loading upcoming hires</div>';
-    }
-}
-
-async function loadActive(){
-    const el = document.getElementById('activeOnboarding');
-    el.innerHTML = '<div>Loading...</div>';
-    try{
-        // Using accepted offers with startDate<=today as "active"
-        if(location.protocol === 'file:'){
-            el.innerHTML = '<div style="color:#b91c1c;background:#fef2f2;padding:10px;border-radius:8px">Open this page via the app server (http://localhost:8080/recruitment/onboarding-checklist.html). API calls cannot run from file://</div>';
-            return;
-        }
-        const r = await fetch('/api/offers');
-        if(!r.ok) throw new Error();
-        const offers = await r.json();
-        const today = new Date();
-        const list = Array.isArray(offers)?offers:[];
-        const active = list.filter(o=>{
-                const s = (o.status||'').toLowerCase();
-                const sd = o.startDate ? new Date(o.startDate) : null;
-                return s==='accepted' && sd && sd <= today;
-            })
-            .map(o=> ({ name: (o.application?.candidateName)||'', position: (o.application?.job?.title)||'', startDate: o.startDate, progressPercent: 50, dayLabel: '' }));
-        el.innerHTML = active.length ? active.map(cardActive).join('') : '<div>No active onboarding.</div>';
-    }catch(e){
-        console.error('loadActive error:', e);
-        el.innerHTML = '<div style="color:#b91c1c;background:#fef2f2;padding:10px;border-radius:8px">Error loading active onboarding</div>';
-    }
-}
-
-async function loadCompleted(){
-    const stats = document.getElementById('completedStats');
-    const list = document.getElementById('completedList');
-    try{
-        // No dedicated API; show empty state
-        stats.innerHTML = '<div class="stat-card"><span class="stat-number">0</span><span class="stat-label">Completed</span></div>';
-        list.innerHTML = '<div>No completed onboarding yet.</div>';
-    }catch{ list.innerHTML = '<div style="color:red">Error loading completed</div>'; }
-}
-
-function setupTabs(){
-    const btns = Array.from(document.querySelectorAll('.onboarding-tabs .tab-btn'));
-    const tabs = Array.from(document.querySelectorAll('.tab-content'));
-    btns.forEach((b, idx)=> b.addEventListener('click', ()=>{
-        btns.forEach(x=>x.classList.remove('active')); b.classList.add('active');
-        tabs.forEach((t,i)=> t.style.display = i===idx ? '' : 'none');
-    }));
-    if(btns[0]) btns[0].click();
-}
-
-document.addEventListener('DOMContentLoaded', ()=>{
-    setupTabs();
-    loadActive();
-    loadUpcoming();
-    loadCompleted();
-    // Plans: modal + table wiring
-    initPlanModal();
-    loadPlansFromApi();
-});
-
-// ============ Onboarding Plan (Form -> Table) ============
-function initPlanModal(){
-    const modal = document.getElementById('planModal');
-    const openBtn = document.getElementById('openPlanModalBtn');
-    const closeBtn = document.getElementById('closePlanModal');
-    const cancelBtn = document.getElementById('cancelPlanBtn');
-    const form = document.getElementById('planForm');
-
-    function show(){ modal.classList.add('show'); }
-    function hide(){ modal.classList.remove('show'); }
-
-    openBtn?.addEventListener('click', show);
-    document.getElementById('reloadPlansBtn')?.addEventListener('click', loadPlansFromApi);
-    closeBtn?.addEventListener('click', hide);
-    cancelBtn?.addEventListener('click', hide);
-    modal?.addEventListener('click', (e)=>{ if(e.target === modal) hide(); });
-
-    form?.addEventListener('submit', async (e)=>{
-        e.preventDefault();
-        const data = Object.fromEntries(new FormData(form).entries());
-        // POST to API
-        try{
-            if(location.protocol === 'file:') throw new Error('Open via http://localhost:8080');
-            const res = await fetch('/api/onboarding-plans',{
-                method:'POST',
-                headers:{'Content-Type':'application/json'},
-                body: JSON.stringify(data)
-            });
-            if(!res.ok) throw new Error('Server error');
-            const saved = await res.json();
-            addPlanRow(saved);
-            form.reset();
-            hide();
-            toast('Saved','Onboarding plan saved successfully.','success');
-        }catch(err){
-            console.error('create plan failed', err);
-            toast('Error','Failed to save onboarding plan.','error');
-        }
-    });
-}
-
-async function loadPlansFromApi(){
-    const tbody = document.getElementById('plansTableBody');
-    tbody.innerHTML = '<tr><td colspan="13" style="text-align:center;color:#6b7280">Loading plans...</td></tr>';
-    try{
-        if(location.protocol === 'file:') throw new Error('Open via http://localhost:8080');
-        const res = await fetch('/api/onboarding-plans');
-        if(!res.ok) throw new Error('Failed to load');
-        const plans = await res.json();
-        console.debug('onboarding plans loaded:', plans);
-        tbody.innerHTML = '';
-        if(!plans || !plans.length){
-            tbody.innerHTML = '<tr><td colspan="13" style="text-align:center;color:#6b7280">No plans yet. Click "Create Onboarding Plan" to add one.</td></tr>';
-            document.getElementById('plansCount').textContent = '0';
-            return;
-        }
-        document.getElementById('plansCount').textContent = plans.length;
-        plans.forEach(addPlanRow);
-    }catch(err){
-        console.error('loadPlansFromApi error', err);
-        tbody.innerHTML = '<tr><td colspan="13" style="text-align:center;color:#b91c1c;background:#fef2f2">Error loading plans.</td></tr>';
-        document.getElementById('plansCount').textContent = '0';
-    }
-}
-
-function addPlanRow(p){
-    const tbody = document.getElementById('plansTableBody');
-    if(tbody.children.length===1 && tbody.children[0].querySelector('td')?.getAttribute('colspan')==='13'){
-        tbody.innerHTML = '';
-    }
-    const tr = document.createElement('tr');
-    tr.innerHTML = `
-        <td>${escapeHtml(p.planName)}</td>
-        <td>${escapeHtml(p.status)}</td>
-        <td>${escapeHtml(p.candidateName)}</td>
-        <td>${escapeHtml(p.position)}</td>
-        <td>${escapeHtml(p.department||'')}</td>
-        <td>${escapeHtml(p.manager||'')}</td>
-        <td>${escapeHtml(p.startDate)}</td>
-        <td>${escapeHtml(p.durationDays)}</td>
-        <td>${escapeHtml(p.location||'')}</td>
-        <td>${escapeHtml(p.email||'')}</td>
-        <td>${escapeHtml(p.phone||'')}</td>
-        <td style="max-width:240px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${escapeHtml(p.notes||'')}">${escapeHtml(p.notes||'')}</td>
-        <td class="action-cell">
-            <button class="btn btn-outline" title="Delete"><i class="fas fa-trash"></i></button>
-        </td>`;
-    const delBtn = tr.querySelector('button');
-    delBtn.addEventListener('click', async ()=>{
-        if(!confirm('Delete this onboarding plan?')) return;
-        try{
-            if(location.protocol === 'file:') throw new Error('Open via http://localhost:8080');
-            if(!p.id){ throw new Error('Missing plan id'); }
-            const res = await fetch(`/api/onboarding-plans/${p.id}`,{ method:'DELETE' });
-            if(!res.ok) throw new Error('Delete failed');
-            tr.remove();
-            toast('Deleted','Onboarding plan deleted.','success');
-            if(!document.getElementById('plansTableBody').children.length){
-                loadPlansFromApi();
-            }
-        }catch(err){
-            console.error('delete plan failed', err);
-            toast('Error','Failed to delete onboarding plan.','error');
-        }
-    });
-    tbody.appendChild(tr);
-}
-
-function escapeHtml(s){
-    return String(s||'')
-        .replace(/&/g,'&amp;')
-        .replace(/</g,'&lt;')
-        .replace(/>/g,'&gt;')
-        .replace(/"/g,'&quot;')
-        .replace(/'/g,'&#039;');
-}
-
-// Toast helper
-function ensureToastContainer(){
-    let c = document.querySelector('.toast-container');
-    if(!c){
-        c = document.createElement('div');
-        c.className = 'toast-container';
-        document.body.appendChild(c);
-    }
-    return c;
-}
-
-function toast(title, msg, type='success', timeout=2800){
-    const c = ensureToastContainer();
-    const el = document.createElement('div');
-    el.className = `toast ${type}`;
-    el.innerHTML = `<span class="title">${escapeHtml(title)}</span> <span class="msg">${escapeHtml(msg)}</span>`;
-    c.appendChild(el);
-    requestAnimationFrame(()=> el.classList.add('show'));
-    setTimeout(()=>{
-        el.classList.remove('show');
-        setTimeout(()=> el.remove(), 250);
-    }, timeout);
-}
 </script>
 </body>
 </html>
