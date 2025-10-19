@@ -67,7 +67,7 @@
                 <div id="toast" style="position:fixed;bottom:20px;right:20px;min-width:220px;padding:12px 18px;background:#222;color:#fff;border-radius:6px;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,.25);opacity:0;pointer-events:none;transform:translateY(10px);transition:all .3s ease;z-index:1000"></div>
         <script>
 
-// Tab switching
+// Tab switching with content loading
 document.querySelectorAll('.recruitment-tabs .tab-btn').forEach((btn, idx) => {
     btn.addEventListener('click', function() {
         document.querySelectorAll('.recruitment-tabs .tab-btn').forEach(b => b.classList.remove('active'));
@@ -75,10 +75,15 @@ document.querySelectorAll('.recruitment-tabs .tab-btn').forEach((btn, idx) => {
         document.querySelectorAll('.tab-content').forEach((tab, i) => {
             tab.classList.toggle('active', i === idx);
         });
+        if (idx === 0) {
+            loadJobs();
+        } else {
+            loadApplications();
+        }
     });
 });
 
-// Helper: set active tab by name ('jobs' | 'applications')
+// Helper: set active tab by name ('jobs' | 'applications') and load content
 function setActiveTab(name) {
     const map = { jobs: 0, applications: 1 };
     const idx = map[name] ?? 0;
@@ -88,6 +93,11 @@ function setActiveTab(name) {
     document.querySelectorAll('.tab-content').forEach((tab, i) => {
         tab.classList.toggle('active', i === idx);
     });
+    if (idx === 0) {
+        loadJobs();
+    } else {
+        loadApplications();
+    }
 }
 
 // Default to Job Postings, but allow ?tab=applications or #applications
@@ -152,6 +162,8 @@ async function loadApplications() {
             </div>
 </main>
 <style>
+.tab-content { display: none; }
+.tab-content.active { display: block; }
 /* Modern Recruitment Page Styles */
 .job-postings {
     display: flex;
@@ -306,11 +318,7 @@ function escapeHtml(unsafe) {
          .replace(/'/g, "&#039;");
 }
 
-// Initial load
-document.addEventListener('DOMContentLoaded', function() {
-    loadJobs();
-    loadApplications();
-});
+// Remove simultaneous initial load; handled by setActiveTab
 </script>
             </div>
         </main>

@@ -58,8 +58,6 @@
                 <div id="applications" class="tab-content">
                     <div class="application-tracking">
                         <h3>Application Tracking</h3>
-                        <!-- Show job postings here as well -->
-                        <div class="job-postings" id="jobPostingsInApplications"></div>
                         <div id="applicationList">
                             <!-- Applications will be loaded here by JS -->
                         </div>
@@ -69,7 +67,7 @@
                 <div id="toast" style="position:fixed;bottom:20px;right:20px;min-width:220px;padding:12px 18px;background:#222;color:#fff;border-radius:6px;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,.25);opacity:0;pointer-events:none;transform:translateY(10px);transition:all .3s ease;z-index:1000"></div>
         <script>
 
-// Tab switching
+// Tab switching with content loading
 document.querySelectorAll('.recruitment-tabs .tab-btn').forEach((btn, idx) => {
     btn.addEventListener('click', function() {
         document.querySelectorAll('.recruitment-tabs .tab-btn').forEach(b => b.classList.remove('active'));
@@ -77,10 +75,15 @@ document.querySelectorAll('.recruitment-tabs .tab-btn').forEach((btn, idx) => {
         document.querySelectorAll('.tab-content').forEach((tab, i) => {
             tab.classList.toggle('active', i === idx);
         });
+        if (idx === 0) {
+            loadJobs();
+        } else {
+            loadApplications();
+        }
     });
 });
 
-// Helper: set active tab by name ('jobs' | 'applications')
+// Helper: set active tab by name ('jobs' | 'applications') and load content
 function setActiveTab(name) {
     const map = { jobs: 0, applications: 1 };
     const idx = map[name] ?? 0;
@@ -90,6 +93,11 @@ function setActiveTab(name) {
     document.querySelectorAll('.tab-content').forEach((tab, i) => {
         tab.classList.toggle('active', i === idx);
     });
+    if (idx === 0) {
+        loadJobs();
+    } else {
+        loadApplications();
+    }
 }
 
 // Default to Job Postings, but allow ?tab=applications or #applications
@@ -102,15 +110,17 @@ window.addEventListener('DOMContentLoaded', function() {
 
 // Fetch and render jobs
 async function loadJobs() {
-    const mainContainer = document.getElementById('jobPostings');
-    const appsContainer = document.getElementById('jobPostingsInApplications');
-    if (mainContainer) mainContainer.innerHTML = '<div style="color: #6b7280; text-align: center; padding: 40px;">Loading jobs...</div>';
-    if (appsContainer) appsContainer.innerHTML = '<div style="color: #6b7280; text-align: center; padding: 40px;">Loading jobs...</div>';
+    const container = document.getElementById('jobPostings');
+    container.innerHTML = '<div style="color: #6b7280; text-align: center; padding: 40px;">Loading jobs...</div>';
     try {
         const res = await fetch('/api/jobs');
         if (!res.ok) throw new Error('Failed to load jobs');
         const jobs = await res.json();
-        const html = (Array.isArray(jobs) && jobs.length > 0) ? jobs.map(job => `
+        if (!Array.isArray(jobs) || jobs.length === 0) {
+            container.innerHTML = '<div style="color: #6b7280; text-align: center; padding: 40px;">No jobs found.</div>';
+            return;
+        }
+        container.innerHTML = jobs.map(job => `
             <div class="job-card">
                 <div class="job-info">
                     <h3>${escapeHtml(job.title || 'Untitled Position')}</h3>
@@ -118,12 +128,9 @@ async function loadJobs() {
                     <p><strong>Description:</strong> ${escapeHtml(job.description || 'No description available')}</p>
                 </div>
             </div>
-        `).join('') : '<div style="color: #6b7280; text-align: center; padding: 40px;">No jobs found.</div>';
-        if (mainContainer) mainContainer.innerHTML = html;
-        if (appsContainer) appsContainer.innerHTML = html;
+        `).join('');
     } catch (e) {
-        if (mainContainer) mainContainer.innerHTML = '<div style="color: #ef4444; text-align: center; padding: 40px;">Error loading jobs. Please try again later.</div>';
-        if (appsContainer) appsContainer.innerHTML = '<div style="color: #ef4444; text-align: center; padding: 40px;">Error loading jobs. Please try again later.</div>';
+        container.innerHTML = '<div style="color: #ef4444; text-align: center; padding: 40px;">Error loading jobs. Please try again later.</div>';
         console.error('Job loading error:', e);
     }
 }
@@ -155,6 +162,8 @@ async function loadApplications() {
             </div>
 </main>
 <style>
+.tab-content { display: none; }
+.tab-content.active { display: block; }
 /* Modern Recruitment Page Styles */
 .job-postings {
     display: flex;
@@ -309,11 +318,7 @@ function escapeHtml(unsafe) {
          .replace(/'/g, "&#039;");
 }
 
-// Initial load
-document.addEventListener('DOMContentLoaded', function() {
-    loadJobs();
-    loadApplications();
-});
+// Remove simultaneous initial load; handled by setActiveTab
 </script>
             </div>
         </main>
