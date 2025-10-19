@@ -1,6 +1,9 @@
 package com.example.pg111.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints .Pattern;
+import jakarta.validation.constraints.PositiveOrZero;
+import jakarta.validation.constraints.DecimalMin;
 import java.time.LocalDate;
 
 @Entity
@@ -21,6 +24,7 @@ public class Employee {
 	private String email;
 
 	@Column(name = "phone")
+	@Pattern(regexp = "^\\d{10}$|^$", message = "Phone must be exactly 10 digits")
 	private String phone;
 
 	@Column(name = "date_of_birth")
@@ -54,6 +58,7 @@ public class Employee {
 	private String contactName;
 
 	@Column(name = "contact_phone")
+	@Pattern(regexp = "^\\d{10}$|^$", message = "Contact phone must be exactly 10 digits")
 	private String contactPhone;
 
 	@Column(name = "relationship")

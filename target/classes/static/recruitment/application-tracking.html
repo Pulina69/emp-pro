@@ -42,10 +42,38 @@
                 <div class="module-header">
                     <h2><i class="fas fa-user-check"></i> Application Tracking System</h2>
                     <div class="header-actions">
-                        <button id="btnExport" class="btn btn-primary">
-                            <i class="fas fa-download"></i> Export Data
+                        <button id="btnAddApplication" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Add Application
                         </button>
                     </div>
+                </div>
+                <!-- End .module-header and .module.active -->
+            </div>
+        </main>
+    </div>
+    <!-- Add Application Modal (moved outside .module for proper overlay) -->
+    <div class="modal" id="addAppModal" style="display:none;z-index:2000;position:fixed;left:0;top:0;width:100vw;height:100vh;background:rgba(0,0,0,0.18);align-items:center;justify-content:center;">
+        <div class="modal-content" style="background:#fff;border-radius:10px;max-width:420px;width:100%;padding:2rem 2.5rem;box-shadow:0 8px 32px rgba(0,0,0,0.18);position:relative;">
+            <div class="modal-header" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem;">
+                <h3 style="margin:0;font-size:1.2rem;"><i class="fas fa-user-plus"></i> Add Application</h3>
+                <button class="close-modal" id="closeAddAppModal" style="background:none;border:none;font-size:1.5rem;color:#888;cursor:pointer;">&times;</button>
+            </div>
+            <form id="addAppForm" class="form-grid">
+                <div><label>Candidate Name<input type="text" name="candidateName" required></label></div>
+                <div><label>Email<input type="email" name="candidateEmail" required></label></div>
+                <div><label>Job Title<input type="text" name="jobTitle" required></label></div>
+                <div><label>Applied Date<input type="date" name="applicationDate" required></label></div>
+                <div><label>Status<input type="text" name="status" required></label></div>
+                <div><label>Skills<input type="text" name="skills" placeholder="Comma separated"></label></div>
+                <div style="display:flex;gap:1rem;justify-content:flex-end;margin-top:1.2rem;">
+                    <button type="button" class="btn btn-secondary" id="cancelAddAppBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
                 </div>
 
 
@@ -69,31 +97,7 @@
                   </table>
                 </div>
 
-                <div class="recruitment-analytics">
-                    <h3>Recruitment Pipeline Analytics</h3>
-                    <div class="pipeline-stats">
-                        <div class="stat-card">
-                            <div class="stat-number" id="stat-total">0</div>
-                            <div class="stat-label">Total Applications</div>
-                            <div class="stat-trend">&nbsp;</div>
-                        </div>
-                        <div class="stat-card">
-                            <div class="stat-number" id="stat-interview">0</div>
-                            <div class="stat-label">In Interview</div>
-                            <div class="stat-trend">&nbsp;</div>
-                        </div>
-                        <div class="stat-card">
-                            <div class="stat-number" id="stat-offers">0</div>
-                            <div class="stat-label">Offers Made</div>
-                            <div class="stat-trend">&nbsp;</div>
-                        </div>
-                        <div class="stat-card">
-                            <div class="stat-number" id="stat-hired">0</div>
-                            <div class="stat-label">Hired</div>
-                            <div class="stat-trend">&nbsp;</div>
-                        </div>
-                    </div>
-                </div>
+
             </div>
         </main>
     </div>
@@ -279,9 +283,46 @@
         loadSessionUser();
         loadJobs();
         loadApplications();
-        document.getElementById('btnExport').addEventListener('click', exportCSV);
+        // Modal logic
+        const modal = document.getElementById('addAppModal');
+        const openBtn = document.getElementById('btnAddApplication');
+        const closeBtn = document.getElementById('closeAddAppModal');
+        const cancelBtn = document.getElementById('cancelAddAppBtn');
+        const form = document.getElementById('addAppForm');
+        function showModal() { modal.style.display = 'flex'; }
+        function hideModal() { modal.style.display = 'none'; form.reset(); }
+        openBtn?.addEventListener('click', showModal);
+        closeBtn?.addEventListener('click', hideModal);
+        cancelBtn?.addEventListener('click', hideModal);
+        modal?.addEventListener('click', (e)=>{ if(e.target === modal) hideModal(); });
+        // Form submit
+        form?.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const fd = new FormData(form);
+            const data = {
+                candidateName: fd.get('candidateName'),
+                candidateEmail: fd.get('candidateEmail'),
+                applicationDate: fd.get('applicationDate'),
+                status: fd.get('status'),
+                skills: fd.get('skills'),
+                job: { title: fd.get('jobTitle') }
+            };
+            try {
+                const res = await fetch('/api/applications', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                if (!res.ok) throw new Error('Failed to save application');
+                hideModal();
+                await loadApplications();
+                showToast('Application added!', 'success');
+            } catch (err) {
+                showToast('Error saving application', 'error');
+            }
+        });
     });
 
 </script>
 </body>
-</html
+</html>

@@ -45,7 +45,7 @@
                 </button>
             </form>
 
-                                    <p style="color: #6c757d; margin-top: 2rem; font-size: 0.9rem;">Use one of the seeded users (e.g. pulina / password)</p>
+                                    <p style="color: #6c757d; margin-top: 2rem; font-size: 0.9rem;">@ alrigt reseved pethvan p p</p>
         </div>
     </div>
 
@@ -54,15 +54,31 @@
         window.addEventListener('DOMContentLoaded', function() {
             const urlParams = new URLSearchParams(window.location.search);
             const error = urlParams.get('error');
-            
-            if (error) {
+            const explicitMsg = urlParams.get('message') || urlParams.get('error_message');
+            const loggedOut = urlParams.has('logout');
+
+            if (urlParams.has('error')) {
                 const errorDiv = document.getElementById('error-message');
-                errorDiv.textContent = decodeURIComponent(error);
-                errorDiv.style.display = 'block';
-                
+                const decoded = explicitMsg ? decodeURIComponent(String(explicitMsg)).replace(/\+/g, ' ') : null;
+                errorDiv.textContent = decoded || 'Invalid username, password, or role. Please try again.';
+                errorDiv.classList.remove('display-none'); // override display: none !important
+                errorDiv.setAttribute('role', 'alert');
+                errorDiv.setAttribute('aria-live', 'assertive');
+
                 // Clear the error from URL without refreshing the page
                 const url = new URL(window.location);
                 url.searchParams.delete('error');
+                url.searchParams.delete('message');
+                url.searchParams.delete('error_message');
+                window.history.replaceState({}, document.title, url);
+            }
+
+            if (loggedOut) {
+                const errorDiv = document.getElementById('error-message');
+                errorDiv.textContent = 'You have been logged out.';
+                errorDiv.classList.remove('display-none');
+                const url = new URL(window.location);
+                url.searchParams.delete('logout');
                 window.history.replaceState({}, document.title, url);
             }
         });
@@ -83,7 +99,9 @@
         function showError(message) {
             const errorDiv = document.getElementById('error-message');
             errorDiv.textContent = message;
-            errorDiv.style.display = 'block';
+            errorDiv.classList.remove('display-none'); // ensure it's visible even with !important in CSS
+            errorDiv.setAttribute('role', 'alert');
+            errorDiv.setAttribute('aria-live', 'assertive');
         }
     </script>
 

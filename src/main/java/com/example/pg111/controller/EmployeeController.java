@@ -133,6 +133,28 @@ public class EmployeeController {
         try {
             log.info("Creating employee: ID: {}, {} {}, email: {}", employeeId, firstName, lastName, email);
             
+            // Validate phone format (10 digits only)
+            if (phone != null && !phone.trim().isEmpty() && !phone.matches("^\\d{10}$")) {
+                return ResponseEntity.badRequest().body("Phone must be exactly 10 digits");
+            }
+            
+            // Validate contact phone format (10 digits only)
+            if (contactPhone != null && !contactPhone.trim().isEmpty() && !contactPhone.matches("^\\d{10}$")) {
+                return ResponseEntity.badRequest().body("Contact phone must be exactly 10 digits");
+            }
+            
+            // Validate salary (non-negative)
+            if (basicSalary != null && !basicSalary.trim().isEmpty()) {
+                try {
+                    double salaryValue = Double.parseDouble(basicSalary);
+                    if (salaryValue < 0) {
+                        return ResponseEntity.badRequest().body("Basic salary cannot be negative");
+                    }
+                } catch (NumberFormatException e) {
+                    return ResponseEntity.badRequest().body("Basic salary must be a valid number");
+                }
+            }
+            
             // Validate required fields
             if (employeeId == null || employeeId.trim().isEmpty()) {
                 return ResponseEntity.badRequest().body("Employee ID is required");

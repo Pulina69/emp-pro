@@ -145,16 +145,20 @@ let allUsers = [];
 let allRoles = [];
 let selectedUser = null;
 
-// Toast notification function
+// Toast notification function (uses a dedicated container)
 function showToast(message, type = 'success') {
+    let container = document.querySelector('.toast-container');
+    if (!container) {
+        container = document.createElement('div');
+        container.className = 'toast-container';
+        document.body.appendChild(container);
+    }
     const toast = document.createElement('div');
     toast.className = `toast ${type}`;
     toast.textContent = message;
-    document.body.appendChild(toast);
-    
-    setTimeout(() => {
-        toast.remove();
-    }, 3000);
+    toast.addEventListener('click', () => toast.remove());
+    container.appendChild(toast);
+    setTimeout(() => toast.remove(), 4000);
 }
 
 // Fetch users from API
@@ -167,6 +171,10 @@ async function fetchUsers() {
     } catch (error) {
         console.error('Error fetching users:', error);
         showToast('Failed to load users', 'error');
+        const tbody = document.getElementById('usersTableBody');
+        if (tbody) {
+            tbody.innerHTML = '<tr><td colspan="5" class="text-center">Failed to load users. Please try again.</td></tr>';
+        }
     }
 }
 
@@ -184,10 +192,8 @@ async function fetchRoles() {
 // Populate users table
 function populateUsersTable() {
     const tbody = document.getElementById('usersTableBody');
-    // Only filter out admin role accounts, no search or filter
-    let filteredUsers = allUsers.filter(user => {
-        return !(user.role && user.role.name && user.role.name.toLowerCase().includes('admin'));
-    });
+    // Show all users (including admin); admin actions are protected elsewhere
+    let filteredUsers = allUsers;
     tbody.innerHTML = '';
     if (filteredUsers.length === 0) {
         tbody.innerHTML = '<tr><td colspan="5" class="text-center">No users found</td></tr>';
@@ -255,15 +261,21 @@ function selectUser(user) {
     document.querySelector(`[data-username="${user.username}"]`).classList.add('selected');
 
     // Show detail form
-    document.getElementById('noUserSelected').style.display = 'none';
-    document.getElementById('userDetailForm').style.display = 'block';
+        const noSel = document.getElementById('noUserSelected');
+        const detailForm = document.getElementById('userDetailForm');
+        // Hide the placeholder and reveal the form
+        noSel.classList.add('display-none');
+        detailForm.classList.remove('display-none');
+        // Belt-and-suspenders inline style to avoid any stale styles
+        noSel.style.display = 'none';
+        detailForm.style.display = 'block';
 
     // Populate form
     document.getElementById('currentUsername').value = user.username;
     document.getElementById('newPassword').value = '';
     document.getElementById('confirmPassword').value = '';
-    document.getElementById('usernameMsg').style.display = 'none';
-    document.getElementById('passwordMsg').style.display = 'none';
+        const pwdMsgSel = document.getElementById('passwordMsg');
+        if (pwdMsgSel) pwdMsgSel.classList.add('d-none');
     document.getElementById('currentStatus').textContent = user.status || 'Unknown';
     document.getElementById('currentEmployee').textContent = user.employeeName || 'Not linked';
     document.getElementById('currentLastLogin').textContent = user.lastLogin ? 
@@ -342,23 +354,24 @@ document.getElementById('updatePasswordBtn').addEventListener('click', async () 
         showToast('Please select a user first', 'error');
         return;
     }
-    document.getElementById('passwordMsg').style.display = 'none';
+        const pwdMsg = document.getElementById('passwordMsg');
+        pwdMsg.classList.add('d-none');
     const newPassword = document.getElementById('newPassword').value;
     const confirmPassword = document.getElementById('confirmPassword').value;
     // Password validation: min 6 chars, at least 1 letter and 1 number
     if (!newPassword) {
-        document.getElementById('passwordMsg').textContent = 'Please enter a new password';
-        document.getElementById('passwordMsg').style.display = 'block';
+            pwdMsg.textContent = 'Please enter a new password';
+            pwdMsg.classList.remove('d-none');
         return;
     }
     if (!/^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d!@#$%^&*()_+\-=]{6,}$/.test(newPassword)) {
-        document.getElementById('passwordMsg').textContent = 'Password must be at least 6 characters, include 1 letter and 1 number.';
-        document.getElementById('passwordMsg').style.display = 'block';
+            pwdMsg.textContent = 'Password must be at least 6 characters, include 1 letter and 1 number.';
+            pwdMsg.classList.remove('d-none');
         return;
     }
     if (newPassword !== confirmPassword) {
-        document.getElementById('passwordMsg').textContent = 'Passwords do not match';
-        document.getElementById('passwordMsg').style.display = 'block';
+            pwdMsg.textContent = 'Passwords do not match';
+            pwdMsg.classList.remove('d-none');
         return;
     }
     try {
@@ -367,8 +380,8 @@ document.getElementById('updatePasswordBtn').addEventListener('click', async () 
         document.getElementById('newPassword').value = '';
         document.getElementById('confirmPassword').value = '';
     } catch (error) {
-        document.getElementById('passwordMsg').textContent = `Failed to update password: ${error.message}`;
-        document.getElementById('passwordMsg').style.display = 'block';
+            pwdMsg.textContent = `Failed to update password: ${error.message}`;
+            pwdMsg.classList.remove('d-none');
     }
 });
 

@@ -141,6 +141,7 @@
                                         <option value="Locked">Locked</option>
                                     </select>
                                 </div>
+                                <span id="formSuccess" class="message success d-none"></span>
                                 <button type="submit" class="btn btn-primary">Create User</button>
                             </form>
                         </div>
@@ -258,10 +259,11 @@
                     };
                     document.getElementById('createUserForm').onsubmit = async function(e) {
                         e.preventDefault();
-                        // Clear previous errors
-                        document.getElementById('usernameError').style.display = 'none';
-                        document.getElementById('passwordError').style.display = 'none';
-                        document.getElementById('confirmPasswordError').style.display = 'none';
+                        // Clear previous errors and success
+                        document.getElementById('usernameError').classList.add('d-none');
+                        document.getElementById('passwordError').classList.add('d-none');
+                        document.getElementById('confirmPasswordError').classList.add('d-none');
+                        document.getElementById('formSuccess').classList.add('d-none');
 
                         const employeeId = document.getElementById('modalEmployeeId').value;
                         const username = document.getElementById('modalUsername').value.trim();
@@ -275,21 +277,21 @@
                         if (!/^[a-zA-Z0-9._-]{4,20}$/.test(username)) {
                             const err = document.getElementById('usernameError');
                             err.textContent = 'Username must be 4-20 characters: letters, numbers, dot, dash, underscore.';
-                            err.style.display = 'block';
+                            err.classList.remove('d-none');
                             valid = false;
                         }
                         // Password validation: min 6 chars, at least 1 letter and 1 number
                         if (!/^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d!@#$%^&*()_+\-=]{6,}$/.test(password)) {
                             const err = document.getElementById('passwordError');
                             err.textContent = 'Password must be at least 6 characters, include 1 letter and 1 number.';
-                            err.style.display = 'block';
+                            err.classList.remove('d-none');
                             valid = false;
                         }
                         // Confirm password match
                         if (password !== confirmPassword) {
                             const err = document.getElementById('confirmPasswordError');
                             err.textContent = 'Passwords do not match.';
-                            err.style.display = 'block';
+                            err.classList.remove('d-none');
                             valid = false;
                         }
                         if (!roleId) {
@@ -305,15 +307,25 @@
                             });
                             if (!res.ok) {
                                 const err = await res.text();
-                                alert('Failed to create user: ' + err);
+                                const errMsg = document.getElementById('formSuccess');
+                                errMsg.textContent = 'Failed to create user: ' + err;
+                                errMsg.classList.remove('d-none');
+                                errMsg.classList.remove('success');
+                                errMsg.classList.add('error');
                                 return;
                             }
-                            document.getElementById('createUserModal').style.display = 'none';
+                            document.getElementById('formSuccess').textContent = 'User account created successfully!';
+                            document.getElementById('formSuccess').classList.remove('d-none');
+                            document.getElementById('formSuccess').classList.remove('error');
+                            document.getElementById('formSuccess').classList.add('success');
                             fetchNoUserEmployees();
                             fetchWithUserEmployees();
-                            alert('User account created successfully!');
                         } catch (err) {
-                            alert('Failed to create user: ' + err);
+                            const errMsg = document.getElementById('formSuccess');
+                            errMsg.textContent = 'Failed to create user: ' + err;
+                            errMsg.classList.remove('d-none');
+                            errMsg.classList.remove('success');
+                            errMsg.classList.add('error');
                         }
                     };
                     // Initial load
@@ -321,82 +333,6 @@
                     fetchNoUserEmployees();
                     fetchWithUserEmployees();
                     </script>
-                </div>
-
-                <div id="roles" class="tab-content">
-                    <div class="role-management">
-                        <h3>Roles & Permissions</h3>
-                        <div class="role-cards">
-                            <div class="role-card">
-                                <h4>Administrator</h4>
-                                <p>Full system access</p>
-                                <ul>
-                                    <li>✓ User Management</li>
-                                    <li>✓ Employee Management</li>
-                                    <li>✓ Payroll Access</li>
-                                    <li>✓ System Settings</li>
-                                </ul>
-                                <button class="btn btn-secondary">Edit Permissions</button>
-                            </div>
-                            <div class="role-card">
-                                <h4>HR Manager</h4>
-                                <p>HR operations access</p>
-                                <ul>
-                                    <li>✓ Employee Management</li>
-                                    <li>✓ Recruitment</li>
-                                    <li>✓ Performance Reviews</li>
-                                    <li>✗ System Settings</li>
-                                </ul>
-                                <button class="btn btn-secondary">Edit Permissions</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="backup" class="tab-content">
-                    <div class="backup-management">
-                        <h3>Data Backup & Recovery</h3>
-                        <div class="backup-status">
-                            <div class="status-card">
-                                <h4>Last Backup</h4>
-                                <p>Dec 18, 2024 - 2:00 AM</p>
-                                <span class="status success">Successful</span>
-                            </div>
-                            <div class="status-card">
-                                <h4>Next Scheduled</h4>
-                                <p>Dec 19, 2024 - 2:00 AM</p>
-                                <span class="status scheduled">Scheduled</span>
-                            </div>
-                        </div>
-                        <div class="backup-actions">
-                            <button class="btn btn-primary">Create Backup Now</button>
-                            <button class="btn btn-secondary">Restore Data</button>
-                            <button class="btn btn-outline">Schedule Settings</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="analytics" class="tab-content">
-                    <div class="system-analytics">
-                        <h3>System Usage Analytics</h3>
-                        <div class="analytics-grid">
-                            <div class="analytics-card">
-                                <h4>Active Users</h4>
-                                <p class="metric">45</p>
-                                <p class="change positive">+12% from last month</p>
-                            </div>
-                            <div class="analytics-card">
-                                <h4>Daily Logins</h4>
-                                <p class="metric">128</p>
-                                <p class="change positive">+8% from yesterday</p>
-                            </div>
-                            <div class="analytics-card">
-                                <h4>Most Used Module</h4>
-                                <p class="metric">Attendance</p>
-                                <p class="change">45% of total usage</p>
-                            </div>
-                        </div>
-                    </div>
                 </div>
             </div>
         </main>

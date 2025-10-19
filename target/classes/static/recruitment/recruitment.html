@@ -66,6 +66,7 @@
                 <!-- Toast / message container -->
                 <div id="toast" style="position:fixed;bottom:20px;right:20px;min-width:220px;padding:12px 18px;background:#222;color:#fff;border-radius:6px;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,.25);opacity:0;pointer-events:none;transform:translateY(10px);transition:all .3s ease;z-index:1000"></div>
         <script>
+
 // Tab switching
 document.querySelectorAll('.recruitment-tabs .tab-btn').forEach((btn, idx) => {
     btn.addEventListener('click', function() {
@@ -75,6 +76,26 @@ document.querySelectorAll('.recruitment-tabs .tab-btn').forEach((btn, idx) => {
             tab.classList.toggle('active', i === idx);
         });
     });
+});
+
+// Helper: set active tab by name ('jobs' | 'applications')
+function setActiveTab(name) {
+    const map = { jobs: 0, applications: 1 };
+    const idx = map[name] ?? 0;
+    document.querySelectorAll('.recruitment-tabs .tab-btn').forEach((b, i) => {
+        b.classList.toggle('active', i === idx);
+    });
+    document.querySelectorAll('.tab-content').forEach((tab, i) => {
+        tab.classList.toggle('active', i === idx);
+    });
+}
+
+// Default to Job Postings, but allow ?tab=applications or #applications
+window.addEventListener('DOMContentLoaded', function() {
+    const params = new URLSearchParams(window.location.search);
+    let tab = params.get('tab') || (location.hash ? location.hash.slice(1) : 'jobs');
+    tab = (tab === 'applications') ? 'applications' : 'jobs';
+    setActiveTab(tab);
 });
 
 // Fetch and render jobs
@@ -227,24 +248,6 @@ async function loadApplications() {
     background: linear-gradient(90deg, #ef4444 0%, #f87171 100%);
     color: #fff;
 }
-.modern-btn.danger:hover {
-  background: linear-gradient(90deg, #f87171 0%, #ef4444 100%);
-  color: #fff;
-}
-.status-badge {
-  background: linear-gradient(90deg, #3b82f6 0%, #60a5fa 100%);
-  color: white;
-  padding: 4px 12px;
-  border-radius: 12px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  text-transform: uppercase;
-}
-@media (max-width: 700px) {
-  .job-postings { flex-direction: column; gap: 18px; }
-  .job-card { min-width: 0; max-width: 100%; }
-  .application-item { flex-direction: column; align-items: stretch; }
-  .modern-actions { justify-content: flex-start; }
 }
 </style>
             </div>

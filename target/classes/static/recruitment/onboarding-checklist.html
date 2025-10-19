@@ -1,216 +1,3 @@
-    <style>
-    /* ...existing styles... */
-    .table-wrapper {
-        width: 100%;
-        overflow-x: auto;
-        margin-top: 1.2rem;
-    }
-    table.plans {
-        width: 100%;
-        border-collapse: collapse;
-        background: #fff;
-        font-size: 1rem;
-        margin-bottom: 0;
-        box-shadow: none;
-    }
-    table.plans th, table.plans td {
-        border: 1px solid #e0e6ed;
-        padding: 0.65rem 0.7rem;
-        text-align: left;
-        vertical-align: middle;
-    }
-    table.plans th {
-        background: #f6f8fa;
-        font-weight: 600;
-        position: sticky;
-        top: 0;
-        z-index: 1;
-    }
-    table.plans tbody tr:nth-child(even) {
-        background: #f9fafb;
-    }
-    table.plans tbody tr:hover {
-        background: #e6f7ff;
-    }
-    .plans-status {
-        margin-bottom: 0.5rem;
-        font-size: 1rem;
-    }
-    </style>
-    <style>
-    /* Modal overlay and content styling */
-    .modal {
-        display: none;
-        position: fixed;
-        z-index: 1000;
-        left: 0; top: 0; width: 100vw; height: 100vh;
-        background: rgba(0,0,0,0.25);
-        align-items: center; justify-content: center;
-    }
-    .modal.show { display: flex; }
-    .modal-content {
-        background: #fff;
-        border-radius: 10px;
-        max-width: 480px;
-        width: 100%;
-        padding: 2rem 2.5rem;
-        box-shadow: 0 8px 32px rgba(0,0,0,0.18);
-        position: relative;
-        animation: modalIn .18s cubic-bezier(.4,0,.2,1);
-    }
-    @keyframes modalIn {
-        from { transform: translateY(40px) scale(.98); opacity: 0; }
-        to { transform: none; opacity: 1; }
-    }
-    .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.2rem; }
-    .close-modal { background: none; border: none; font-size: 1.5rem; color: #888; cursor: pointer; transition: color 0.2s; }
-    .close-modal:hover { color: #c0392b; }
-    .form-grid > div, .form-grid > .full { margin-bottom: 1rem; }
-    .form-grid label { font-weight: 500; margin-bottom: 0.2rem; display: block; }
-    .form-grid input, .form-grid select, .form-grid textarea {
-        width: 100%; padding: 0.5rem 0.7rem; border: 1px solid #cfd8dc; border-radius: 5px; font-size: 1rem; background: #f8fafc; transition: border 0.2s; outline: none;
-    }
-    .form-grid input:focus, .form-grid select:focus, .form-grid textarea:focus { border: 1.5px solid #2d8659; background: #fff; }
-    .modal-actions { display: flex; gap: 1rem; justify-content: flex-end; }
-
-    /* Center main content vertically and horizontally */
-    body, html {
-        height: 100%;
-        margin: 0;
-        padding: 0;
-    }
-    .container {
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
-    }
-    .main-content {
-        flex: 1 1 auto;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: flex-start;
-        padding-top: 40px;
-    }
-    .module.active {
-        width: 100%;
-        max-width: 1200px;
-        margin: 0 auto;
-        background: #fff;
-        border-radius: 12px;
-        box-shadow: 0 2px 16px rgba(0,0,0,0.06);
-        padding: 2.5rem 2.5rem 2rem 2.5rem;
-        margin-top: 32px;
-    }
-    .module-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom: 1.5rem;
-    }
-    .header-actions {
-        display: flex;
-        align-items: center;
-    }
-    </style>
-    <style>
-    /* Modal overlay and content styling */
-    .modal {
-        display: none;
-        position: fixed;
-        z-index: 1000;
-        left: 0; top: 0; width: 100vw; height: 100vh;
-        background: rgba(0,0,0,0.25);
-        align-items: center; justify-content: center;
-    }
-    .modal.show { display: flex; }
-    .modal-content {
-        background: #fff;
-        border-radius: 10px;
-        max-width: 480px;
-        width: 100%;
-        padding: 2rem 2.5rem;
-        box-shadow: 0 8px 32px rgba(0,0,0,0.18);
-        position: relative;
-        animation: modalIn .18s cubic-bezier(.4,0,.2,1);
-    }
-    @keyframes modalIn {
-        from { transform: translateY(40px) scale(.98); opacity: 0; }
-        to { transform: none; opacity: 1; }
-    }
-    .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.2rem; }
-    .close-modal { background: none; border: none; font-size: 1.5rem; color: #888; cursor: pointer; transition: color 0.2s; }
-    .close-modal:hover { color: #c0392b; }
-    .form-grid > div, .form-grid > .full { margin-bottom: 1rem; }
-    .form-grid label { font-weight: 500; margin-bottom: 0.2rem; display: block; }
-    .form-grid input, .form-grid select, .form-grid textarea {
-        width: 100%; padding: 0.5rem 0.7rem; border: 1px solid #cfd8dc; border-radius: 5px; font-size: 1rem; background: #f8fafc; transition: border 0.2s; outline: none;
-    }
-    .form-grid input:focus, .form-grid select:focus, .form-grid textarea:focus { border: 1.5px solid #2d8659; background: #fff; }
-    .modal-actions { display: flex; gap: 1rem; justify-content: flex-end; }
-    </style>
-<script>
-// Modal popup logic for onboarding plan
-document.addEventListener('DOMContentLoaded', function() {
-    // Function to load onboarding plans and render table
-    async function loadOnboardingPlans() {
-        try {
-            const res = await fetch('/api/onboarding-plans');
-            if (!res.ok) throw new Error('API response not ok');
-            const plans = await res.json();
-            console.log('Fetched onboarding plans:', plans);
-            const tbody = document.getElementById('plansTableBody');
-            const plansCount = document.getElementById('plansCount');
-            if (!plans || plans.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="13" style="text-align:center;color:#6b7280">No plans yet. Click \\"Create Onboarding Plan\\" to add one.</td></tr>';
-                plansCount.textContent = '0';
-                document.getElementById('plansTableBody').insertAdjacentHTML('beforebegin', '<div id="plansErrorMsg" style="color:#c0392b;text-align:center"></div>');
-                document.getElementById('plansErrorMsg').textContent = 'No onboarding plans found in the database.';
-                return;
-            }
-            if (document.getElementById('plansErrorMsg')) document.getElementById('plansErrorMsg').remove();
-            tbody.innerHTML = plans.map(plan => `
-                <tr>
-                    <td>${plan.planName || ''}</td>
-                    <td>${plan.status || ''}</td>
-                    <td>${plan.candidateName || ''}</td>
-                    <td>${plan.position || ''}</td>
-                    <td>${plan.department || ''}</td>
-                    <td>${plan.manager || ''}</td>
-                    <td>${plan.startDate || ''}</td>
-                    <td>${plan.durationDays || ''}</td>
-                    <td>${plan.location || ''}</td>
-                    <td>${plan.email || ''}</td>
-                    <td>${plan.phone || ''}</td>
-                    <td>${plan.notes || ''}</td>
-                    <td></td>
-                </tr>
-            `).join('');
-            plansCount.textContent = plans.length;
-        } catch (err) {
-            console.error('Error loading onboarding plans:', err);
-            document.getElementById('plansTableBody').innerHTML = '<tr><td colspan="13" style="text-align:center;color:#c0392b">Error loading plans: ' + err + '</td></tr>';
-            document.getElementById('plansCount').textContent = '0';
-            if (!document.getElementById('plansErrorMsg')) {
-                document.getElementById('plansTableBody').insertAdjacentHTML('beforebegin', '<div id="plansErrorMsg" style="color:#c0392b;text-align:center"></div>');
-            }
-            document.getElementById('plansErrorMsg').textContent = 'Error loading onboarding plans: ' + err;
-        }
-    }
-
-    const modal = document.getElementById('planModal');
-    const openBtn = document.getElementById('openPlanModalBtn');
-    const closeBtn = document.getElementById('closePlanModal');
-    const cancelBtn = document.getElementById('cancelPlanBtn');
-    const form = document.getElementById('planForm');
-    function showModal() { modal.classList.add('show'); }
-    function hideModal() { modal.classList.remove('show'); }
-    openBtn?.addEventListener('click', showModal);
-    closeBtn?.addEventListener('click', hideModal);
-    cancelBtn?.addEventListener('click', hideModal);
-    modal?.addEventListener('click', (e)=>{ if(e.target === modal) hideModal(); });
-});
-</script>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -270,6 +57,10 @@ document.addEventListener('DOMContentLoaded', function() {
                         </div>
                         <form id="planForm" class="form-grid">
                             <div>
+                                <label for="planId">Plan ID</label>
+                                <input type="text" id="planId" name="planId" placeholder="Enter Plan ID" required>
+                            </div>
+                            <div>
                                 <label for="planName">Plan Name</label>
                                 <input type="text" id="planName" name="planName" placeholder="30-Day Onboarding" required>
                             </div>
@@ -282,9 +73,9 @@ document.addEventListener('DOMContentLoaded', function() {
                                 </select>
                             </div>
                             <div>
-                                <label for="candidateId">Candidate</label>
-                                <select id="candidateId" name="candidateId" required>
-                                    <option value="">Select candidate...</option>
+                                <label for="applicationId">Application</label>
+                                <select id="applicationId" name="applicationId" required>
+                                    <option value="">Select application...</option>
                                 </select>
                             </div>
                             <div>
@@ -297,13 +88,62 @@ document.addEventListener('DOMContentLoaded', function() {
                             </div>
                             <div>
                                 <label for="managerId">Manager</label>
-                                <select id="managerId" name="managerId">
+                                <select id="managerId" name="managerId" required>
                                     <option value="">Select manager...</option>
                                 </select>
                             </div>
+
+<!-- Move all JS to end of body for proper scope and fix ReferenceError -->
 <script>
-// Modal popup logic for onboarding plan
+// All onboarding checklist logic in one block
 document.addEventListener('DOMContentLoaded', function() {
+    // Load onboarding plans and render table
+    async function loadOnboardingPlans() {
+        try {
+            const res = await fetch('/api/onboarding-plans');
+            if (!res.ok) throw new Error('API response not ok');
+            const plans = await res.json();
+            const tbody = document.getElementById('plansTableBody');
+            const plansCount = document.getElementById('plansCount');
+            if (!plans || plans.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="13" style="text-align:center;color:#6b7280">No plans yet. Click "Create Onboarding Plan" to add one.</td></tr>';
+                plansCount.textContent = '0';
+                if (!document.getElementById('plansErrorMsg')) {
+                    document.getElementById('plansTableBody').insertAdjacentHTML('beforebegin', '<div id="plansErrorMsg" style="color:#c0392b;text-align:center"></div>');
+                }
+                document.getElementById('plansErrorMsg').textContent = 'No onboarding plans found in the database.';
+                return;
+            }
+            if (document.getElementById('plansErrorMsg')) document.getElementById('plansErrorMsg').remove();
+            tbody.innerHTML = plans.map(plan => `
+                <tr>
+                    <td>${plan.planName || ''}</td>
+                    <td>${plan.status || ''}</td>
+                    <td>${plan.candidateName || ''}</td>
+                    <td>${plan.position || ''}</td>
+                    <td>${plan.department || ''}</td>
+                    <td>${plan.manager || ''}</td>
+                    <td>${plan.startDate || ''}</td>
+                    <td>${plan.durationDays || ''}</td>
+                    <td>${plan.location || ''}</td>
+                    <td>${plan.email || ''}</td>
+                    <td>${plan.phone || ''}</td>
+                    <td>${plan.notes || ''}</td>
+                    <td></td>
+                </tr>
+            `).join('');
+            plansCount.textContent = plans.length;
+        } catch (err) {
+            document.getElementById('plansTableBody').innerHTML = '<tr><td colspan="13" style="text-align:center;color:#c0392b">Error loading plans: ' + err + '</td></tr>';
+            document.getElementById('plansCount').textContent = '0';
+            if (!document.getElementById('plansErrorMsg')) {
+                document.getElementById('plansTableBody').insertAdjacentHTML('beforebegin', '<div id="plansErrorMsg" style="color:#c0392b;text-align:center"></div>');
+            }
+            document.getElementById('plansErrorMsg').textContent = 'Error loading onboarding plans: ' + err;
+        }
+    }
+
+    // Modal logic
     const modal = document.getElementById('planModal');
     const openBtn = document.getElementById('openPlanModalBtn');
     const closeBtn = document.getElementById('closePlanModal');
@@ -316,17 +156,18 @@ document.addEventListener('DOMContentLoaded', function() {
     cancelBtn?.addEventListener('click', hideModal);
     modal?.addEventListener('click', (e)=>{ if(e.target === modal) hideModal(); });
 
+    // Populate dropdowns
     async function loadDropdowns() {
-        // Populate candidate dropdown from /api/applications (job applicants)
+        // Populate application dropdown from /api/applications
         try {
             const res = await fetch('/api/applications');
             if (!res.ok) throw new Error();
             const applications = await res.json();
-            const candidateSelect = document.getElementById('candidateId');
-            candidateSelect.innerHTML = '<option value="">Select candidate...</option>' +
+            const appSelect = document.getElementById('applicationId');
+            appSelect.innerHTML = '<option value="">Select application...</option>' +
                 applications.map(app => `<option value="${app.id}">${app.candidateName} (${app.job && app.job.title ? app.job.title : ''})</option>`).join('');
         } catch {
-            document.getElementById('candidateId').innerHTML = '<option value="">No candidates found</option>';
+            document.getElementById('applicationId').innerHTML = '<option value="">No applications found</option>';
         }
         // Populate manager dropdown from /api/employees
         try {
@@ -346,6 +187,7 @@ document.addEventListener('DOMContentLoaded', function() {
         e.preventDefault();
         const formData = new FormData(form);
         const plan = {
+            planId: formData.get('planId'),
             planName: formData.get('planName'),
             status: formData.get('status'),
             position: formData.get('position'),
@@ -357,8 +199,20 @@ document.addEventListener('DOMContentLoaded', function() {
             phone: formData.get('phone'),
             notes: formData.get('notes')
         };
-        const candidateId = formData.get('candidateId');
+        const candidateId = formData.get('applicationId');
         const managerId = formData.get('managerId');
+        // Validate managerId
+        if (!managerId) {
+            alert('Please select a manager.');
+            document.getElementById('managerId').focus();
+            return;
+        }
+        // Validate planId
+        if (!plan.planId) {
+            alert('Please enter a Plan ID.');
+            document.getElementById('planId').focus();
+            return;
+        }
         try {
             const res = await fetch(`/api/onboarding-plans?candidateId=${encodeURIComponent(candidateId)}&managerId=${encodeURIComponent(managerId)}`,
                 {
@@ -375,11 +229,12 @@ document.addEventListener('DOMContentLoaded', function() {
         } catch (err) {
             alert('Error saving onboarding plan.');
         }
+    });
+
     // Load plans on page load
     loadOnboardingPlans();
     // Reload plans on button click
     document.getElementById('reloadPlansBtn')?.addEventListener('click', loadOnboardingPlans);
-    });
 });
 </script>
                             <div>

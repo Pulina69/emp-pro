@@ -70,7 +70,8 @@
                             </div>
                             <div class="form-group">
                                 <label>Phone</label>
-                                <input type="tel" name="phone">
+                                <input type="tel" name="phone" pattern="[0-9]{10}" title="Phone must be exactly 10 digits" placeholder="10 digit phone number">
+                                <span id="phoneError" class="message error d-none"></span>
                             </div>
                         </div>
                         <div class="form-row">
@@ -132,7 +133,8 @@
                         <div class="form-row">
                             <div class="form-group">
                                 <label>Basic Salary</label>
-                                <input type="number" name="basicSalary" placeholder="Enter salary">
+                                <input type="number" name="basicSalary" min="0" step="0.01" placeholder="Enter salary (must be positive)" title="Salary must be 0 or greater">
+                                <span id="salaryError" class="message error d-none"></span>
                             </div>
                             <div class="form-group">
                                 <label>Contract End Date</label>
@@ -145,12 +147,13 @@
                         <h4>Emergency Contact</h4>
                         <div class="form-row">
                             <div class="form-group">
-                                <label>Contact Name</label>
-                                <input type="text" name="contactName" placeholder="Emergency contact name">
+                                <label>Contact Phone</label>
+                                <input type="tel" name="contactPhone" pattern="[0-9]{10}" title="Phone must be exactly 10 digits" placeholder="10 digits only">
                             </div>
                             <div class="form-group">
                                 <label>Contact Phone</label>
-                                <input type="tel" name="contactPhone" placeholder="Emergency contact phone">
+                                <input type="tel" name="contactPhone" pattern="[0-9]{10}" title="Phone must be exactly 10 digits" placeholder="10 digit phone number">
+                                <span id="contactPhoneError" class="message error d-none"></span>
                             </div>
                         </div>
                         <div class="form-group">
@@ -166,24 +169,77 @@
                         <button type="submit" class="btn btn-primary">Save Employee</button>
                     </div>
 <script>
+// Toast notification function
+function showToast(message, type = 'success') {
+    let container = document.querySelector('.toast-container');
+    if (!container) {
+        container = document.createElement('div');
+        container.className = 'toast-container';
+        document.body.appendChild(container);
+    }
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    toast.textContent = message;
+    toast.addEventListener('click', () => toast.remove());
+    container.appendChild(toast);
+    setTimeout(() => toast.remove(), 4000);
+}
+
 document.getElementById('addEmployeeForm').addEventListener('submit', async function(e) {
     e.preventDefault();
+    
+    // Clear previous error messages
+    document.getElementById('phoneError').classList.add('d-none');
+    document.getElementById('salaryError').classList.add('d-none');
+    document.getElementById('contactPhoneError').classList.add('d-none');
+    
     const form = e.target;
     const formData = new FormData(form);
+    
+    // Phone validation
+    const phone = formData.get('phone');
+    if (phone && !/^[0-9]{10}$/.test(phone)) {
+        const err = document.getElementById('phoneError');
+        err.textContent = 'Phone must be exactly 10 digits (numbers only)';
+        err.classList.remove('d-none');
+        showToast('Phone must be exactly 10 digits', 'error');
+        return;
+    }
+    
+    // Contact phone validation
+    const contactPhone = formData.get('contactPhone');
+    if (contactPhone && !/^[0-9]{10}$/.test(contactPhone)) {
+        const err = document.getElementById('contactPhoneError');
+        err.textContent = 'Contact phone must be exactly 10 digits (numbers only)';
+        err.classList.remove('d-none');
+        showToast('Contact phone must be exactly 10 digits', 'error');
+        return;
+    }
+    
+    // Salary validation
+    const salary = formData.get('basicSalary');
+    if (salary && parseFloat(salary) < 0) {
+        const err = document.getElementById('salaryError');
+        err.textContent = 'Basic salary cannot be negative';
+        err.classList.remove('d-none');
+        showToast('Basic salary cannot be negative', 'error');
+        return;
+    }
+    
     try {
         const res = await fetch('/api/employees', {
             method: 'POST',
             body: formData
         });
         if(res.ok) {
-            alert('Employee added successfully!');
-            window.location.href = 'employee.html';
+            showToast('Employee added successfully!', 'success');
+            setTimeout(() => window.location.href = 'employee.html', 1500);
         } else {
             const err = await res.text();
-            alert('Failed to add employee: ' + err);
+            showToast('Failed to add employee: ' + err, 'error');
         }
     } catch(err) {
-        alert('Error: ' + err);
+        showToast('Error: ' + err, 'error');
     }
 });
 </script>
