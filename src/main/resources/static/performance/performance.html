@@ -4,7 +4,61 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Performance Management - Employee Management System</title>
-    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../styles.css?v=20251020-1">
+    <style>
+        .modern-widgets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .glass-card.widget {
+            background: rgba(255,255,255,0.7);
+            border-radius: 1.5rem;
+            box-shadow: 0 6px 24px rgba(88,39,7,0.08);
+            padding: 2rem 1.5rem;
+            border: 2px solid rgba(236,223,204,0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .kpi-cards-modern {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.25rem;
+        }
+        .kpi-card-modern {
+            background: #fff;
+            border-radius: 1rem;
+            box-shadow: 0 2px 8px rgba(88,39,7,0.06);
+            padding: 1.25rem;
+            border: 1.5px solid #ffe548;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .kpi-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: .5rem; }
+        .kpi-header h4 { margin: 0; font-size: 1.1rem; color: #972D07; font-weight: 700; }
+        .kpi-period { font-size: .95rem; color: #582707; font-weight: 500; }
+        .kpi-metrics { display: flex; align-items: center; gap: 1.25rem; }
+        .progress-circle-wrapper { width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; }
+        .progress-circle { width: 60px; height: 60px; border-radius: 50%; background: #ffe548; display: flex; align-items: center; justify-content: center; position: relative; }
+        .progress-text { font-size: 1.1rem; font-weight: 700; color: #582707; }
+        .kpi-details { display: flex; flex-direction: column; gap: .5rem; }
+        .metric-row { display: flex; align-items: center; gap: .5rem; }
+        .metric-label { font-size: .95rem; color: #972D07; font-weight: 600; }
+        .metric-value { font-size: .95rem; color: #582707; font-weight: 500; }
+        .review-list-modern { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+        .review-card-modern { background: #fff; border-radius: 1rem; box-shadow: 0 2px 8px rgba(88,39,7,0.06); padding: 1.25rem; border: 1.5px solid #ffe548; display: flex; flex-direction: column; gap: .75rem; }
+        .review-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: .5rem; }
+        .review-header h4 { margin: 0; font-size: 1.1rem; color: #972D07; font-weight: 700; }
+        .review-date { font-size: .95rem; color: #582707; font-weight: 500; }
+        .review-rating { display: flex; align-items: center; gap: .5rem; font-size: 1rem; color: #FFB20F; font-weight: 700; }
+        .stars { font-size: 1.1rem; color: #FFB20F; }
+        .rating-value { font-size: .95rem; color: #582707; font-weight: 500; }
+        .review-comments { font-size: .98rem; color: #582707; }
+        .empty-state { text-align: center; color: #972D07; font-size: 1rem; margin-top: 1.5rem; }
+    </style>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <!-- toolbar iframe -->
 </head>

@@ -22,6 +22,7 @@
        ============================================ */
     /* Base Theme Colors */
     --color-darkest: var(--brand-color-1);
+
     --color-dark: var(--brand-color-2);
     --color-medium: var(--brand-color-3);
     --color-highlight: var(--brand-color-4);

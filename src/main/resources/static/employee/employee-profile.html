@@ -500,6 +500,11 @@ document.addEventListener('DOMContentLoaded', function () {
     // Load personal details of current employee
     fetch('/api/employees/me')
         .then(r => { 
+            if (r.status === 401 || r.status === 403) {
+                // Not authenticated - just show error
+                showToast('Please login to access your profile', 'error');
+                throw new Error('Not authenticated');
+            }
             if (!r.ok) throw new Error('Failed to load profile'); 
             return r.json(); 
         })
@@ -533,7 +538,9 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         })
         .catch(err => {
-            showToast('Failed to load profile data', 'error');
+            if (err.message !== 'Not authenticated') {
+                showToast('Failed to load profile data', 'error');
+            }
             console.error(err);
         });
 
@@ -563,20 +570,46 @@ document.addEventListener('DOMContentLoaded', function () {
                 body: JSON.stringify({ email }) 
             });
             
+            if (r.status === 401) {
+                showToast('Session expired. Please login again', 'error');
+                return;
+            }
+            
+            if (r.status === 403) {
+                showToast('Access denied. Please check your permissions', 'error');
+                return;
+            }
+            
             const tx = await r.text();
-            if (!r.ok) throw new Error(tx || 'Failed to update email');
+            
+            if (r.status === 400) {
+                showToast(tx || 'Invalid request. Please check your input', 'error');
+                return;
+            }
+            
+            if (r.status === 500) {
+                showToast('Server error: ' + (tx || 'Please try again later or contact support'), 'error');
+                return;
+            }
+            
+            if (!r.ok) {
+                showToast(tx || 'Failed to update email', 'error');
+                return;
+            }
             
             // Update displayed email
             try { 
                 const js = JSON.parse(tx); 
                 if (js.email) { 
                     document.getElementById('emailView').textContent = js.email; 
+                    emailInput.value = js.email;
                 } 
             } catch {}
             
             showToast('Email updated successfully!', 'success');
         } catch (e) {
-            showToast(e.message || 'Failed to update email', 'error');
+            console.error('Email update error:', e);
+            showToast('Network error: ' + (e.message || 'Failed to update email'), 'error');
         }
     });
 
@@ -616,8 +649,29 @@ document.addEventListener('DOMContentLoaded', function () {
                 body: JSON.stringify({ currentPassword, newPassword }) 
             });
             
+            if (r.status === 401) {
+                showToast('Session expired. Please login again', 'error');
+                setTimeout(() => window.location.href = '../index.html', 2000);
+                return;
+            }
+            
+            if (r.status === 403) {
+                const tx = await r.text();
+                showToast(tx || 'Current password is incorrect', 'error');
+                return;
+            }
+            
             const tx = await r.text();
-            if (!r.ok) throw new Error(tx || 'Failed to change password');
+            
+            if (r.status === 500) {
+                showToast('Server error: ' + (tx || 'Please try again later or contact support'), 'error');
+                return;
+            }
+            
+            if (!r.ok) {
+                showToast(tx || 'Failed to change password', 'error');
+                return;
+            }
             
             showToast('Password changed successfully!', 'success');
             
@@ -626,7 +680,8 @@ document.addEventListener('DOMContentLoaded', function () {
             document.getElementById('newPassword').value = '';
             document.getElementById('confirmPassword').value = '';
         } catch (e) {
-            showToast(e.message || 'Failed to change password', 'error');
+            console.error('Password change error:', e);
+            showToast('Network error: ' + (e.message || 'Failed to change password'), 'error');
         }
     });
 });
