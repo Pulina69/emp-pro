@@ -35,60 +35,314 @@
 
         <main class="main-content">
             <div class="module active">
-                <div class="module-header">
-                    <h2><i class="fas fa-tachometer-alt"></i> Employee Dashboard</h2>
-                    <p>Your personal overview</p>
+                <div class="modern-dashboard-header">
+                    <div>
+                        <h2><i class="fas fa-tachometer-alt"></i> Employee Dashboard</h2>
+                        <p class="dashboard-subtitle">Your personal overview and insights</p>
+                    </div>
+                    <div class="dashboard-date">
+                        <i class="far fa-calendar-alt"></i>
+                        <span id="currentDate"></span>
+                    </div>
                 </div>
-                <!-- Removed stats cards as requested -->
-                <div class="container modern-dashboard-bg">
-                    <div class="module-header" style="display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap;">
-                        <div style="display: flex; align-items: center; gap: 1.5rem;">
-                            <!-- Profile card removed as requested -->
-                            <!-- Title already present above; keep layout minimal here -->
+
+                <div class="modern-dashboard-grid">
+                    <!-- Leave Balances Card -->
+                    <div class="modern-card" style="--card-color: #632d08;">
+                        <div class="card-header">
+                            <div class="card-icon" style="background: linear-gradient(135deg, #632d08 0%, #972D07 100%);">
+                                <i class="fas fa-umbrella-beach"></i>
+                            </div>
+                            <h3>My Leave Balances</h3>
+                        </div>
+                        <div class="card-content">
+                            <ul id="leaveBalancesList" class="modern-list">
+                                <li>Loading...</li>
+                            </ul>
                         </div>
                     </div>
-                    <div class="dashboard-widgets modern-widgets-grid">
-                        <div class="widget glass-card hover-lift" style="--widget-accent: #6c63ff;">
-                            <h3><i class="fas fa-umbrella-beach" style="color: var(--widget-accent);"></i> My Leave Balances</h3>
-                            <ul id="leaveBalancesList"><li>No leave balances</li></ul>
+
+                    <!-- Attendance Card -->
+                    <div class="modern-card" style="--card-color: #972D07;">
+                        <div class="card-header">
+                            <div class="card-icon" style="background: linear-gradient(135deg, #972D07 0%, #FF4B3E 100%);">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <h3>My Attendance (This Month)</h3>
                         </div>
-                        <div class="widget glass-card hover-lift" style="--widget-accent: #27ae60;">
-                            <h3><i class="fas fa-calendar-check" style="color: var(--widget-accent);"></i> My Attendance (This Month)</h3>
-                            <ul id="attendanceList">
-                                <li><i class="fas fa-user-check color-success"></i> Present: 0</li>
-                                <li><i class="fas fa-user-times color-danger"></i> Absent: 0</li>
-                                <li><i class="fas fa-user-clock color-warning"></i> Late: 0</li>
-                                <li><i class="fas fa-user-alt-slash color-info"></i> On Leave: 0</li>
+                        <div class="card-content">
+                            <div id="attendanceList" class="attendance-grid">
+                                <div class="stat-item">
+                                    <i class="fas fa-user-check"></i>
+                                    <span class="stat-label">Present</span>
+                                    <span class="stat-value">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <i class="fas fa-user-times"></i>
+                                    <span class="stat-label">Absent</span>
+                                    <span class="stat-value">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <i class="fas fa-user-clock"></i>
+                                    <span class="stat-label">Late</span>
+                                    <span class="stat-value">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <i class="fas fa-user-minus"></i>
+                                    <span class="stat-label">On Leave</span>
+                                    <span class="stat-value">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Leave Requests Card -->
+                    <div class="modern-card" style="--card-color: #FF4B3E;">
+                        <div class="card-header">
+                            <div class="card-icon" style="background: linear-gradient(135deg, #FF4B3E 0%, #FFB20F 100%);">
+                                <i class="fas fa-paper-plane"></i>
+                            </div>
+                            <h3>My Leave Requests</h3>
+                        </div>
+                        <div class="card-content">
+                            <ul id="leaveRequestsList" class="modern-list">
+                                <li>Loading...</li>
                             </ul>
                         </div>
-                        <div class="widget glass-card hover-lift" style="--widget-accent: #f39c12;">
-                            <h3><i class="fas fa-paper-plane" style="color: var(--widget-accent);"></i> My Leave Requests</h3>
-                            <ul id="leaveRequestsList">
-                                <li><i class="fas fa-calendar-check color-success"></i> Leave: Approved (2024-07-20 to 2024-07-25)</li>
-                                <li><i class="fas fa-calendar-check color-success"></i> Leave: Approved (2024-06-15 to 2024-06-15)</li>
-                                <li><i class="fas fa-calendar-alt color-warning"></i> Leave: Pending (2024-08-01 to 2024-08-02)</li>
+                    </div>
+
+                    <!-- Payrolls Card -->
+                    <div class="modern-card" style="--card-color: #FFB20F;">
+                        <div class="card-header">
+                            <div class="card-icon" style="background: linear-gradient(135deg, #FFB20F 0%, #FF4B3E 100%);">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </div>
+                            <h3>My Payrolls</h3>
+                        </div>
+                        <div class="card-content">
+                            <ul id="payrollsList" class="modern-list">
+                                <li>Loading...</li>
                             </ul>
                         </div>
-                        <div class="widget glass-card hover-lift" style="--widget-accent: #3498db;">
-                            <h3><i class="fas fa-money-bill-wave" style="color: var(--widget-accent);"></i> My Payrolls</h3>
-                            <ul id="payrollsList">
-                                <li><i class="fas fa-money-bill-wave color-info"></i> : $75,200</li>
-                                <li><i class="fas fa-money-bill-wave color-info"></i> : $72,120</li>
-                            </ul>
+                    </div>
+
+                    <!-- Performance Reviews Card -->
+                    <div class="modern-card" style="--card-color: #972D07;">
+                        <div class="card-header">
+                            <div class="card-icon" style="background: linear-gradient(135deg, #972D07 0%, #632d08 100%);">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <h3>My Performance Reviews</h3>
                         </div>
-                        <div class="widget glass-card hover-lift" style="--widget-accent: #9b59b6;">
-                            <h3><i class="fas fa-star" style="color: var(--widget-accent);"></i> My Performance Reviews</h3>
-                            <ul id="performanceReviewsList">
-                                <li><i class="fas fa-star color-warning"></i> : 4.5/5</li>
-                                <li><i class="fas fa-star color-warning"></i> : 4/5</li>
+                        <div class="card-content">
+                            <ul id="performanceReviewsList" class="modern-list">
+                                <li>Loading...</li>
                             </ul>
                         </div>
                     </div>
                 </div>
             </div>
         </main>
+
+        <style>
+        .modern-dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #632d08 0%, #972D07 50%, #FF4B3E 100%);
+            border-radius: 16px;
+            color: white;
+            box-shadow: 0 4px 20px rgba(151, 45, 7, 0.4);
+        }
+
+        .modern-dashboard-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0;
+            color: white;
+        }
+
+        .dashboard-subtitle {
+            margin: 0.5rem 0 0 0;
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+
+        .dashboard-date {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+
+        .modern-dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .modern-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            padding: 1.8rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modern-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--card-color);
+        }
+
+        .modern-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin: 0;
+        }
+
+        .card-content {
+            color: #4b5563;
+        }
+
+        .modern-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .modern-list li {
+            padding: 0.9rem 1rem;
+            margin-bottom: 0.6rem;
+            background: #f9fafb;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .modern-list li:hover {
+            background: #f3f4f6;
+            border-left-color: var(--card-color);
+            transform: translateX(4px);
+        }
+
+        .modern-list li i {
+            color: var(--card-color);
+            font-size: 1.1rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .modern-list li strong {
+            color: #1f2937;
+            font-weight: 600;
+        }
+
+        .attendance-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .stat-item {
+            background: #f9fafb;
+            border-radius: 12px;
+            padding: 1.2rem;
+            text-align: center;
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+        }
+
+        .stat-item:hover {
+            background: white;
+            border-color: var(--card-color);
+            transform: scale(1.05);
+        }
+
+        .stat-item i {
+            font-size: 2rem;
+            color: var(--card-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            display: block;
+            font-size: 0.85rem;
+            color: #6b7280;
+            margin: 0.5rem 0;
+        }
+
+        .stat-value {
+            display: block;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1f2937;
+        }
+
+        @media (max-width: 768px) {
+            .modern-dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modern-dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .attendance-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        </style>
     </div>
         <script>
+        // Display current date
+        const dateEl = document.getElementById('currentDate');
+        const today = new Date();
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        dateEl.textContent = today.toLocaleDateString('en-US', options);
+
         // Leave Balances
         fetch('/api/leave-balances/me')
             .then(response => response.json())
@@ -97,33 +351,41 @@
                 el.innerHTML = '';
                 if (Array.isArray(list) && list.length > 0) {
                     list.forEach(lb => {
-                        el.innerHTML += `<li><i class="fas fa-leaf"></i> ${lb.leaveTypeName || 'Leave'}: <strong>${lb.allocatedDays != null ? lb.allocatedDays : 'N/A'}</strong> available, <strong>${lb.usedDays != null ? lb.usedDays : 'N/A'}</strong> used</li>`;
+                        el.innerHTML += `<li><i class="fas fa-leaf"></i> <span>${lb.leaveTypeName || 'Leave'}: <strong>${lb.allocatedDays != null ? lb.allocatedDays : 'N/A'}</strong> available, <strong>${lb.usedDays != null ? lb.usedDays : 'N/A'}</strong> used</span></li>`;
                     });
                 } else {
-                    el.innerHTML = '<li>No leave balances</li>';
+                    el.innerHTML = '<li><i class="fas fa-info-circle"></i> <span>No leave balances available</span></li>';
                 }
             })
             .catch(() => {
-                document.getElementById('leaveBalancesList').innerHTML = '<li>Error loading leave balances</li>';
+                document.getElementById('leaveBalancesList').innerHTML = '<li><i class="fas fa-exclamation-triangle"></i> <span>Error loading leave balances</span></li>';
             });
+
         // Attendance (This Month)
         fetch('/api/attendance/summary')
             .then(response => response.json())
             .then(summary => {
-                const el = document.getElementById('attendanceList');
-                el.innerHTML = '';
                 if (summary && typeof summary === 'object') {
-                    el.innerHTML += `<li><i class="fas fa-user-check"></i> Present: <strong>${summary.present || 0}</strong></li>`;
-                    el.innerHTML += `<li><i class="fas fa-user-times"></i> Absent: <strong>${summary.absent || 0}</strong></li>`;
-                    el.innerHTML += `<li><i class="fas fa-user-clock"></i> Late: <strong>${summary.late || 0}</strong></li>`;
-                    el.innerHTML += `<li><i class="fas fa-user-minus"></i> On Leave: <strong>${summary.onLeave || 0}</strong></li>`;
-                } else {
-                    el.innerHTML = '<li>No attendance data</li>';
+                    const stats = [
+                        { label: 'Present', value: summary.present || 0, icon: 'fa-user-check' },
+                        { label: 'Absent', value: summary.absent || 0, icon: 'fa-user-times' },
+                        { label: 'Late', value: summary.late || 0, icon: 'fa-user-clock' },
+                        { label: 'On Leave', value: summary.onLeave || 0, icon: 'fa-user-minus' }
+                    ];
+                    const el = document.getElementById('attendanceList');
+                    el.innerHTML = stats.map(stat => `
+                        <div class="stat-item">
+                            <i class="fas ${stat.icon}"></i>
+                            <span class="stat-label">${stat.label}</span>
+                            <span class="stat-value">${stat.value}</span>
+                        </div>
+                    `).join('');
                 }
             })
             .catch(() => {
-                document.getElementById('attendanceList').innerHTML = '<li>Error loading attendance</li>';
+                document.getElementById('attendanceList').innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 1rem;"><i class="fas fa-exclamation-triangle"></i> Error loading attendance</div>';
             });
+
         // Leave Requests
         fetch('/api/leave-requests/me')
             .then(response => response.json())
@@ -132,15 +394,18 @@
                 el.innerHTML = '';
                 if (Array.isArray(list) && list.length > 0) {
                     list.forEach(lr => {
-                        el.innerHTML += `<li><i class="fas fa-calendar-alt"></i> ${lr.type || 'Leave'}: ${lr.status || 'Pending'} (${lr.startDate || ''} to ${lr.endDate || ''})</li>`;
+                        const statusIcon = lr.status === 'Approved' ? 'fa-check-circle' : 
+                                         lr.status === 'Rejected' ? 'fa-times-circle' : 'fa-clock';
+                        el.innerHTML += `<li><i class="fas ${statusIcon}"></i> <span>${lr.type || 'Leave'}: <strong>${lr.status || 'Pending'}</strong> (${lr.startDate || ''} to ${lr.endDate || ''})</span></li>`;
                     });
                 } else {
-                    el.innerHTML = '<li>No leave requests</li>';
+                    el.innerHTML = '<li><i class="fas fa-info-circle"></i> <span>No leave requests found</span></li>';
                 }
             })
             .catch(() => {
-                document.getElementById('leaveRequestsList').innerHTML = '<li>Error loading leave requests</li>';
+                document.getElementById('leaveRequestsList').innerHTML = '<li><i class="fas fa-exclamation-triangle"></i> <span>Error loading leave requests</span></li>';
             });
+
         // Payrolls
         fetch('/api/payrolls/me')
             .then(response => response.json())
@@ -149,15 +414,16 @@
                 el.innerHTML = '';
                 if (Array.isArray(list) && list.length > 0) {
                     list.forEach(p => {
-                        el.innerHTML += `<li><i class="fas fa-money-bill"></i> ${p.month || ''} ${p.year || ''}: $${p.netSalary != null ? p.netSalary.toLocaleString() : 'N/A'}</li>`;
+                        el.innerHTML += `<li><i class="fas fa-money-bill-wave"></i> <span>${p.month || ''} ${p.year || ''}: <strong>$${p.netSalary != null ? p.netSalary.toLocaleString() : 'N/A'}</strong></span></li>`;
                     });
                 } else {
-                    el.innerHTML = '<li>No payrolls found</li>';
+                    el.innerHTML = '<li><i class="fas fa-info-circle"></i> <span>No payrolls found</span></li>';
                 }
             })
             .catch(() => {
-                document.getElementById('payrollsList').innerHTML = '<li>Error loading payrolls</li>';
+                document.getElementById('payrollsList').innerHTML = '<li><i class="fas fa-exclamation-triangle"></i> <span>Error loading payrolls</span></li>';
             });
+
         // Performance Reviews
         fetch('/api/performance-reviews/me')
             .then(response => response.json())
@@ -166,14 +432,16 @@
                 el.innerHTML = '';
                 if (Array.isArray(list) && list.length > 0) {
                     list.forEach(r => {
-                        el.innerHTML += `<li><i class="fas fa-star"></i> ${r.period || ''}: ${r.rating != null ? (r.rating + '/5') : 'N/A'}</li>`;
+                        const rating = r.rating != null ? r.rating : 0;
+                        const stars = '⭐'.repeat(Math.floor(rating));
+                        el.innerHTML += `<li><i class="fas fa-star"></i> <span>${r.period || ''}: <strong>${stars} ${rating}/5</strong></span></li>`;
                     });
                 } else {
-                    el.innerHTML = '<li>No reviews found</li>';
+                    el.innerHTML = '<li><i class="fas fa-info-circle"></i> <span>No reviews found</span></li>';
                 }
             })
             .catch(() => {
-                document.getElementById('performanceReviewsList').innerHTML = '<li>Error loading reviews</li>';
+                document.getElementById('performanceReviewsList').innerHTML = '<li><i class="fas fa-exclamation-triangle"></i> <span>Error loading reviews</span></li>';
             });
         </script>
     </body>

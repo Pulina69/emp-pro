@@ -38,118 +38,491 @@
         <!-- Main Content -->
         <main class="main-content">
             <div class="module active">
-                <div class="module-header">
+                <div class="modern-profile-header">
                     <h2><i class="fas fa-user"></i> Employee Profile</h2>
+                    <p class="subtitle">Manage your personal information and account settings</p>
                 </div>
 
-                <div class="employee-profile">
-                    <!-- Profile header -->
-                    <div class="profile-header">
-                        <div class="profile-photo">
-                            <img src="https://via.placeholder.com/150" alt="Employee Photo">
-                        </div>
-                        <div class="profile-info">
-                            <h3 id="emp-name">Employee</h3>
-                            <p class="employee-id" id="emp-id">ID: -</p>
-                            <div class="profile-stats">
-                                <span class="status active">Active</span>
-                                <span class="tenure" id="emp-tenure">-</span>
+                <div class="modern-profile-container">
+                    <!-- Profile Card -->
+                    <div class="profile-card">
+                        <div class="profile-card-header">
+                            <div class="profile-avatar">
+                                <i class="fas fa-user-circle"></i>
+                            </div>
+                            <div class="profile-identity">
+                                <h3 id="emp-name">Loading...</h3>
+                                <p class="employee-id" id="emp-id">ID: -</p>
+                                <div class="profile-badges">
+                                    <span class="badge badge-success"><i class="fas fa-check-circle"></i> Active</span>
+                                    <span class="badge badge-info" id="emp-tenure">-</span>
+                                </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Personal details (all available fields) -->
-                    <div class="info-section">
-                        <h4>Personal Details</h4>
-                        <div class="info-grid">
-                            <div class="info-item">
-                                <label>First Name</label>
+                    <!-- Personal Details Card -->
+                    <div class="modern-card">
+                        <div class="card-title">
+                            <i class="fas fa-id-card"></i>
+                            <h4>Personal Details</h4>
+                        </div>
+                        <div class="details-grid">
+                            <div class="detail-item">
+                                <label><i class="fas fa-user"></i> First Name</label>
                                 <span id="firstName">-</span>
                             </div>
-                            <div class="info-item">
-                                <label>Last Name</label>
+                            <div class="detail-item">
+                                <label><i class="fas fa-user"></i> Last Name</label>
                                 <span id="lastName">-</span>
                             </div>
-                            <div class="info-item">
-                                <label>Email</label>
+                            <div class="detail-item">
+                                <label><i class="fas fa-envelope"></i> Email</label>
                                 <span id="emailView">-</span>
                             </div>
-                            <div class="info-item">
-                                <label>Start Date</label>
+                            <div class="detail-item">
+                                <label><i class="fas fa-calendar-alt"></i> Start Date</label>
                                 <span id="startDate">-</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Account Settings -->
-                    <div class="info-section">
-                        <h4>Account Settings</h4>
-                        <div class="info-grid">
-                            <!-- Change Email -->
-                            <div class="info-item full-width">
-                                <form id="emailForm">
-                                    <label for="emailInput">Email</label>
-                                    <div style="display:flex; gap:10px; align-items:center;">
-                                        <input id="emailInput" class="form-control" type="email" placeholder="Enter new email" required style="flex:1;">
-                                        <button class="btn btn-primary" type="submit">Update Email</button>
-                                    </div>
-                                    <small id="emailMsg"></small>
-                                </form>
-                            </div>
+                    <!-- Account Settings Card -->
+                    <div class="modern-card">
+                        <div class="card-title">
+                            <i class="fas fa-cog"></i>
+                            <h4>Account Settings</h4>
+                        </div>
+                        
+                        <!-- Change Email Section -->
+                        <div class="settings-section">
+                            <form id="emailForm">
+                                <label for="emailInput"><i class="fas fa-envelope"></i> Email Address</label>
+                                <div class="input-group">
+                                    <input id="emailInput" class="modern-input" type="email" placeholder="Enter new email" required pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$">
+                                    <button class="modern-btn btn-update" type="submit">
+                                        <i class="fas fa-check"></i> Update Email
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
 
-                            <!-- Change Password -->
-                            <div class="info-item full-width">
-                                <form id="passwordForm">
-                                    <label>Change Password</label>
-                                    <div class="info-grid">
-                                        <div class="info-item">
-                                            <label for="currentPassword">Current Password</label>
-                                            <input id="currentPassword" class="form-control" type="password" required placeholder="Current password">
-                                        </div>
-                                        <div class="info-item">
-                                            <label for="newPassword">New Password</label>
-                                            <input id="newPassword" class="form-control" type="password" required placeholder="New password">
-                                        </div>
-                                        <div class="info-item">
-                                            <label for="confirmPassword">Confirm New Password</label>
-                                            <input id="confirmPassword" class="form-control" type="password" required placeholder="Confirm new password">
-                                        </div>
-                                        <div class="info-item">
-                                            <button class="btn btn-primary" type="submit" style="margin-top:22px;">Change Password</button>
-                                        </div>
+                        <div class="divider"></div>
+
+                        <!-- Change Password Section -->
+                        <div class="settings-section">
+                            <form id="passwordForm">
+                                <label><i class="fas fa-lock"></i> Change Password</label>
+                                <div class="password-grid">
+                                    <div class="form-group">
+                                        <label for="currentPassword">Current Password</label>
+                                        <input id="currentPassword" class="modern-input" type="password" required placeholder="Current password" minlength="6">
                                     </div>
-                                    <small id="passwordMsg"></small>
-                                </form>
-                            </div>
+                                    <div class="form-group">
+                                        <label for="newPassword">New Password</label>
+                                        <input id="newPassword" class="modern-input" type="password" required placeholder="New password (min 6 characters)" minlength="6">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="confirmPassword">Confirm New Password</label>
+                                        <input id="confirmPassword" class="modern-input" type="password" required placeholder="Confirm new password" minlength="6">
+                                    </div>
+                                </div>
+                                <button class="modern-btn btn-change-password" type="submit">
+                                    <i class="fas fa-key"></i> Change Password
+                                </button>
+                            </form>
                         </div>
                     </div>
                 </div>
             </div>
         </main>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast-notification"></div>
+
+        <style>
+        .modern-profile-header {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #632d08 0%, #972D07 50%, #FF4B3E 100%);
+            border-radius: 16px;
+            color: white;
+            box-shadow: 0 4px 20px rgba(151, 45, 7, 0.4);
+        }
+
+        .modern-profile-header h2 {
+            font-size: 2rem;
+            margin: 0;
+            color: white;
+        }
+
+        .subtitle {
+            margin: 0.5rem 0 0 0;
+            opacity: 0.95;
+            font-size: 1rem;
+        }
+
+        .modern-profile-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            padding: 2rem;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .profile-card-header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #632d08 0%, #972D07 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3.5rem;
+            box-shadow: 0 4px 15px rgba(99, 45, 8, 0.3);
+        }
+
+        .profile-identity h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #632d08;
+            margin: 0 0 0.5rem 0;
+        }
+
+        .employee-id {
+            color: #666;
+            margin: 0 0 1rem 0;
+            font-size: 1rem;
+        }
+
+        .profile-badges {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .badge-success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-info {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .modern-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            padding: 2rem;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #f3f4f6;
+        }
+
+        .card-title i {
+            color: #972D07;
+            font-size: 1.5rem;
+        }
+
+        .card-title h4 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin: 0;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .detail-item {
+            padding: 1rem;
+            background: #f9fafb;
+            border-radius: 12px;
+            border-left: 4px solid #972D07;
+        }
+
+        .detail-item label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #6b7280;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .detail-item label i {
+            color: #972D07;
+        }
+
+        .detail-item span {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .settings-section {
+            margin-bottom: 2rem;
+        }
+
+        .settings-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .settings-section > label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+
+        .settings-section > label i {
+            color: #972D07;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .modern-input {
+            flex: 1;
+            min-width: 250px;
+            padding: 0.9rem 1.2rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .modern-input:focus {
+            outline: none;
+            border-color: #972D07;
+            box-shadow: 0 0 0 3px rgba(151, 45, 7, 0.1);
+        }
+
+        .modern-input:invalid:not(:placeholder-shown) {
+            border-color: #ef4444;
+        }
+
+        .modern-input:valid:not(:placeholder-shown) {
+            border-color: #10b981;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #4b5563;
+            margin-bottom: 0.5rem;
+        }
+
+        .password-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .modern-btn {
+            padding: 0.9rem 1.8rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-update {
+            background: linear-gradient(135deg, #972D07 0%, #FF4B3E 100%);
+            color: white;
+        }
+
+        .btn-update:hover {
+            background: linear-gradient(135deg, #632d08 0%, #972D07 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(151, 45, 7, 0.3);
+        }
+
+        .btn-change-password {
+            background: linear-gradient(135deg, #632d08 0%, #972D07 100%);
+            color: white;
+        }
+
+        .btn-change-password:hover {
+            background: linear-gradient(135deg, #972D07 0%, #FF4B3E 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(99, 45, 8, 0.3);
+        }
+
+        .divider {
+            height: 2px;
+            background: linear-gradient(to right, transparent, #e5e7eb, transparent);
+            margin: 2rem 0;
+        }
+
+        .toast-notification {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            min-width: 320px;
+            padding: 1.2rem 1.5rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .toast-notification.show {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .toast-notification.success {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+
+        .toast-notification.error {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+        }
+
+        .toast-notification i {
+            font-size: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .profile-card-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .password-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .input-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .modern-input {
+                min-width: 100%;
+            }
+
+            .toast-notification {
+                left: 20px;
+                right: 20px;
+                min-width: auto;
+            }
+        }
+        </style>
     </div>
 
 </body>
 <script>
+// Toast notification function
+function showToast(message, type = 'success') {
+    const toast = document.getElementById('toast');
+    const icon = type === 'success' ? '<i class="fas fa-check-circle"></i>' : '<i class="fas fa-exclamation-circle"></i>';
+    
+    toast.innerHTML = icon + '<span>' + message + '</span>';
+    toast.className = 'toast-notification ' + type + ' show';
+    
+    setTimeout(() => {
+        toast.classList.remove('show');
+    }, 4000);
+}
+
 document.addEventListener('DOMContentLoaded', function () {
     // Load personal details of current employee
     fetch('/api/employees/me')
-        .then(r => { if (!r.ok) throw new Error('Failed to load profile'); return r.json(); })
+        .then(r => { 
+            if (!r.ok) throw new Error('Failed to load profile'); 
+            return r.json(); 
+        })
         .then(e => {
             const fullName = [e.firstName, e.lastName].filter(Boolean).join(' ');
             const startDate = e.startDate || '-';
             const email = e.email || '-';
+            
             // Header
             document.getElementById('emp-name').textContent = fullName || 'Employee';
             document.getElementById('emp-id').textContent = 'ID: ' + (e.id || '-');
+            
             // Personal section
             document.getElementById('firstName').textContent = e.firstName || '-';
             document.getElementById('lastName').textContent = e.lastName || '-';
             document.getElementById('emailView').textContent = email;
             document.getElementById('startDate').textContent = startDate;
+            
             // Pre-fill email input
             const emailInput = document.getElementById('emailInput');
             if (emailInput && e.email) emailInput.value = e.email;
-            // Simple tenure if startDate present (years to one decimal)
+            
+            // Calculate tenure
             if (e.startDate) {
                 const start = new Date(e.startDate);
                 const now = new Date();
@@ -159,54 +532,101 @@ document.addEventListener('DOMContentLoaded', function () {
                 document.getElementById('emp-tenure').textContent = '-';
             }
         })
-        .catch(() => {});
+        .catch(err => {
+            showToast('Failed to load profile data', 'error');
+            console.error(err);
+        });
 
-    // Update email
+    // Update email with validation
     document.getElementById('emailForm').addEventListener('submit', async (ev) => {
         ev.preventDefault();
-        const msg = document.getElementById('emailMsg');
-        msg.textContent = '';
-        const email = document.getElementById('emailInput').value.trim();
+        
+        const emailInput = document.getElementById('emailInput');
+        const email = emailInput.value.trim();
+        
+        // Client-side validation
+        if (!email) {
+            showToast('Please enter an email address', 'error');
+            return;
+        }
+        
+        const emailPattern = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i;
+        if (!emailPattern.test(email)) {
+            showToast('Please enter a valid email address', 'error');
+            return;
+        }
+        
         try {
-            const r = await fetch('/api/account/email', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email }) });
+            const r = await fetch('/api/account/email', { 
+                method: 'PUT', 
+                headers: { 'Content-Type': 'application/json' }, 
+                body: JSON.stringify({ email }) 
+            });
+            
             const tx = await r.text();
-            if (!r.ok) throw new Error(tx || 'Failed');
-            // If backend returned JSON, try parse
-            try { const js = JSON.parse(tx); if (js.email) { document.getElementById('emailView').textContent = js.email; } } catch {}
-            msg.style.color = 'green';
-            msg.textContent = 'Email updated';
+            if (!r.ok) throw new Error(tx || 'Failed to update email');
+            
+            // Update displayed email
+            try { 
+                const js = JSON.parse(tx); 
+                if (js.email) { 
+                    document.getElementById('emailView').textContent = js.email; 
+                } 
+            } catch {}
+            
+            showToast('Email updated successfully!', 'success');
         } catch (e) {
-            msg.style.color = 'red';
-            msg.textContent = e.message;
+            showToast(e.message || 'Failed to update email', 'error');
         }
     });
 
-    // Change password
+    // Change password with validation
     document.getElementById('passwordForm').addEventListener('submit', async (ev) => {
         ev.preventDefault();
-        const msg = document.getElementById('passwordMsg');
-        msg.textContent = '';
+        
         const currentPassword = document.getElementById('currentPassword').value;
         const newPassword = document.getElementById('newPassword').value;
         const confirmPassword = document.getElementById('confirmPassword').value;
-        if (newPassword !== confirmPassword) {
-            msg.style.color = 'red';
-            msg.textContent = 'New passwords do not match';
+        
+        // Client-side validation
+        if (!currentPassword || !newPassword || !confirmPassword) {
+            showToast('All password fields are required', 'error');
             return;
         }
+        
+        if (newPassword.length < 6) {
+            showToast('New password must be at least 6 characters long', 'error');
+            return;
+        }
+        
+        if (newPassword !== confirmPassword) {
+            showToast('New passwords do not match', 'error');
+            return;
+        }
+        
+        if (currentPassword === newPassword) {
+            showToast('New password must be different from current password', 'error');
+            return;
+        }
+        
         try {
-            const r = await fetch('/api/account/password', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ currentPassword, newPassword }) });
+            const r = await fetch('/api/account/password', { 
+                method: 'PUT', 
+                headers: { 'Content-Type': 'application/json' }, 
+                body: JSON.stringify({ currentPassword, newPassword }) 
+            });
+            
             const tx = await r.text();
-            if (!r.ok) throw new Error(tx || 'Failed');
-            msg.style.color = 'green';
-            msg.textContent = 'Password changed';
-            // clear fields
+            if (!r.ok) throw new Error(tx || 'Failed to change password');
+            
+            showToast('Password changed successfully!', 'success');
+            
+            // Clear fields
             document.getElementById('currentPassword').value = '';
             document.getElementById('newPassword').value = '';
             document.getElementById('confirmPassword').value = '';
         } catch (e) {
-            msg.style.color = 'red';
-            msg.textContent = e.message;
+            showToast(e.message || 'Failed to change password', 'error');
         }
     });
 });
