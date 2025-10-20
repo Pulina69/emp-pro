@@ -4,7 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Payroll & Finance - Employee Management System</title>
-    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../styles.css?v=20251020-1">
+    <style>
+        .salary-stats { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap:1rem; }
+        .salary-stats .stat-card { background: linear-gradient(135deg, rgba(255,178,15,0.08), rgba(99,45,8,0.05)); border-radius: 14px; padding: 1rem 1.25rem; border:2px solid rgba(236,223,204,0.5); box-shadow: 0 6px 18px rgba(88,39,7,0.06); }
+        .salary-stats .stat-card h3 { margin:0 0 .25rem; color:#582707; font-size:1rem; font-weight:700; }
+        .salary-stats .stat-card .amount { margin:0; font-size:1.25rem; font-weight:800; color:#972D07; }
+        .salary-table tbody tr { transition:.2s ease all; }
+        .salary-table tbody tr:hover { background: rgba(236,223,204,0.25); }
+        .payroll-actions { display:flex; gap:.5rem; align-items:center; justify-content:flex-end; }
+        .status-action-dropdown { padding:.35rem .5rem; border-radius:8px; border:1px solid #e5decf; }
+        .update-status-btn, .delete-payroll-btn { padding:.4rem .7rem; border:none; border-radius:10px; font-weight:700; cursor:pointer; }
+        .update-status-btn { background:#FFB20F; color:#2b1a12; box-shadow:0 2px 6px rgba(0,0,0,0.06); }
+        .update-status-btn:hover { filter:brightness(0.95); }
+        .delete-payroll-btn { background:#ff3b3b; color:#000; box-shadow:0 2px 6px rgba(0,0,0,0.06); }
+        .delete-payroll-btn:hover { filter:brightness(0.95); }
+    </style>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <!-- toolbar iframe -->
 </head>
@@ -170,6 +185,7 @@
                                     <option value="Pending" ${p.status === 'Pending' ? 'selected' : ''}>Pending</option>
                                 </select>
                                 <button class="update-status-btn" data-id="${p.id}">Update</button>
+                                <button class="delete-payroll-btn" data-id="${p.id}">Delete</button>
                             </div>
                         </td>`;
                     tbody.appendChild(tr);
@@ -214,6 +230,38 @@
                             msgDiv.style.display = 'block';
                         }
                         // Hide after 2.5 seconds
+                        setTimeout(() => { msgDiv.style.display = 'none'; }, 2500);
+                    });
+                });
+                // Delete handlers
+                document.querySelectorAll('.delete-payroll-btn').forEach(btn => {
+                    btn.addEventListener('click', async function() {
+                        const payrollId = this.getAttribute('data-id');
+                        const msgDiv = document.getElementById('status-message');
+                        msgDiv.style.display = 'none';
+                        if (!confirm('Delete this payroll record? This cannot be undone.')) return;
+                        try {
+                            const res = await fetch(`/api/payrolls/${payrollId}`, { method: 'DELETE' });
+                            if (!res.ok && res.status !== 204) throw new Error(await res.text().catch(() => res.statusText));
+                            payrollCache = payrollCache.filter(p => String(p.id) !== String(payrollId));
+                            const statusFilter = document.getElementById('statusFilter');
+                            if (statusFilter) {
+                                filterPayrollByStatus(statusFilter.value);
+                            } else {
+                                renderPayrollTable(payrollCache);
+                            }
+                            msgDiv.textContent = 'Payroll deleted.';
+                            msgDiv.style.background = '#e6ffed';
+                            msgDiv.style.color = '#256029';
+                            msgDiv.style.border = '1px solid #b7eb8f';
+                            msgDiv.style.display = 'block';
+                        } catch (e) {
+                            msgDiv.textContent = 'Failed to delete payroll: ' + e.message;
+                            msgDiv.style.background = '#fff1f0';
+                            msgDiv.style.color = '#a8071a';
+                            msgDiv.style.border = '1px solid #ffa39e';
+                            msgDiv.style.display = 'block';
+                        }
                         setTimeout(() => { msgDiv.style.display = 'none'; }, 2500);
                     });
                 });

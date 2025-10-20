@@ -229,40 +229,44 @@
                 const status = (p.status || '').toLowerCase();
 
                 const item = document.createElement('div');
-                item.className = 'payslip-item' + (status === 'paid' ? '' : ' pending');
+                item.className = 'payslip-item modern-card card' + (status === 'paid' ? '' : ' pending');
+                item.style.marginBottom = '2rem';
                 item.innerHTML = `
-                    <div class="payslip-info">
-                        <div class="employee-details">
-                            <img src="https://via.placeholder.com/50" alt="Avatar">
+                    <div class="payslip-info" style="display: flex; align-items: center; gap: 2rem;">
+                        <div class="employee-details" style="display: flex; align-items: center; gap: 1.5rem;">
                             <div>
-                                <h4>${name || '—'}</h4>
-                                <span>${emp.id || '—'} - ${matchEmp.position || '—'}</span>
-                                <span>${matchEmp.department || '—'} Department</span>
+                                <h4 style="font-size: 1.25rem; font-weight: 700; color: var(--color-darkest); margin-bottom: 0.25rem;">${name || '—'}</h4>
+                                <span style="font-size: 1rem; color: var(--color-text-secondary);">${emp.id || '—'} - ${matchEmp.position || '—'}</span><br>
+                                <span style="font-size: 0.95rem; color: var(--color-accent);">${matchEmp.department || '—'} Department</span>
                             </div>
                         </div>
-                        <div class="salary-summary">
-                            <div class="salary-item">
-                                <label>Gross Salary</label>
-                                <span>${formatCurrency(gross)}</span>
+                        <div class="salary-summary" style="flex: 1; display: flex; flex-direction: column; gap: 0.5rem;">
+                            <div class="salary-item" style="display: flex; justify-content: space-between; align-items: center;">
+                                <label style="font-weight: 600; color: var(--color-darkest);">Gross Salary</label>
+                                <span style="font-weight: 700; color: var(--color-success);">${formatCurrency(gross)}</span>
                             </div>
-                            <div class="salary-item">
-                                <label>Deductions</label>
-                                <span>${formatCurrency(deductions)}</span>
+                            <div class="salary-item" style="display: flex; justify-content: space-between; align-items: center;">
+                                <label style="font-weight: 600; color: var(--color-darkest);">Deductions</label>
+                                <span style="font-weight: 700; color: var(--color-danger);">${formatCurrency(deductions)}</span>
                             </div>
-                            <div class="salary-item net">
-                                <label>Net Salary</label>
-                                <span>${formatCurrency(net)}</span>
+                            <div class="salary-item net" style="display: flex; justify-content: space-between; align-items: center;">
+                                <label style="font-weight: 700; color: var(--color-accent);">Net Salary</label>
+                                <span style="font-weight: 700; color: var(--color-accent);">${formatCurrency(net)}</span>
                             </div>
                         </div>
-                    </div>
-                    <div class="payslip-actions">
-                        <button class="btn btn-primary btn-download"><i class="fas fa-download"></i> Download</button>
+                        <div class="payslip-actions" style="margin-left: 2rem;">
+                            <button class="btn btn-primary btn-download" style="min-width: 140px; font-size: 1.1rem; padding: 0.75rem 2rem; border-radius: 0.75rem; box-shadow: var(--shadow-lg);"><i class="fas fa-download"></i> Download</button>
+                        </div>
                     </div>`;
 
                 item.querySelector('.btn-download').addEventListener('click', async () => {
                     // Use a callback to ensure PDF export only after preview is fully populated
                     openPreview(p, async () => {
                         const preview = document.getElementById('payslipPreview');
+                        const pdfBtn = preview.querySelector('.preview-actions');
+                        if (pdfBtn) pdfBtn.style.display = 'none';
+                        preview.classList.remove('display-none');
+                        preview.style.display = 'block';
                         // Small delay to ensure paint
                         await new Promise(r => setTimeout(r, 100));
                         // Build filename: payslip-EMPLOYEENAME-YYYYMM.pdf
@@ -282,8 +286,10 @@
                             jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' }
                         };
                         await html2pdf().set(opt).from(preview).save();
-                        // Hide the preview after export
+                        // Restore button after export
+                        if (pdfBtn) pdfBtn.style.display = '';
                         preview.style.display = 'none';
+                        preview.classList.add('display-none');
                     });
                 });
                 container.appendChild(item);
@@ -351,9 +357,13 @@
             document.getElementById('previewAmountWords').textContent = `Amount: ${formatCurrency(net)}`;
 
             const preview = document.getElementById('payslipPreview');
+            preview.classList.remove('display-none');
             preview.style.display = 'block';
             const close = preview.querySelector('.close-preview');
-            close.onclick = () => { preview.style.display = 'none'; };
+            close.onclick = () => {
+                preview.style.display = 'none';
+                preview.classList.add('display-none');
+            };
 
             // If a callback is provided, run it after DOM updates
             if (typeof afterRender === 'function') {
@@ -368,6 +378,9 @@
             const btnDownload = document.getElementById('btn-download-pdf');
             if (btnDownload) btnDownload.addEventListener('click', async () => {
                 const preview = document.getElementById('payslipPreview');
+                const pdfBtn = preview.querySelector('.preview-actions');
+                if (pdfBtn) pdfBtn.style.display = 'none';
+                preview.classList.remove('display-none');
                 preview.style.display = 'block';
                 await new Promise(r => requestAnimationFrame(() => r()));
                 await new Promise(r => setTimeout(r, 100));
@@ -380,6 +393,9 @@
                     jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' }
                 };
                 html2pdf().set(opt).from(preview).save();
+                if (pdfBtn) pdfBtn.style.display = '';
+                preview.style.display = 'none';
+                preview.classList.add('display-none');
             });
         }
 
