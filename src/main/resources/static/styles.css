@@ -736,6 +736,29 @@ textarea {
     grid-column: 1 / -1;
 }
 
+/* Flex-based row form layout used by multiple pages/modals */
+.form-row {
+    display: flex;
+    gap: var(--space-lg);
+    flex-wrap: wrap;
+    align-items: flex-start;
+}
+
+.form-row .form-group {
+    flex: 1 1 220px;
+    min-width: 220px;
+}
+
+/* Consistent actions row: right-aligned buttons with spacing */
+.form-actions,
+.modal-actions {
+    display: flex;
+    gap: var(--space-md);
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: var(--space-lg);
+}
+
 /* ============================================= */
 /* 8. MODERN CARDS                             */
 /* ============================================= */

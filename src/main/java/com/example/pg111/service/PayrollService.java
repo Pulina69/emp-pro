@@ -19,6 +19,10 @@ public class PayrollService {
 	public Payroll savePayroll(Payroll payroll) {
 		return payrollRepository.save(payroll);
 	}
+
+	public void deletePayroll(Integer id) {
+		payrollRepository.deleteById(id);
+	}
 	private final PayrollRepository payrollRepository;
 	private final EmployeeRepository employeeRepository;
 

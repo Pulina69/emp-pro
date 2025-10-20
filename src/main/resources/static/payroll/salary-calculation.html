@@ -220,49 +220,49 @@
                         <div class="form-row" style="display:flex; gap:12px;">
                             <div class="form-group" style="flex:1;">
                                 <label>Basic Salary</label>
-                                <input type="number" id="newBasic" />
+                                <input type="number" id="newBasic" min="0" step="0.01" />
                             </div>
                         </div>
                         <h4>Allowances</h4>
                         <div class="form-row" style="display:flex; gap:12px; flex-wrap:wrap;">
                             <div class="form-group" style="flex:1; min-width:150px;">
-                                <label>HRA</label><input type="number" id="newHra" />
+                                <label>HRA</label><input type="number" id="newHra" min="0" step="0.01" />
                             </div>
                             <div class="form-group" style="flex:1; min-width:150px;">
-                                <label>Transport</label><input type="number" id="newTransport" />
+                                <label>Transport</label><input type="number" id="newTransport" min="0" step="0.01" />
                             </div>
                             <div class="form-group" style="flex:1; min-width:150px;">
-                                <label>Medical</label><input type="number" id="newMedical" />
+                                <label>Medical</label><input type="number" id="newMedical" min="0" step="0.01" />
                             </div>
                             <div class="form-group" style="flex:1; min-width:150px;">
-                                <label>Overtime</label><input type="number" id="newOvertime" />
+                                <label>Overtime</label><input type="number" id="newOvertime" min="0" step="0.01" />
                             </div>
                             <div class="form-group" style="flex:1; min-width:150px;">
-                                <label>Bonus</label><input type="number" id="newBonus" />
+                                <label>Bonus</label><input type="number" id="newBonus" min="0" step="0.01" />
                             </div>
                             <div class="form-group" style="flex:1; min-width:150px;">
-                                <label>Other</label><input type="number" id="newOtherAllow" />
+                                <label>Other</label><input type="number" id="newOtherAllow" min="0" step="0.01" />
                             </div>
                         </div>
                         <h4>Deductions</h4>
                         <div class="form-row" style="display:flex; gap:12px; flex-wrap:wrap;">
                             <div class="form-group" style="flex:1; min-width:150px;">
-                                <label>PF</label><input type="number" id="newPf" />
+                                <label>PF</label><input type="number" id="newPf" min="0" step="0.01" />
                             </div>
                             <div class="form-group" style="flex:1; min-width:150px;">
-                                <label>ESI</label><input type="number" id="newEsi" />
+                                <label>ESI</label><input type="number" id="newEsi" min="0" step="0.01" />
                             </div>
                             <div class="form-group" style="flex:1; min-width:150px;">
-                                <label>Tax</label><input type="number" id="newTax" />
+                                <label>Tax</label><input type="number" id="newTax" min="0" step="0.01" />
                             </div>
                             <div class="form-group" style="flex:1; min-width:150px;">
-                                <label>Prof. Tax</label><input type="number" id="newProfTax" />
+                                <label>Prof. Tax</label><input type="number" id="newProfTax" min="0" step="0.01" />
                             </div>
                             <div class="form-group" style="flex:1; min-width:150px;">
-                                <label>Loan</label><input type="number" id="newLoan" />
+                                <label>Loan</label><input type="number" id="newLoan" min="0" step="0.01" />
                             </div>
                             <div class="form-group" style="flex:1; min-width:150px;">
-                                <label>Other</label><input type="number" id="newOtherDeduct" />
+                                <label>Other</label><input type="number" id="newOtherDeduct" min="0" step="0.01" />
                             </div>
                         </div>
                     </form>
@@ -302,6 +302,22 @@
         }
 
         function saveCreate() {
+            // Non-negative validation
+            const fieldIdsCreate = [
+                'newBasic','newHra','newTransport','newMedical','newOvertime','newBonus','newOtherAllow',
+                'newPf','newEsi','newTax','newProfTax','newLoan','newOtherDeduct'
+            ];
+            // clear previous highlights
+            fieldIdsCreate.forEach(id => { const el = document.getElementById(id); if (el) el.style.borderColor = ''; });
+            const negativeId = fieldIdsCreate.find(id => { const el = document.getElementById(id); return el && el.value !== '' && parseFloat(el.value) < 0; });
+            const msg = document.getElementById('createMsg');
+            if (negativeId) {
+                msg.textContent = 'Values cannot be negative. Please correct highlighted fields.';
+                msg.style.cssText = 'display:block; background:#fff1f0; color:#a8071a; border:1px solid #ffa39e;';
+                const el = document.getElementById(negativeId);
+                if (el) { el.style.borderColor = '#ff4d4f'; el.focus(); }
+                return;
+            }
             const payload = {
                 employee: { id: document.getElementById('newEmpId').value || null },
                 periodStart: document.getElementById('newStart').value || null,
@@ -325,7 +341,6 @@
                 }),
                 status: document.getElementById('newStatus').value || 'Pending'
             };
-            const msg = document.getElementById('createMsg');
             fetch(`/api/payrolls`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -386,49 +401,49 @@
                         <div class="form-row" style="display:flex; gap:12px;">
                             <div class="form-group" style="flex:1;">
                                 <label>Basic Salary</label>
-                                <input type="number" id="editBasic" />
+                                <input type="number" id="editBasic" min="0" step="0.01" />
                             </div>
                         </div>
                         <h4>Allowances</h4>
                         <div class="form-row" style="display:flex; gap:12px; flex-wrap:wrap;">
                             <div class="form-group" style="flex:1; min-width:150px;">
-                                <label>HRA</label><input type="number" id="editHra" />
+                                <label>HRA</label><input type="number" id="editHra" min="0" step="0.01" />
                             </div>
                             <div class="form-group" style="flex:1; min-width:150px;">
-                                <label>Transport</label><input type="number" id="editTransport" />
+                                <label>Transport</label><input type="number" id="editTransport" min="0" step="0.01" />
                             </div>
                             <div class="form-group" style="flex:1; min-width:150px;">
-                                <label>Medical</label><input type="number" id="editMedical" />
+                                <label>Medical</label><input type="number" id="editMedical" min="0" step="0.01" />
                             </div>
                             <div class="form-group" style="flex:1; min-width:150px;">
-                                <label>Overtime</label><input type="number" id="editOvertime" />
+                                <label>Overtime</label><input type="number" id="editOvertime" min="0" step="0.01" />
                             </div>
                             <div class="form-group" style="flex:1; min-width:150px;">
-                                <label>Bonus</label><input type="number" id="editBonus" />
+                                <label>Bonus</label><input type="number" id="editBonus" min="0" step="0.01" />
                             </div>
                             <div class="form-group" style="flex:1; min-width:150px;">
-                                <label>Other</label><input type="number" id="editOtherAllow" />
+                                <label>Other</label><input type="number" id="editOtherAllow" min="0" step="0.01" />
                             </div>
                         </div>
                         <h4>Deductions</h4>
                         <div class="form-row" style="display:flex; gap:12px; flex-wrap:wrap;">
                             <div class="form-group" style="flex:1; min-width:150px;">
-                                <label>PF</label><input type="number" id="editPf" />
+                                <label>PF</label><input type="number" id="editPf" min="0" step="0.01" />
                             </div>
                             <div class="form-group" style="flex:1; min-width:150px;">
-                                <label>ESI</label><input type="number" id="editEsi" />
+                                <label>ESI</label><input type="number" id="editEsi" min="0" step="0.01" />
                             </div>
                             <div class="form-group" style="flex:1; min-width:150px;">
-                                <label>Tax</label><input type="number" id="editTax" />
+                                <label>Tax</label><input type="number" id="editTax" min="0" step="0.01" />
                             </div>
                             <div class="form-group" style="flex:1; min-width:150px;">
-                                <label>Prof. Tax</label><input type="number" id="editProfTax" />
+                                <label>Prof. Tax</label><input type="number" id="editProfTax" min="0" step="0.01" />
                             </div>
                             <div class="form-group" style="flex:1; min-width:150px;">
-                                <label>Loan</label><input type="number" id="editLoan" />
+                                <label>Loan</label><input type="number" id="editLoan" min="0" step="0.01" />
                             </div>
                             <div class="form-group" style="flex:1; min-width:150px;">
-                                <label>Other</label><input type="number" id="editOtherDeduct" />
+                                <label>Other</label><input type="number" id="editOtherDeduct" min="0" step="0.01" />
                             </div>
                         </div>
                     </form>
@@ -478,6 +493,22 @@
         }
 
         function saveEdit() {
+            // Non-negative validation
+            const fieldIdsEdit = [
+                'editBasic','editHra','editTransport','editMedical','editOvertime','editBonus','editOtherAllow',
+                'editPf','editEsi','editTax','editProfTax','editLoan','editOtherDeduct'
+            ];
+            // clear previous highlights
+            fieldIdsEdit.forEach(id => { const el = document.getElementById(id); if (el) el.style.borderColor = ''; });
+            const negativeId = fieldIdsEdit.find(id => { const el = document.getElementById(id); return el && el.value !== '' && parseFloat(el.value) < 0; });
+            const msg = document.getElementById('editMsg');
+            if (negativeId) {
+                msg.textContent = 'Values cannot be negative. Please correct highlighted fields.';
+                msg.style.cssText = 'display:block; background:#fff1f0; color:#a8071a; border:1px solid #ffa39e;';
+                const el = document.getElementById(negativeId);
+                if (el) { el.style.borderColor = '#ff4d4f'; el.focus(); }
+                return;
+            }
             const id = document.getElementById('editId').value;
             const payload = {
                 employee: { id: (document.getElementById('editEmpId').value || null) },
@@ -502,7 +533,6 @@
                 }),
                 status: document.getElementById('editStatus').value || 'Pending'
             };
-            const msg = document.getElementById('editMsg');
             fetch(`/api/payrolls/${id}`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
@@ -644,6 +674,12 @@
                 const matched = employees.find(x => String(x.id).toLowerCase() === employeeId.toLowerCase());
                 if (!matched) { alert('No employee found with this ID'); return; }
                 if (!document.getElementById('basicSalary').value) { alert('Please enter Basic Salary'); return; }
+                // Non-negative validation for main form
+                const neg = [
+                    'basicSalary','hra','transport','medical','otHours','otRate','bonus','otherAllowances',
+                    'pf','esi','tax','profTax','loan','otherDeductions'
+                ].find(id => { const el = document.getElementById(id); return el && el.value !== '' && parseFloat(el.value) < 0; });
+                if (neg) { alert('Values cannot be negative. Please correct the form.'); return; }
                 try {
                     const payload = buildPayrollPayload();
                     const res = await fetch('/api/payrolls', {

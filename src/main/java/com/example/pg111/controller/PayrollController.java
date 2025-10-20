@@ -51,6 +51,11 @@ public class PayrollController {
 	@PostMapping
 	public Payroll addPayroll(@RequestBody Payroll payroll) { return payrollService.addPayroll(payroll); }
 
+	@DeleteMapping("/{id}")
+	public void deletePayroll(@PathVariable("id") Integer id) {
+		payrollService.deletePayroll(id);
+	}
+
 	@PutMapping("/{id}")
 	public Payroll updatePayroll(@PathVariable("id") Integer id, @RequestBody Payroll payload) {
 		// Allow updating employee by id if provided in payload.employee.id
