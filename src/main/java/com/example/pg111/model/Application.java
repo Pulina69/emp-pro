@@ -12,9 +12,8 @@ public class Application {
 	@Column(name = "application_id")
 	private Integer id;
 
-	@ManyToOne
-	@JoinColumn(name = "job_id")
-	private Job job;
+	@Column(name = "job_id")
+	private String jobId;
 
 	@Column(name = "candidate_name", nullable = false)
 	private String candidateName;
@@ -39,8 +38,8 @@ public class Application {
 
 	public Integer getId() { return id; }
 	public void setId(Integer id) { this.id = id; }
-	public Job getJob() { return job; }
-	public void setJob(Job job) { this.job = job; }
+	public String getJobId() { return jobId; }
+	public void setJobId(String jobId) { this.jobId = jobId; }
 	public String getCandidateName() { return candidateName; }
 	public void setCandidateName(String candidateName) { this.candidateName = candidateName; }
 	public String getCandidateEmail() { return candidateEmail; }

@@ -24,6 +24,11 @@ public class ApplicationController {
         return applicationService.addApplication(application);
     }
 
+    @DeleteMapping("/{id}")
+    public void deleteApplication(@PathVariable Integer id) {
+        applicationService.deleteApplication(id);
+    }
+
     // Shortlist application endpoint
     @PostMapping("/{id}/shortlist")
     public void shortlist(@PathVariable Integer id) {

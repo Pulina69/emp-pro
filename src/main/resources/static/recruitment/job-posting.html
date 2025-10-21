@@ -7,6 +7,385 @@
     <title>Job Posting Management - Employee Management System</title>
     <link rel="stylesheet" href="../styles.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Modern Job Posting Styles */
+        .main-content {
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .module-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .module-header h2 {
+            font-size: 1.75rem;
+            color: var(--brand-color-1, #632d08);
+            font-weight: 700;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .module-header h2 i {
+            color: var(--brand-color-2, #972D07);
+        }
+        
+        #createJobBtn {
+            background: linear-gradient(135deg, var(--brand-color-1), var(--brand-color-2));
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.75rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 12px rgba(99, 45, 8, 0.2);
+        }
+        
+        #createJobBtn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(99, 45, 8, 0.3);
+        }
+        
+        /* Modern Table Styles */
+        .job-postings-table-wrapper {
+            background: white;
+            border-radius: 1.25rem;
+            padding: 2rem;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            overflow-x: auto;
+        }
+        
+        .job-postings-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: #fff;
+        }
+        
+        .job-postings-table thead {
+            background: linear-gradient(135deg, #FF4B3E 0%, #972D07 100%);
+        }
+        
+        .job-postings-table thead th {
+            padding: 1.25rem 1.5rem;
+            text-align: left;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .job-postings-table tbody tr {
+            border-bottom: 1px solid #f3e7d1;
+            transition: all 0.2s ease;
+        }
+        
+        .job-postings-table tbody tr:hover {
+            background: #f9f7f3;
+            transform: scale(1.002);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .job-postings-table tbody tr:last-child {
+            border-bottom: none;
+        }
+        
+        .job-postings-table tbody td {
+            padding: 1.25rem 1.5rem;
+            color: #2b1a12;
+            font-size: 1rem;
+        }
+        
+        .job-postings-table tbody td:first-child {
+            font-weight: 600;
+            color: var(--brand-color-2, #972D07);
+        }
+        
+        /* Modal Improvements */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.show {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.3s ease-out;
+            position: relative;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .modal-header {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        
+        .modal-header h3 {
+            color: var(--brand-color-1, #632d08);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: -0.5rem;
+            right: -0.5rem;
+            background: none;
+            border: none;
+            font-size: 1.75rem;
+            color: #888;
+            cursor: pointer;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.2s;
+            line-height: 1;
+        }
+        
+        .close-modal:hover {
+            background: #f3e7d1;
+            color: var(--brand-color-2, #972D07);
+        }
+        
+        /* Form Grid */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+        }
+        
+        .form-grid .full {
+            grid-column: 1 / -1;
+        }
+        
+        .form-grid > div label {
+            display: block;
+            font-weight: 600;
+            color: var(--brand-color-2, #972D07);
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-grid input[type="text"],
+        .form-grid select,
+        .form-grid textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e6cfa7;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            background: #f9f7f3;
+            color: #2b1a12;
+            transition: all 0.2s;
+            box-sizing: border-box;
+        }
+        
+        .form-grid input[type="text"]:focus,
+        .form-grid select:focus,
+        .form-grid textarea:focus {
+            outline: none;
+            border-color: var(--brand-color-2, #972D07);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(151, 45, 7, 0.1);
+        }
+        
+        .form-grid select {
+            cursor: pointer;
+        }
+        
+        .form-grid textarea {
+            min-height: 120px;
+            resize: vertical;
+            font-family: inherit;
+        }
+        
+        /* Modal Actions */
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            grid-column: 1 / -1;
+        }
+        
+        .modal-actions button {
+            flex: 1;
+            padding: 0.85rem 2rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .modal-actions .btn-primary {
+            background: linear-gradient(135deg, var(--brand-color-1), var(--brand-color-2));
+            color: white;
+        }
+        
+        .modal-actions .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(99, 45, 8, 0.3);
+        }
+        
+        .modal-actions .btn-secondary {
+            background: #e5e7eb;
+            color: #374151;
+        }
+        
+        .modal-actions .btn-secondary:hover {
+            background: #d1d5db;
+        }
+        
+        /* Action Buttons in Table */
+        .btn {
+            padding: 0.6rem 1.25rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-right: 0.5rem;
+        }
+        
+        .btn-info {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            box-shadow: 0 2px 4px rgba(59, 130, 246, 0.2);
+        }
+        
+        .btn-info:hover {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+            box-shadow: 0 2px 4px rgba(245, 158, 11, 0.2);
+        }
+        
+        .btn-warning:hover {
+            background: linear-gradient(135deg, #d97706, #b45309);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(245, 158, 11, 0.3);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            box-shadow: 0 2px 4px rgba(239, 68, 68, 0.2);
+        }
+        
+        .btn-danger:hover {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(239, 68, 68, 0.3);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-actions {
+                flex-direction: column;
+            }
+            
+            .job-postings-table thead {
+                display: none;
+            }
+            
+            .job-postings-table tbody tr {
+                display: block;
+                margin-bottom: 1rem;
+                border: 2px solid #f3e7d1;
+                border-radius: 0.75rem;
+            }
+            
+            .job-postings-table tbody td {
+                display: block;
+                text-align: right;
+                padding: 0.75rem 1rem;
+                border-bottom: 1px solid #f3e7d1;
+            }
+            
+            .job-postings-table tbody td:last-child {
+                border-bottom: none;
+            }
+            
+            .job-postings-table tbody td::before {
+                content: attr(data-label);
+                float: left;
+                font-weight: 600;
+                color: var(--brand-color-2, #972D07);
+            }
+            
+            .module-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+            
+            .module-header button {
+                width: 100%;
+            }
+        }
+    </style>
     <!-- toolbar iframe -->
 </head>
 <body>

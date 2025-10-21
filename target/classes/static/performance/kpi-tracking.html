@@ -6,6 +6,249 @@
     <title>KPI Tracking - Employee Management System</title>
     <link rel="stylesheet" href="../styles.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+    /* Modern KPI Tracking Styles */
+    .kpi-cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+    .employee-kpi-card {
+        background: #fff;
+        border-radius: 1.25rem;
+        box-shadow: 0 6px 24px rgba(0,0,0,0.10);
+        padding: 2rem 1.5rem 1.5rem 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        border: 2px solid rgba(236,223,204,0.5);
+        transition: box-shadow .2s, transform .2s;
+    }
+    .employee-kpi-card:hover {
+        box-shadow: 0 12px 32px rgba(0,0,0,0.14);
+        transform: translateY(-4px) scale(1.01);
+    }
+    .employee-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+    }
+    .employee-info {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+    .employee-info img {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid #f3e7d1;
+        background: #f8f6f3;
+    }
+    .employee-info h3 {
+        margin: 0;
+        font-size: 1.2rem;
+        color: var(--brand-color-1, #632d08);
+    }
+    .employee-info span {
+        font-size: 0.95rem;
+        color: #a08c6b;
+    }
+    .overall-score {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.3rem;
+    }
+    .score-circle {
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #f3e7d1 0%, #e6cfa7 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--brand-color-2, #972D07);
+        box-shadow: 0 2px 8px rgba(151,45,7,0.08);
+    }
+    .score-label {
+        font-size: 0.85rem;
+        color: #a08c6b;
+        font-weight: 500;
+    }
+    .kpi-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1.2rem;
+    }
+    .kpi-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.2rem;
+        background: #f9f7f3;
+        border-radius: 0.75rem;
+        padding: 1rem 1.2rem;
+        box-shadow: 0 2px 8px rgba(151,45,7,0.04);
+        position: relative;
+    }
+    .kpi-info h4 {
+        margin: 0 0 0.2rem 0;
+        font-size: 1.05rem;
+        color: var(--brand-color-1, #632d08);
+    }
+    .kpi-description {
+        font-size: 0.9rem;
+        color: #a08c6b;
+    }
+    .kpi-progress {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        min-width: 180px;
+    }
+    .progress-bar {
+        width: 90px;
+        height: 10px;
+        background: #e6cfa7;
+        border-radius: 6px;
+        overflow: hidden;
+        margin-right: 0.5rem;
+    }
+    .progress-fill {
+        height: 100%;
+        border-radius: 6px;
+        transition: width 0.5s cubic-bezier(.4,2,.6,1);
+    }
+    .progress-fill.excellent { background: linear-gradient(90deg, #10b981, #059669); }
+    .progress-fill.good { background: linear-gradient(90deg, #3b82f6, #2563eb); }
+    .progress-fill.average { background: linear-gradient(90deg, #f59e0b, #d97706); }
+    .progress-fill.poor { background: linear-gradient(90deg, #ef4444, #dc2626); }
+    .progress-text {
+        font-size: 0.95rem;
+        color: #7c5a2a;
+        min-width: 80px;
+        text-align: right;
+    }
+    .kpi-delete-btn {
+        background: none;
+        border: none;
+        color: #b91c1c;
+        font-size: 1.1rem;
+        cursor: pointer;
+        padding: 0.3rem 0.6rem;
+        border-radius: 0.5rem;
+        transition: background 0.2s;
+    }
+    .kpi-delete-btn:hover {
+        background: #f3e7d1;
+    }
+    .kpi-modal {
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(0,0,0,0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+    }
+    .kpi-modal.display-none { display: none; }
+    .kpi-modal .modal-content {
+        background: #fff;
+        border-radius: 1rem;
+        padding: 2rem 2.5rem;
+        box-shadow: 0 8px 32px rgba(151,45,7,0.12);
+        min-width: 480px;
+        max-width: 600px;
+        width: 90vw;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+    .kpi-modal h3 {
+        margin-top: 0;
+        color: var(--brand-color-1, #632d08);
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+        font-weight: 700;
+    }
+    .kpi-modal .form-row {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-bottom: 1.25rem;
+    }
+    .kpi-modal label {
+        font-weight: 600;
+        color: var(--brand-color-2, #972D07);
+        font-size: 1rem;
+        margin-bottom: 0.25rem;
+    }
+    /* Form inputs inherit from .form-control class */
+    .kpi-modal .form-control {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border-radius: 0.5rem;
+        border: 2px solid #e6cfa7;
+        font-size: 1rem;
+        background: #f9f7f3;
+        color: #2b1a12;
+        transition: border-color 0.2s, box-shadow 0.2s;
+        box-sizing: border-box;
+    }
+    .kpi-modal .form-control:focus {
+        border-color: var(--brand-color-2, #972D07);
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(151,45,7,0.1);
+        background: #fff;
+    }
+    .kpi-modal .modal-actions {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1.5rem;
+        justify-content: flex-end;
+    }
+    .kpi-modal .btn {
+        min-width: 120px;
+        padding: 0.75rem 1.5rem;
+        font-size: 1rem;
+        font-weight: 600;
+        border-radius: 0.5rem;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .kpi-msg {
+        margin-top: 0.7rem;
+        color: #b91c1c;
+        font-size: 0.98rem;
+    }
+    .empty-state {
+        text-align: center;
+        color: #a08c6b;
+        font-size: 1.1rem;
+        margin: 2rem 0;
+    }
+    @media (max-width: 700px) {
+        .kpi-cards-grid {
+            grid-template-columns: 1fr;
+        }
+        .employee-kpi-card {
+            padding: 1.2rem 1rem;
+        }
+        .kpi-modal .modal-content {
+            min-width: auto;
+            width: 95vw;
+            padding: 1.5rem 1rem;
+        }
+        .kpi-modal h3 {
+            font-size: 1.25rem;
+        }
+    }
+    </style>
     <!-- toolbar iframe -->
 </head>
 <body>
@@ -56,26 +299,54 @@
                 <div id="addKpiModal" class="kpi-modal display-none">
                     <div class="modal-content">
                         <h3>Add KPI</h3>
-                        <form id="addKpiForm">
-                            <div class="form-row">
+                        <form id="addKpiForm" class="form-modern">
+                            <div class="form-row form-group">
                                 <label for="kpiEmployeeId">Employee</label>
-                                <select id="kpiEmployeeId" required></select>
+                                <select id="kpiEmployeeId" class="form-control" required></select>
                             </div>
-                            <div class="form-row">
+                            <div class="form-row form-group">
                                 <label for="kpiName">KPI Name</label>
-                                <input id="kpiName" type="text" placeholder="e.g., Project Delivery On-time" required />
+                                <input id="kpiName" class="form-control" type="text" placeholder="e.g., Project Delivery On-time" required />
                             </div>
-                            <div class="form-row">
+                            <div class="form-row form-group">
                                 <label for="kpiTarget">Target</label>
-                                <input id="kpiTarget" type="text" placeholder="e.g., 95 or 120000" required />
+                                <input id="kpiTarget" class="form-control" type="text" placeholder="e.g., 95 or 120000" required />
                             </div>
-                            <div class="form-row">
+                            <div class="form-row form-group">
                                 <label for="kpiActual">Actual</label>
-                                <input id="kpiActual" type="text" placeholder="e.g., 92 or 115400" required />
+                                <input id="kpiActual" class="form-control" type="text" placeholder="e.g., 92 or 115400" required />
                             </div>
-                            <div class="form-row">
+                            <div class="form-row form-group">
                                 <label for="kpiPeriod">Review Period</label>
-                                <input id="kpiPeriod" type="text" placeholder="e.g., 2025-Q3" required />
+                                <select id="kpiPeriod" class="form-control" required>
+                                    <option value="">Select Review Period</option>
+                                    <option value="2025-Q1">2025 - Q1 (Jan-Mar)</option>
+                                    <option value="2025-Q2">2025 - Q2 (Apr-Jun)</option>
+                                    <option value="2025-Q3">2025 - Q3 (Jul-Sep)</option>
+                                    <option value="2025-Q4">2025 - Q4 (Oct-Dec)</option>
+                                    <option value="2026-Q1">2026 - Q1 (Jan-Mar)</option>
+                                    <option value="2026-Q2">2026 - Q2 (Apr-Jun)</option>
+                                    <option value="2026-Q3">2026 - Q3 (Jul-Sep)</option>
+                                    <option value="2026-Q4">2026 - Q4 (Oct-Dec)</option>
+                                    <option value="January 2025">January 2025</option>
+                                    <option value="February 2025">February 2025</option>
+                                    <option value="March 2025">March 2025</option>
+                                    <option value="April 2025">April 2025</option>
+                                    <option value="May 2025">May 2025</option>
+                                    <option value="June 2025">June 2025</option>
+                                    <option value="July 2025">July 2025</option>
+                                    <option value="August 2025">August 2025</option>
+                                    <option value="September 2025">September 2025</option>
+                                    <option value="October 2025">October 2025</option>
+                                    <option value="November 2025">November 2025</option>
+                                    <option value="December 2025">December 2025</option>
+                                    <option value="H1 2025">H1 2025 (First Half)</option>
+                                    <option value="H2 2025">H2 2025 (Second Half)</option>
+                                    <option value="Annual 2025">Annual 2025</option>
+                                    <option value="H1 2026">H1 2026 (First Half)</option>
+                                    <option value="H2 2026">H2 2026 (Second Half)</option>
+                                    <option value="Annual 2026">Annual 2026</option>
+                                </select>
                             </div>
                             <div class="modal-actions">
                                 <button type="button" id="btn-cancel-kpi" class="btn btn-outline">Cancel</button>
@@ -191,7 +462,6 @@
                 <div class="employee-kpi-card">
                     <div class="employee-header">
                         <div class="employee-info">
-                            <img src="https://via.placeholder.com/60" alt="Avatar">
                             <div>
                                 <h3>${name}</h3>
                                 <span>${g.emp.id||''}</span>
@@ -245,9 +515,9 @@
             // default employee selection
             const chosen = $('employeeFilter')?.value || currentEmployeeId;
             if (chosen && $('kpiEmployeeId')) $('kpiEmployeeId').value = chosen;
-            if(modal) modal.style.display='flex';
+            if(modal) modal.classList.remove('display-none');
         }
-        function closeModal(){ if(modal) modal.style.display='none'; }
+    function closeModal(){ if(modal) modal.classList.add('display-none'); }
         btnOpen?.addEventListener('click', openModal);
         btnCancel?.addEventListener('click', closeModal);
         modal?.addEventListener('click', (e)=>{ if(e.target===modal) closeModal(); });

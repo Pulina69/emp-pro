@@ -34,7 +34,7 @@ public class OnboardingPlanController {
                 plan.setApplication(app);
                 plan.setCandidateName(app.getCandidateName());
                 plan.setEmail(app.getCandidateEmail());
-                plan.setPosition(app.getJob() != null ? app.getJob().getTitle() : plan.getPosition());
+                plan.setPosition(app.getJobId() != null ? app.getJobId() : plan.getPosition());
             });
         }
         // If managerId is provided, fetch Employee and set manager name

@@ -6,6 +6,299 @@
     <title>Interview Scheduling - Employee Management System</title>
     <link rel="stylesheet" href="../styles.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Modern Interview Scheduling Styles */
+        .interview-table-container {
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .interview-table-container h2 {
+            font-size: 1.75rem;
+            color: var(--brand-color-1, #632d08);
+            font-weight: 700;
+            margin: 0;
+        }
+        
+        .modern-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: #fff;
+            border-radius: 1.25rem;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            margin-top: 1.5rem;
+        }
+        
+        .modern-table thead {
+            background: linear-gradient(135deg, #FF4B3E 0%, #972D07 100%);
+        }
+        
+        .modern-table thead th {
+            padding: 1.25rem 1.5rem;
+            text-align: left;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .modern-table tbody tr {
+            border-bottom: 1px solid #f3e7d1;
+            transition: all 0.2s ease;
+        }
+        
+        .modern-table tbody tr:hover {
+            background: #f9f7f3;
+            transform: scale(1.005);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .modern-table tbody tr:last-child {
+            border-bottom: none;
+        }
+        
+        .modern-table tbody td {
+            padding: 1.25rem 1.5rem;
+            color: #2b1a12;
+            font-size: 1rem;
+        }
+        
+        .modern-table tbody td:first-child {
+            font-weight: 600;
+            color: var(--brand-color-2, #972D07);
+        }
+        
+        /* Status Badge */
+        .modern-table .status {
+            display: inline-block;
+            padding: 0.4rem 0.9rem;
+            border-radius: 1rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .modern-table .status.Completed,
+        .modern-table .status.completed {
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+            color: #065f46;
+        }
+        
+        .modern-table .status.Upcoming,
+        .modern-table .status.upcoming {
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            color: #1e40af;
+        }
+        
+        /* Action Buttons */
+        .modern-table .btn {
+            padding: 0.6rem 1.25rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-right: 0.5rem;
+        }
+        
+        .modern-table .btn-warning {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+            box-shadow: 0 2px 4px rgba(245, 158, 11, 0.2);
+        }
+        
+        .modern-table .btn-warning:hover {
+            background: linear-gradient(135deg, #d97706, #b45309);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(245, 158, 11, 0.3);
+        }
+        
+        .modern-table .btn-danger {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            box-shadow: 0 2px 4px rgba(239, 68, 68, 0.2);
+        }
+        
+        .modern-table .btn-danger:hover {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(239, 68, 68, 0.3);
+        }
+        
+        /* Header Actions */
+        .interview-table-container > div:first-of-type {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        #btnNewSchedule {
+            background: linear-gradient(135deg, var(--brand-color-1), var(--brand-color-2));
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.75rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 12px rgba(99, 45, 8, 0.2);
+        }
+        
+        #btnNewSchedule:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(99, 45, 8, 0.3);
+        }
+        
+        /* Modal Improvements */
+        .modal {
+            backdrop-filter: blur(4px);
+        }
+        
+        .modal .modal-content {
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .modal .modal-content h3 {
+            color: var(--brand-color-1, #632d08);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        
+        .modal .form-group {
+            margin-bottom: 1.25rem;
+        }
+        
+        .modal .form-group label {
+            display: block;
+            font-weight: 600;
+            color: var(--brand-color-2, #972D07);
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .modal .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e6cfa7;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            background: #f9f7f3;
+            color: #2b1a12;
+            transition: all 0.2s;
+            box-sizing: border-box;
+        }
+        
+        .modal .form-control:focus {
+            outline: none;
+            border-color: var(--brand-color-2, #972D07);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(151, 45, 7, 0.1);
+        }
+        
+        .modal button[type="submit"] {
+            background: linear-gradient(135deg, var(--brand-color-1), var(--brand-color-2));
+            color: white;
+            padding: 0.85rem 2rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+            margin-top: 1rem;
+        }
+        
+        .modal button[type="submit"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(99, 45, 8, 0.3);
+        }
+        
+        #closeModal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #888;
+            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.2s;
+        }
+        
+        #closeModal:hover {
+            background: #f3e7d1;
+            color: var(--brand-color-2, #972D07);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .modern-table thead {
+                display: none;
+            }
+            
+            .modern-table tbody tr {
+                display: block;
+                margin-bottom: 1rem;
+                border: 2px solid #f3e7d1;
+                border-radius: 0.75rem;
+            }
+            
+            .modern-table tbody td {
+                display: block;
+                text-align: right;
+                padding: 0.75rem 1rem;
+                border-bottom: 1px solid #f3e7d1;
+            }
+            
+            .modern-table tbody td:last-child {
+                border-bottom: none;
+            }
+            
+            .modern-table tbody td::before {
+                content: attr(data-label);
+                float: left;
+                font-weight: 600;
+                color: var(--brand-color-2, #972D07);
+            }
+            
+            .modern-table .btn {
+                width: 100%;
+                margin-bottom: 0.5rem;
+                justify-content: center;
+            }
+        }
+    </style>
     <!-- toolbar iframe -->
 </head>
 <body>
@@ -177,11 +470,8 @@
             <td>${interviewer}</td>
             <td>${statusCls}</td>
             <td>
-                <button class="btn btn-outline" onclick="viewFeedback(${i.id})"><i class="fas fa-comments"></i></button>
-                <button class="btn btn-outline" onclick="sendReminder(${i.id})"><i class="fas fa-bell"></i></button>
-                <button class="btn btn-outline" onclick="reschedule(${i.id})"><i class="fas fa-calendar-alt"></i></button>
-                <button class="btn btn-primary" onclick="provideFeedback(${i.id})"><i class="fas fa-edit"></i></button>
-                <button class="btn btn-outline" onclick="editInterview(${i.id})"><i class="fas fa-pen"></i> Edit</button>
+                <button class="btn btn-warning" onclick="editInterview(${i.id})" title="Edit"><i class="fas fa-edit"></i> Edit</button>
+                <button class="btn btn-danger" onclick="deleteInterview(${i.id})" title="Delete"><i class="fas fa-trash"></i> Delete</button>
             </td>
         </tr>`;
     }
@@ -282,6 +572,19 @@
     function daysPending(dt){ const d=new Date(dt); const now=new Date(); return Math.max(0, Math.ceil((now-d)/86400000)); }
 
     // Actions
+    async function deleteInterview(id) {
+        if (!confirm('Are you sure you want to delete this interview?')) return;
+        try {
+            const r = await fetch(`/api/interviews/${id}`, { method: 'DELETE' });
+            if (!r.ok) throw new Error('Failed to delete interview');
+            showToast('Interview deleted successfully', 'success');
+            await loadInterviews();
+        } catch (e) {
+            console.error('Delete error:', e);
+            showToast('Failed to delete interview', 'error');
+        }
+    }
+
     async function reschedule(id){
         const date = prompt('Enter new interview date (YYYY-MM-DD):');
         const time = prompt('Enter new interview time (HH:MM, 24h):');
