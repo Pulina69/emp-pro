@@ -15,10 +15,7 @@ public class ItDashboardController {
     private final LeaveRequestRepository leaveRequestRepository;
     private final UserRepository userRepository;
 
-    public ItDashboardController(EmployeeRepository employeeRepository,
-                                 SystemLogRepository systemLogRepository,
-                                 LeaveRequestRepository leaveRequestRepository,
-                                 UserRepository userRepository) {
+    public ItDashboardController(EmployeeRepository employeeRepository, SystemLogRepository systemLogRepository, LeaveRequestRepository leaveRequestRepository, UserRepository userRepository) {
         this.employeeRepository = employeeRepository;
         this.systemLogRepository = systemLogRepository;
         this.leaveRequestRepository = leaveRequestRepository;
