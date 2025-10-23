@@ -345,7 +345,7 @@
                             <th>Type</th>
                             <th>Interviewer</th>
                             <th>Status</th>
-                            <th>Actions</th>
+
                         </tr>
                     </thead>
                     <tbody id="interviewTableBody">
@@ -469,10 +469,7 @@
             <td>${i.type || ''}</td>
             <td>${interviewer}</td>
             <td>${statusCls}</td>
-            <td>
-                <button class="btn btn-warning" onclick="editInterview(${i.id})" title="Edit"><i class="fas fa-edit"></i> Edit</button>
-                <button class="btn btn-danger" onclick="deleteInterview(${i.id})" title="Delete"><i class="fas fa-trash"></i> Delete</button>
-            </td>
+
         </tr>`;
     }
 
